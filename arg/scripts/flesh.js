@@ -39,7 +39,7 @@
     host.style.touchAction = 'none';
     return new Promise(done => {
       const rip = async () => {
-        if (ripped) return; ripped = true; held = false; S()?.tear(); S()?.squelch(3); S()?.crunch?.(); navigator.vibrate?.([50, 30, 160]);
+        if (ripped) return; ripped = true; held = false; if (P.lift) S()?.nail?.(true); S()?.tear(); S()?.squelch(3); S()?.crunch?.(); navigator.vibrate?.([50, 30, 160]);
         for (let i = 0; i < 9; i++) { const s = document.createElement('i'), z = 2 + Math.random() * 7; s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${z}%;height:${z * (.7 + Math.random())}%`; box.appendChild(s); }
         inn.animate([{ translate: '-10px 6px' }, { translate: '9px -7px' }, { translate: '-4px 3px' }, { translate: '0 0' }], 260); const p0 = [...pull]; for (let i = 1; i <= 34; i++) { const u = i / 34; pull = [p0[0] * (1 + u * .2), p0[1] + u * u * 2.1 - u * .35]; await wait(17); } S()?.squelch(1.6); await wait(1300); alive = false; removeEventListener('keydown', key); removeEventListener('resize', fit); clearInterval(help); box.remove(); done();
       };

@@ -2248,13 +2248,13 @@ function quietWrongness(nodeId, node) {
     if (dice < 0.03 && CAST[id] && node.phase !== 'phase-1') flashWrong(nodeId, 2500 + Math.random() * 4000);
     else if (dice < 0.25) setTimeout(() => { if (gameState.currentNode === nodeId) window.W13Sound?.breath(); }, 3000 + Math.random() * 5000);
 }
-const WET = { p1_4: 'crunch', p2_2: 'chew', p2_4: 'squelch', p3_2: 'snip', p4_1: 'squelch', end_mizore_3: 'squelch', end_mizore_3b: 'breath', end_yura_3: 'staple', end_yura_4: 'squelch', end_yura_6: 'tear', end_roro_2: 'breath', end_roro_5: 'snip', end_zetsu_3: 'tear', end_ekuro_2: 'breath', end_ekuro_4: 'crunch', end_ekuro_5: 'squelch', end_mahiru_4: 'staple', end_mahiru_5: 'squelch', end_sai_2: 'snip', end_sai_2b: 'squelch', end_sai_4: 'flies', end_yoi_2: 'squelch', end_yoi_3: 'squelch', end_hina_3: 'breath', end_rinbaku_5: 'retch', end_rinbaku_cage_4: 'snip' };
+const WET = { p1_4: 'crunch', p2_2: 'chew', p2_4: 'squelch', p3_2: 'snip', p4_1: 'eggs', end_mizore_2b: 'gulp', end_mizore_3: 'squelch', end_mizore_3b: 'breath', end_yura_3: 'staple', end_yura_4: 'squelch', end_yura_6: 'tear', end_roro_2: 'breath', end_roro_5: 'snip', end_zetsu_3: 'tear', end_ekuro_2: 'breath', end_ekuro_4: 'crunch', end_ekuro_5: 'squelch', end_mahiru_4: 'staple', end_mahiru_5: 'squelch', end_sai_2: 'snip', end_sai_2b: 'squelch', end_sai_4: 'flies', end_yoi_2: 'squelch', end_yoi_3: 'squelch', end_hina_3: 'breath', end_rinbaku_5: 'retch', end_rinbaku_cage_4: 'snip' };
 function beatSound() { gameplayScreen.classList.add('reading'); window.W13Scares?.subtle(); const kind = WET[gameState.currentNode]; if (kind && !skipMode) window.W13Sound?.[kind]?.(); const cue = CUES[gameState.currentNode]; if (cue && !skipMode && gored !== gameState.currentNode) { gored = gameState.currentNode; cue.forEach((c, i) => setTimeout(() => { if (gameState.currentNode !== gored) return; if (c in CAST) window.W13Voices?.say(c); else if (window.W13Voices?.gores.includes(c)) window.W13Voices.gore(c); else window.W13Sound?.[c]?.(); }, 900 + i * 2600)); } }
 let gored = '';
 const CUES = {
     p1_4: ['cicada'], p2_3: ['bowl'], p2_4: ['zetsu'], p3_hina: ['zetsu'], p4_2: ['cicada'], p4_waiting: ['ekuro'],
     end_mizore_3: ['bowl', 'cicada'], end_mizore_4: ['cicada'], end_yura_3: ['grind'], end_yura_6: ['peel'], end_yura_method: ['peel'], end_roro_4: ['roro'], end_zetsu_choice_a: ['zetsu'], end_zetsu_choice_b: ['zetsu'],
-    end_ekuro_2: ['ekuro'], end_ekuro_4: ['gurgle'], end_ekuro_5: ['needle'], end_mahiru_4: ['bulb'], end_mahiru_5: ['peel'], end_sai_2: ['gurgle'], end_sai_3: ['zap'], end_yoi_3: ['ring'], end_yoi_4: ['yoi'], end_rinbaku_4: ['gurgle']
+    end_ekuro_2: ['ekuro'], end_ekuro_4: ['gurgle'], end_ekuro_5: ['needle'], end_mahiru_4: ['bulb'], end_mahiru_5: ['peel'], end_sai_2: ['gurgle'], end_sai_3: ['zap'], end_yoi_3: ['ring'], end_yoi_4: ['yoi'], end_rinbaku_4: ['gurgle', 'gulp']
 };
 
 function updatePhase(phase) {

@@ -40,6 +40,8 @@
 - `assets/sound/cicada_far.mp3`: Internet Archive `aporee_19268_22386`, 퍼블릭 도메인 마크
 - `assets/sound/cicada_near.mp3`: Freesound 749659, CC0
 
+그 밖에 효과음 세 개는 작가가 AI로 생성했습니다: `eggs.mp3`, `gulp.mp3`, `nail.mp3`.
+
 ## 제보 및 문의
 
 버그나 번역 문제를 발견하시면 알려 주세요: [ruinamstudio@gmail.com](mailto:ruinamstudio@gmail.com)

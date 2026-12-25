@@ -32,7 +32,7 @@
       const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 14; lim.attack.value = 0.002;
       master.connect(lim); low.connect(lim); lim.connect(ctx.destination);
     }
-    load('cicada_far'); load('cicada_near');
+    ['cicada_far', 'cicada_near', 'eggs', 'gulp', 'nail'].forEach(load);
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     return ctx;
   }
@@ -164,9 +164,12 @@
       const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); s.buffer = brew(name, w); s.playbackRate.value = 0.93 + Math.random() * 0.14; g.gain.value = vol; if (p.pan) p.pan.value = side || (Math.random() - 0.5) * 0.3; s.connect(g).connect(p).connect(master); s.start(); const x = { s, g }; live.push(x); s.onended = () => { const i = live.indexOf(x); if (i >= 0) live.splice(i, 1); }; return true;
     } catch { return false; }
   }
+  // 錄好的聲音。還沒載入就用原本合成的
+  function tape(name, vol = 1, from = 0) { if (!ready() || !real[name]) return false; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = real[name]; s.playbackRate.value = 0.96 + Math.random() * 0.08; g.gain.value = vol; s.connect(g).connect(master); s.start(0, from); return true; }
   const dry = {}; ['squelch', 'crunch', 'chew', 'tear', 'snip', 'staple', 'retch', 'breath', 'thud', 'drag'].forEach(n => { dry[n] = api[n]; });
   Object.assign(api, {
     squelch(w = 1) { const k = !(w >= 0) ? 1 : w < 0.65 ? 0.5 : w < 1.5 ? 1 : w < 2.5 ? 2 : 3; if (!wet('squelch', k, k > 1 ? 1.05 : 0.95)) dry.squelch(w); },
+    eggs() { if (!tape('eggs', 1.5)) api.squelch(2); }, gulp() { if (!tape('gulp', 1.5)) api.squelch(1.2); }, nail(snap) { if (!tape('nail', 1.2, snap ? 0.95 : 0)) { api.scratch(); if (snap) api.crunch(); } },
     gut() { if (!wet('gut')) dry.squelch(2); }, stitch() { if (!wet('stitch')) dry.snip(); },
     chew() { const l = jar('chew'); if (window.W13Wet && ready() && l.length < 2) { try { brew('chew'); } catch { } } if (!wet('chew')) dry.chew(); }, staple() { if (!wet('staple')) dry.staple(); }, drag() { if (!wet('drag')) dry.drag(); },
     crunch() { if (!wet('crunch')) dry.crunch(); }, tear() { if (!wet('tear')) dry.tear(); }, snip() { if (!wet('snip')) dry.snip(); }, retch() { if (!wet('retch')) dry.retch(); },

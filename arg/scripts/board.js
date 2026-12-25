@@ -63,6 +63,7 @@
         await nap(500); box.classList.add('same'); S()?.cut?.(); await nap(1300); const f = say(['zetsu', D.fire], 'bd-big'); slab.append(f); on(f, 900); S()?.thud?.(); await nap(1100); finish(); return;
       }
       if (stage === 'wall') {
+        if (!quick) S()?.nail?.();
         [...KEYS.filter(k => !LAST.includes(k)), ...LAST].forEach(k => { const m = el('span', 'bd-cut', svg(MARK[k])); m.dataset.who = k; body.append(m); }); for (const m of [...body.children]) { if (!alive()) return; on(m, 380); await nap(LAST.includes(m.dataset.who) ? 900 : 260); } await nap(700); finish(); return;
       }
       if (stage === 'cold') await nap(900);
