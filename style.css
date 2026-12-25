@@ -316,3 +316,4 @@ body > .interlude { position: fixed; z-index: 9999; }
 img, canvas, svg, #gameplay-screen, #title-screen, #phone-screen { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 img, canvas { -webkit-touch-callout: none; } img::selection { background: transparent; }
 #current-text, #current-text :not(img) { -webkit-user-select: text; user-select: text; }
+:is(h1,h2,h3,.choice-btn,.btn,.menu-btn,.slip,#interface-haunt p):lang(ja) { word-break: auto-phrase; }

@@ -21,7 +21,7 @@
   };
   const done = id => { const d = load(); if (d[id]) return false; d[id] = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { } return true; };
   const el = (tag, cls, html = '') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; e.dataset.echo = '1'; return e; }, btn = (t, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = t; b.onclick = fn; return b; };
-  const found = id => { if (done(id)) { window.WARD13_ARG?.give(); const a = document.getElementById('arg-app'); if (a) { scars(a, document.body.dataset.view || 'portal'); tone(90, 0, 0.12, 0.12, 'triangle'); } const n = Object.keys(load()).filter(k => LETTER[k]).length, t = el('a', 'odd-got', `<b>她記下來了</b><span>蒔的信，多了一段。（${n} / ${LIST.length}）</span>`); t.href = 'index.html#mai'; document.querySelector('.odd-got')?.remove(); document.body.appendChild(t); setTimeout(() => t.remove(), 7000); } };
+  const found = id => { if (done(id)) { window.WARD13_ARG?.give(); const a = document.getElementById('arg-app'); if (a) { scars(a, document.body.dataset.view || 'portal'); tone(90, 0, 0.12, 0.12, 'triangle'); } const n = Object.keys(load()).filter(k => LETTER[k]).length, t = el('a', 'odd-got', `<b>她記下來了</b><span>蒔的信，多了一段。（${n} / ${LIST.length}）</span>`); t.href = 'index.html#mai'; document.querySelector('.odd-got')?.remove(); document.body.appendChild(t); const old = document.getElementById('mai'); if (old) { const main = old.parentElement, next = old.nextSibling; old.remove(); list(main); if (next) main.insertBefore(document.getElementById('mai'), next); } setTimeout(() => t.remove(), 7000); } };
   let ac; const on = () => window.W13Sound ? window.W13Sound.on !== false : true;
   function tone(f, at, d, v = 0.05, type = 'sine') { if (!on()) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.02); g.gain.setValueAtTime(v, t + d - 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + 0.02); } catch { } }
   const ring = () => { for (let i = 0; i < 9; i++) { tone(i % 2 ? 480 : 400, i * 0.09, 0.09, 0.045, 'triangle'); } navigator.vibrate?.([200, 90, 200]); };
@@ -37,6 +37,7 @@
     }
     if (box !== phone) return; line(false); for (let i = 0; i < 3; i++) tone(440, i * 0.5, 0.25, 0.03); p.textContent = end; go.innerHTML = ''; go.appendChild(btn('放下', hang));
   }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && phone && !document.querySelector('.visit')) hang(); });
   function open(name) { hang(); phone = el('section', 'odd-phone', `<b>${name}</b><p aria-live="polite"></p><div class="go"></div>`); phone.setAttribute('role', 'dialog'); phone.setAttribute('aria-label', name); document.body.appendChild(phone); return phone; }
   const CALLS = [
     ['喂？', '……啊。有人接。', '等一下，我沒有想過有人接的話，要講什麼。', '我這邊是十三樓。對，就是沒有的那一樓。', '你那邊是白天嗎？我這裡的燈一直開著，已經分不出來了。', '沒有什麼事啦。只是想確認一下，電話還有沒有通。', '……有通耶。', '那你先不要掛，好不好？不用講話也沒關係。', '……', '好了。謝謝。我今天就先用到這裡。'],
@@ -48,6 +49,7 @@
   const NIGHT = ['……你怎麼這個時間還醒著？', '這個時間會打來的，通常是我。', '你看一下窗外。對面有沒有哪一戶也還亮著？', '有的話，那邊大概也有一個人，跟你一樣。', '沒有的話，就看我這扇。我不會關。'];
   function talkMai() { const n = Number(load().calls || 0), d = load(); d.calls = n + 1; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { } return late() && n ? NIGHT : CALLS[n ? 1 + (n - 1) % (CALLS.length - 1) : 0]; }
   function incoming() {
+    if (document.querySelector('.visit')) { setTimeout(incoming, 700); return; } if (phone) return;
     const box = open('來電中　13 樓'); box.classList.add('ringing'); ring(); const again = setInterval(() => phone === box && box.classList.contains('ringing') ? ring() : clearInterval(again), 2600); const go = box.querySelector('.go');
     box.querySelector('p').textContent = '本院沒有 13 樓。';
     const take = btn('接聽', async () => { box.classList.remove('ringing'); box.querySelector('b').textContent = '通話中　13 樓'; await speak(talkMai(), '是她先掛的。'); found('call'); }, 'take'); go.append(take, btn('不接', () => { box.classList.remove('ringing'); box.querySelector('p').textContent = '響了十三聲，停了。'; go.innerHTML = ''; go.append(btn('打回去', () => { box.querySelector('b').textContent = '通話中　13 樓'; speak(['……你打回來了。', ...talkMai().slice(1)], '是她先掛的。').then(() => found('call')); }), btn('算了', hang)); })); take.focus({ preventScroll: true });
@@ -202,9 +204,9 @@
   function scars(app, view) {
     app.querySelectorAll('.odd-crack').forEach(x => x.remove()); const d = load(); let clues = []; try { const m = window.WARD13_ARG_MANIFEST, st = JSON.parse(localStorage.getItem(m.storageKey) || '{}'); clues = (st.clues || []).map(id => m.clues.find(c => c.id === id)?.source); } catch { }
     const odd = LIST.filter(x => d[x[0]]).map(x => ({ 'index.html': 'portal' }[x[1]] || x[1].split('.')[0])), all = [...odd, ...clues], n = Math.min(9, view === 'portal' ? all.length : all.filter(v => v === view).length * 2); if (!n) return;
-    const at = [...app.querySelectorAll('.site-header,.sp-hero,.page-heading,.st-tel,.st-photos figure,.sp-purpose a,.st-side ul,.st-search,.news-archive article,.st-table,.sp-side table,.site-footer')].filter((x, i, l) => l.length < 10 || i % Math.ceil(l.length / 10) === 0 || i < 4);
-    for (let i = 0; i < n && at.length; i++) { const box = at[(i * 3) % at.length]; if (getComputedStyle(box).position === 'static') box.style.position = 'relative'; const w = document.createElement('div'); w.innerHTML = crack(i + 3); const c = w.firstChild; c.style.cssText = i % 2 ? 'right:0;top:0;transform:scaleX(-1)' : 'right:0;bottom:0;transform:scale(-1)'; (box.tagName === 'TABLE' ? box.parentElement : box).appendChild(c); }
+    const at = [...app.querySelectorAll('.brand-row,.sp-hero,.page-heading,.st-tel,.st-photos figure,.sp-purpose a,.st-side ul,.st-search,.news-archive article,.st-table,.sp-side table,.site-footer')].filter((x, i, l) => l.length < 10 || i % Math.ceil(l.length / 10) === 0 || i < 4);
+    for (let i = 0; i < n && at.length; i++) { const box = at[(i * 3) % at.length]; if (getComputedStyle(box).position === 'static') box.style.position = 'relative'; const under = box.classList.contains('brand-row'); if (under) box.style.isolation = 'isolate'; const w = document.createElement('div'); w.innerHTML = crack(i + 3); const c = w.firstChild; c.style.cssText = i % 2 ? 'right:0;top:0;transform:scaleX(-1)' : 'right:0;bottom:0;transform:scale(-1)'; if (under) c.style.zIndex = -1; (box.tagName === 'TABLE' ? box.parentElement : box).appendChild(c); }
   }
   document.getElementById('arg-app')?.addEventListener('submit', e => { const v = [...new FormData(e.target).values()].join('').normalize('NFKC').replace(/[\s，。！!「」]/g, ''); const L10N_SAY = { ja: /(嫌|いや|イヤ)だ?(って|と)?(言|い)(った|って)/, en: /^isaidi?(no|dont)/, ko: /(싫다|안한다|안먹는다|하지말라)(고|니까)/ }[window.W13_LANG]; const L10N_ZH = /^我[說说]我不要$/; if (!L10N_ZH.test(v) && !L10N_SAY?.test(v.toLowerCase().replace(/[’'.]/g, ''))) return; e.preventDefault(); e.stopImmediatePropagation(); location.href = 'kitchen.html'; }, true);
-  window.W13Odd = { mount, found: load };
+  window.W13Odd = { mount, found: load, hang };
 })();

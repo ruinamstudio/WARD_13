@@ -15,13 +15,14 @@ dl{display:grid;grid-template-columns:7em 1fr;margin:0;border:1px solid #6f7c78}
 .ink{position:absolute;translate:-50% -50%;padding:.05em .35em;border:.13em solid #b3121d;color:#b3121d;font-size:clamp(3rem,11vw,5rem);line-height:1.2;font-weight:900;white-space:nowrap;mix-blend-mode:multiply;pointer-events:none;-webkit-mask:url(assets/img/ruin/ink.webp) center/320px;mask:url(assets/img/ruin/ink.webp) center/320px}
 .ink::after{content:"";position:absolute;inset:-.13em;background:radial-gradient(circle at var(--x) var(--y),#b3121d44,transparent 60%)}
 #tool{position:fixed;z-index:8;left:0;top:0;width:120px;height:190px;margin:-170px 0 0 -60px;pointer-events:none;filter:drop-shadow(18px 26px 12px #0008);transition:translate .07s}#tool.up{translate:90px -150px;transition:translate .5s .15s}#tool.hit{translate:0 26px;filter:drop-shadow(2px 3px 2px #000a)}
-#foot{position:absolute;z-index:10;left:0;right:0;bottom:0;padding:14px;text-align:center}#foot button,#foot a{display:inline-block;min-height:54px;min-width:200px;padding:12px 30px;border:2px solid #7c0f17;background:#b3121d;color:#fff;font:inherit;font-size:1.2rem;text-decoration:none;cursor:pointer}#foot button:focus-visible{outline:3px solid #fff}
+#foot{position:absolute;z-index:10;left:0;right:0;bottom:0;padding:14px;text-align:center}#foot button,#foot a{display:inline-block;min-height:54px;min-width:200px;padding:12px 30px;border:2px solid #7c0f17;background:#b3121d;color:#fff;font:inherit;font-size:1.2rem;text-decoration:none;cursor:pointer}#foot button.wait{opacity:.4;cursor:default}#foot button:focus-visible{outline:3px solid #fff}
 #say{position:absolute;z-index:9;inset:0;display:grid;place-items:center;padding:5vw;text-align:center;pointer-events:none;color:#fff}#say p{margin:0;padding:.25em .5em;background:#0b0304e8;font-size:clamp(1.4rem,5vw,2.7rem);line-height:1.5;font-weight:700;max-width:22em}#say:empty{display:none}
 #say.whole{background:#a30d17;cursor:pointer;pointer-events:auto}#say.whole b{font-size:2.3em;line-height:1.05}#say.whole p{background:none;white-space:nowrap;font-size:min(12vw,14vh,8rem);line-height:1.18;font-weight:900;letter-spacing:.02em;max-width:none}
 #say.end{background:#fffdf4;color:#1d2322;pointer-events:auto}#say.end p{background:none;font-size:clamp(1.1rem,3vw,1.5rem);line-height:2.1;font-weight:400}
 .jolt{animation:jolt .28s}.quake{animation:jolt .16s 7}@keyframes jolt{20%{transform:translate(-7px,9px) rotate(-.5deg)}50%{transform:translate(6px,-5px) rotate(.4deg)}80%{transform:translate(-3px,2px)}}
-@media(max-width:560px){dl{grid-template-columns:5.2em 1fr}dt,dd{padding:9px 10px}.sheet{aspect-ratio:auto;min-height:430px}}
+@media(max-width:560px){dl{grid-template-columns:6.4em 1fr}dt,dd{padding:9px 10px}.sheet{aspect-ratio:auto;min-height:430px}}
 @media(pointer:coarse){#tool{display:none}}@media(prefers-reduced-motion:reduce){.jolt,.quake{animation:none}}
+:lang(ko){word-break:keep-all}:lang(ja) dt{word-break:auto-phrase}
 </style>
 </head>
 <!--
@@ -57,10 +58,11 @@ function thud(k = 1) {
   } catch { }
   navigator.vibrate?.(k > 1 ? [90, 40, 220] : 45);
 }
+const [QL, QR] = /^(zh-Hant|ja)/.test(document.documentElement.lang) ? '「」' : '“”';
 function deal() {
   const [kind, plea] = CASES[Math.min(at, CASES.length - 1)]; sheet = document.createElement('section'); sheet.className = 'sheet in';
-  sheet.innerHTML = `<h1>${kind}申請書</h1><p class="no">第 ${at + 1} 件</p><dl><dt>申請人</dt><dd>　</dd><dt>申請項目</dt><dd>${kind}</dd><dt>申請理由</dt><dd class="big">「${plea}」</dd><dt>承辦人</dt><dd>秋葉蒔</dd></dl><p class="reason" role="status"></p>`;
-  desk.appendChild(sheet); sheet.offsetWidth; sheet.classList.remove('in'); setTimeout(() => { busy = false; }, 480);
+  sheet.innerHTML = `<h1>${kind}申請書</h1><p class="no">第 ${at + 1} 件</p><dl><dt>申請人</dt><dd>　</dd><dt>申請項目</dt><dd>${kind}</dd><dt>申請理由</dt><dd class="big">${QL}${plea}${QR}</dd><dt>承辦人</dt><dd>秋葉蒔</dd></dl><p class="reason" role="status"></p>`;
+  desk.appendChild(sheet); sheet.offsetWidth; sheet.classList.remove('in'); setTimeout(() => { busy = false; hit.classList.remove('wait'); }, 480);
 }
 function ink(x, y) {
   const r = sheet.getBoundingClientRect(), e = document.createElement('span'); e.className = 'ink'; e.textContent = '退件'; e.style.cssText = `left:${(x - r.left) / r.width * 100}%;top:${(y - r.top) / r.height * 100}%;rotate:${Math.random() * 26 - 17}deg;--x:${Math.random() * 100}%;--y:${Math.random() * 100}%;opacity:${0.78 + Math.random() * 0.2}`; sheet.appendChild(e);
@@ -71,7 +73,7 @@ function press(x, y) {
   tool.classList.add('hit'); setTimeout(() => { tool.classList.remove('hit'); tool.classList.add('up'); setTimeout(() => tool.classList.remove('up'), free ? 500 : 1500); }, 130); ink(x, y); shake('jolt');
   if (free) return rage();
   if (at === CASES.length - 1) { thud(2.2); setTimeout(() => { say.className = 'whole'; say.innerHTML = `<p>${LAST[0]}<br>${LAST[1]}<br><b>${LAST[2]}</b></p>`; shake('quake', document.body); thud(2.6); setTimeout(() => { say.onclick = go; hit.textContent = '繼續蓋'; busy = false; free = 1; hit.onclick = go; }, 1700); }, 420); return; }
-  thud(); sheet.querySelector('.reason').innerHTML = `退件理由：<b>${CASES[at][2]}</b>`; at += 1; const old = sheet; setTimeout(() => { old.classList.add('out'); setTimeout(() => old.remove(), 600); deal(); }, 1500);
+  hit.classList.add('wait'); thud(); sheet.querySelector('.reason').innerHTML = `退件理由：<b>${CASES[at][2]}</b>`; at += 1; const old = sheet; setTimeout(() => { old.classList.add('out'); setTimeout(() => old.remove(), 600); deal(); }, 1500);
 }
 function go() { say.onclick = null; say.className = ''; say.innerHTML = ''; hit.onclick = byKey; sheet.querySelector('.reason').textContent = ''; }
 function rage() {

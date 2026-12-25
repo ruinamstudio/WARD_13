@@ -181,7 +181,7 @@
 "（這些硬幣是畫的。不過她有聽見。）":"(The coins are just drawings. She did hear them, though.)",
 "小和歌的衣櫃｜兒童候診區":"Waka's Closet | Kids' Corner",
 "衣服的尺寸沒有變。\\n是她一直說「還可以再小一點」。":"The clothes never changed size.\\nShe's the one who kept saying, “I can go a little smaller.”",
-"回候診區":"Back to Kids' Corner",
+"回候診區":"Kids' Corner",
 "小和歌的衣櫃":"Waka's Closet",
 "聲音":"Sound",
 "小和歌":"Waka",
@@ -197,7 +197,7 @@
 "晚餐有吃。吐在枕頭套裡，摺好，藏在床底下。\\n她說不想給大家添麻煩。":"She ate dinner. Threw it up into her pillowcase, folded it neatly, and hid it under the bed.\\nShe said she didn't want to be any trouble.",
 "兒童候診區":"Kids' Corner",
 "候診區沒有小孩。\\n電腦的使用紀錄每天都有，時間是凌晨兩點十三分。":"There are no children in the Kids' Corner.\\nThe computer's log shows activity every day. Always at 2:13 a.m.",
-"回醫院首頁":"Back to hospital home",
+"回醫院首頁":"Hospital home",
 "一次只能玩一個。玩完請讓給下一位小朋友。":"One game at a time, please! When you're done, let the next friend have a turn.",
 "要不要吃？":"Want some?",
 "她後來有吃。\\n很多年以後，自己買的，自己烤的。\\n沒有人問她。":"She did eat one, later.\\nMany years later. Bought it herself, grilled it herself.\\nNobody asked her anything.",
@@ -2110,7 +2110,7 @@
 "第 13 觀察區　住院導覽":"Observation Ward 13: Inpatient Guide",
 "2013 年版。床位可以點。名牌請勿更換，她會重寫。":"2013 edition. You can select a bed. Please do not change the nameplates; she will only rewrite them.",
 "請選一張床。":"Please choose a bed.",
-"回醫院首頁<1><2>愛心募款":"Back to hospital home<1><2>Donations",
+"回醫院首頁<1><2>愛心募款":"Hospital home<1><2>Donations",
 "第 13 觀察區｜住院導覽（2013 年版）":"Observation Ward 13 | Inpatient Guide (2013 edition)",
 "床單是新的。要不要躺一下？":"The sheets are clean. Would you like to lie down?",
 "化名（最多 8 個字，不要留真名）":"An alias (up to 8 characters; please don't use your real name)",
@@ -6459,4 +6459,7 @@
 "贊助會放在 itch.io，現在還沒有辦法付款。上面的投幣是動畫，不會扣錢。":"Support will go through itch.io. There's no way to pay yet. The coins above are just an animation and won't charge you.",
 "（名簿上十二個名字，只有兩個不是她的筆跡。主控台裡可以翻到背面。）":"(Twelve names on the roster. Only two aren't in her handwriting. You can flip it over from the console.)",
 "你喜歡什麼？":"What do you like?",
-"你的生日是什麼時候？":"When’s your birthday?"}
+"你的生日是什麼時候？":"When’s your birthday?",
+"好棒！":"Great job!",
+"名牌不能空著。":"The name tag can't be blank."
+}

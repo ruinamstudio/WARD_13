@@ -92,3 +92,5 @@ button.trace.trace.trace{min-height:0;letter-spacing:0;border-radius:0;font-size
 
 button.trace.trace.trace>span{flex:1;min-width:0}button.trace.trace.trace em{display:block;width:max-content;margin:8px 0 0 auto;padding:0 4px 1px 14px;border-bottom:2px solid var(--char);color:color-mix(in srgb,var(--char) 48%,#1d1512);font:600 1.02rem/1.5 "Noto Serif TC",serif;letter-spacing:.12em;rotate:-2.5deg}
 button.trace.trace.trace :is(b,i){white-space:pre-line}
+
+body .visit .v-hall .v-line{z-index:4;left:50%;right:auto;width:max-content;max-width:min(92vw,40em);translate:-50% 0;padding:8px 18px;background:#050708d9}

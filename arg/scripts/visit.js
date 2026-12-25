@@ -30,7 +30,7 @@
   function put(el) { stage.replaceChildren(el); el.querySelector('input,button')?.focus({ preventScroll: true }); return el; }
 
   function open() {
-    if (alive) return; alive = true;
+    if (alive) return; alive = true; window.W13Odd?.hang();
     root = $(`<div class="visit" role="dialog" aria-modal="true" aria-label="夜間探病登記">
       <div class="v-top"><span class="v-slip" aria-live="polite"></span><label class="v-vol">音量<input type="range" min="0" max="100" value="${S().volume?.('fx') ?? 70}"></label><button class="v-quit" type="button">離開</button></div><div class="v-stage"></div></div>`);
     slip = root.querySelector('.v-slip'); stage = root.querySelector('.v-stage');
