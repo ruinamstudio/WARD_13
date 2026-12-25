@@ -412,9 +412,9 @@ dents() {
     later(rnd(600, 2600), () => { const ids = Object.keys(SUBTLE).filter(id => !lastSubtle.includes(id)).sort(() => Math.random() - 0.5); for (const id of ids) if (SUBTLE[id]()) { lastSubtle = [...lastSubtle, id].slice(-14); mark('s:' + id); return; } });
   }
 
-  const OLD = ['lunge', 'late', 'crawl', 'stare', 'stretch', 'many', 'word', 'flood', 'ear', 'flash', 'ping', 'wall', 'roll', 'copy', 'menu', 'behind'];
+  const OLD = ['lunge', 'late', 'crawl', 'stare', 'stretch', 'many', 'burst', 'spill', 'snap', 'fingers', 'word', 'flood', 'ear', 'flash', 'ping', 'wall', 'roll', 'copy', 'menu', 'behind'];
   const GAMES = ['door', 'breath', 'say', 'wipe', 'sneak', 'flee', 'round', 'slit'];
-  const PLUS = { big: [], small: [] }, main = () => [...Object.keys(SC).filter(id => id !== 'picture'), ...['lunge', 'late', 'crawl', 'stare', 'stretch', 'many', 'word', 'flood', 'wall'].map(k => 'o:' + k)];
+  const PLUS = { big: [], small: [] }, main = () => [...Object.keys(SC).filter(id => id !== 'picture'), ...['lunge', 'late', 'crawl', 'stare', 'stretch', 'many', 'burst', 'spill', 'snap', 'fingers', 'word', 'flood', 'wall'].map(k => 'o:' + k)];
   function add(more, big = [], small = []) { Object.assign(SC, more); PLUS.big.push(...big); PLUS.small.push(...small); }
   const ALL = [...Object.keys(SC).filter(id => id !== 'picture'), ...Object.keys(SUBTLE).map(id => 's:' + id), ...OLD.map(id => 'o:' + id), ...GAMES.map(id => 'g:' + id)];
   function seen() { try { return new Set(JSON.parse(localStorage.getItem('ward13_scared') || '[]')); } catch { return new Set(); } }
