@@ -42,8 +42,7 @@ Almost all of the sound is synthesised live. Two recordings are also used. Neith
 
 ## Feedback and contact
 
-Found a bug or a translation problem? Let me know: [Issues](https://github.com/ruinamstudio/WARD_13/issues) or [ruinamstudio@gmail.com](mailto:ruinamstudio@gmail.com)  
-Issues are public, so please email anything that contains spoilers.
+Found a bug or a translation problem? Let me know: [ruinamstudio@gmail.com](mailto:ruinamstudio@gmail.com)
 
 ## Privacy
 

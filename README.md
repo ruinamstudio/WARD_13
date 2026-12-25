@@ -42,8 +42,7 @@
 
 ## 回報與聯絡
 
-如有 BUG 或翻譯問題，歡迎回報：[Issues](https://github.com/ruinamstudio/WARD_13/issues) 或 [ruinamstudio@gmail.com](mailto:ruinamstudio@gmail.com)  
-Issues 是公開的。會暴雷的內容，請改用寄信。
+如有 BUG 或翻譯問題，歡迎回報：[ruinamstudio@gmail.com](mailto:ruinamstudio@gmail.com)
 
 ## 隱私
 
