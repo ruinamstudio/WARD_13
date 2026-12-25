@@ -11,12 +11,18 @@
   const fresh = (list, used) => { const real = list.filter(k => k[0] !== '@'), left = real.filter(k => !used.includes(k)), seen = W13Scares.seen(), never = left.filter(k => !seen.has(k)), best = never.filter(k => LOVE.includes(k)); return any(best.length && Math.random() < 0.4 ? best : never.length ? never : left.length ? left : real); };
   const bare = () => { const st = document.getElementById('character-stage'); return !st || st.classList.contains('hidden') || st.classList.contains('behind-cg'); };
   let plan = null, timer = 0, held = false;
+  const later = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); }, span = (a, b) => a + Math.random() * (b - a);
+  // 同一種來法，不連續用兩次
+  const LEAD = { cold: [0.3, 0.3], drain: [0.25, 0.25], false: [0.3, 0.2], freeze: [0.15, 0.25] };
+  function lead(p, only) { const all = gameState.pace || {}, list = Object.keys(LEAD).filter(k => k !== all.lead && (!only || only.includes(k))), sum = list.reduce((n, k) => n + LEAD[k][p.big ? 0 : 1], 0); let r = Math.random() * sum; const k = list.find(x => (r -= LEAD[x][p.big ? 0 : 1]) <= 0) || list[0] || 'cold'; all.lead = k; return k; }
+
   const quiet = id => /^(p2_stairs|day_|aside_|white_door|start$)/.test(id) || id === 'diagnosis' || /_method$|_cage_[56]$|^end_rinbaku(_\d|$)/.test(id);
 
   function decide(id, own, read) {
     own = own || (WORD_SCARES[id] ? ['@word'] : EAR_SCARES[id] ? ['@ear'] : THOUGHTS[id] ? ['@flood'] : null);
-    clearTimeout(timer); held = false; plan = null; const [all, b] = book(id); all.since += 1;
-    if (FIX[id] && !read) { all.since = 0; b.big += 1; if (!FIX[id].startsWith('face:') || Math.random() < 0.3) return FIX[id]; const go = [fresh(BIG, all.used)]; if (go[0] === 'five') go.push(any(['eye', 'ear', 'nose', 'lips', 'tongue', 'nail'])); all.used = [...all.used, go[0]].slice(-40); plan = { id, go, big: false, how: 'speech' }; arm(); return 'mine'; }
+    clearTimeout(timer); held = false; const late = plan?.ready && (plan.go[0] === '@face' || plan.go[0][0] !== '@') && part(plan.id) === part(id) ? plan : null; plan = null; const [all, b] = book(id); all.since += 1;
+    if (late && !quiet(id) && !skipMode && !(FIX[id] && !read) && !GAME[part(id)]?.includes(id)) { all.since = 0; plan = late; late.id = id; later(span(250, 2600), () => fire(late)); return 'mine'; }
+    if (FIX[id] && !read) { all.since = 0; b.big += 1; if (!FIX[id].startsWith('face:')) return FIX[id]; if (Math.random() < 0.3) { plan = { id, go: ['@face', FIX[id].slice(5)], big: true, ready: true, how: Math.random() < 0.6 ? 'speech' : 'still' }; arm(); return 'mine'; } const go = [fresh(BIG, all.used)]; if (go[0] === 'five') go.push(any(['eye', 'ear', 'nose', 'lips', 'tongue', 'nail'])); all.used = [...all.used, go[0]].slice(-40); plan = { id, go, big: true, ready: true, how: 'speech' }; arm(); return 'mine'; }
     if (quiet(id) || skipMode) return '';
     if (!read && GAME[part(id)]?.includes(id)) { if (!b.game && b.pick === id || !b.game && !GAME[part(id)].some(k => k !== id && !gameState.history.some(h => h.node === k)) && Math.random() < 0.5) { b.game = 1; all.since = 0; return 'game'; } if (part(id) === 'phase-3' && id === 'p3_3' && !b.game) { b.game = 1; all.since = 0; return 'game'; } }
     const double = all.last === 1 && all.since === 1 && Math.random() < 0.05; if (all.since < 3 && !double) { all.last = 0; return ''; }
@@ -26,12 +32,20 @@
     if (go[0] === 'five' && !go[1]) go.push(any(['eye', 'ear', 'nose', 'lips', 'tongue', 'nail']));
     plan = { id, go, big, how: story[id].choices && Math.random() < 0.6 ? 'choice' : Math.random() < 0.55 ? 'speech' : 'still' }; arm(); return 'mine';
   }
-  const here = p => plan === p && gameState.currentNode === p.id, fire = p => { if (!here(p)) return; plan = null; const mine = window.W13Hers?.due(); if (mine && Math.random() < 0.45) W13Scares.run('hers', [mine]); else if (p.big && Math.random() < 0.07 && CAST[document.getElementById('character-stage')?.dataset.char]) faceScare(document.getElementById('character-stage').dataset.char); else if (p.go[0] === '@word') wordScare(p.id); else if (p.go[0] === '@ear') earScare(p.id); else if (p.go[0] === '@flood') thoughtFlood(p.id); else if (FACE.includes(p.go[0]) && bare()) W13Scares.run(fresh(BIG.filter(k => !FACE.includes(k) && k !== 'five'), gameState.pace?.used || [])); else W13Scares.run(p.go[0], p.go.slice(1)); };
+  const here = p => plan === p && gameState.currentNode === p.id, fire = p => { if (!here(p)) return; if (document.hidden || scareBlocked(p.id) || document.querySelector('.ping, .slip a, #quick-save-overlay:not(.hidden)')) { later(900, () => fire(p)); return; } plan = null; if (p.big) S()?.dip?.(span(2600, 5600), 0.03); if (p.go[0] === '@face') { faceScare(p.go[1]); return; } const mine = window.W13Hers?.due(); if (mine && Math.random() < 0.45) W13Scares.run('hers', [mine]); else if (p.big && Math.random() < 0.07 && CAST[document.getElementById('character-stage')?.dataset.char]) faceScare(document.getElementById('character-stage').dataset.char); else if (p.go[0] === '@word') wordScare(p.id); else if (p.go[0] === '@ear') earScare(p.id); else if (p.go[0] === '@flood') thoughtFlood(p.id); else if (FACE.includes(p.go[0]) && bare()) W13Scares.run(fresh(BIG.filter(k => !FACE.includes(k) && k !== 'five'), gameState.pace?.used || [])); else W13Scares.run(p.go[0], p.go.slice(1)); };
+  function strike(p, only) {
+    if (!here(p)) return; const k = lead(p, only);
+    if (k === 'cold') { fire(p); return; }
+    if (k === 'drain') { const ms = span(3500, 8500); p.ready = true; S()?.dip?.(ms + 5000, ms / 3600); later(ms + span(0, 1800), () => fire(p)); return; }
+    held = true; S()?.dip?.(k === 'false' ? 1500 : 3200, 0.05);
+    if (k === 'freeze') { later(span(700, 2900), () => { fire(p); setTimeout(() => { held = false; }, 700); }); return; }
+    later(span(1200, 2300), () => { held = false; if (!here(p)) return; p.ready = true; const n = beats.length, from = Date.now(), most = span(2500, 9000), look = () => { if (!here(p)) return; if (beats.length !== n || Date.now() - from > most) { later(span(120, 1100), () => fire(p)); return; } later(80, look); }; look(); });
+  }
   function arm() {
     const p = plan;
-    if (p.how === 'still') { W13Scares.whenStill(p.id, () => fire(p), 1500 + Math.random() * 6000); return; }
-    if (p.how === 'speech') { const at = 0.3 + Math.random() * 0.5, skip = Math.floor(Math.random() * 3); let seen = 0, was = 0; const look = () => { if (!here(p)) return; const now = beats.length; if (now !== was) { was = now; seen += 1; } const n = beatNodes.reduce((a, b) => a + b.full.length, 0), done = beatNodes.reduce((a, b) => a + b.node.data.length, 0); if (isTyping && n > 18 && done / n > at && (seen > skip || !beats.length)) { held = true; S()?.dip?.(2600); timer = setTimeout(() => { fire(p); setTimeout(() => { held = false; }, 700); }, 1500 + Math.random() * 900); return; } if (!isTyping && !beats.length) { p.how = 'still'; arm(); return; } timer = setTimeout(look, 60); }; look(); return; }
-    let from = 0; const wait = 4000 + Math.random() * 8000, look = () => { if (!here(p)) return; const open = choicesContainer.classList.contains('active') && !document.querySelector('.interlude'); if (!open) from = 0; else if (!from) from = Date.now(); else if (Date.now() - from > wait) { const d = Math.random(); if (d < 0.25) { plan = null; return; } if (d < 0.5) { const c = choicesContainer, b = [...c.querySelectorAll('.choice-btn')]; if (b.length > 1) c.append(b[0]); S()?.key?.(); plan = null; return; } fire(p); return; } timer = setTimeout(look, 150); }; look();
+    if (p.how === 'still') { W13Scares.whenStill(p.id, () => strike(p), span(1500, 7500)); return; }
+    if (p.how === 'speech') { const at = span(0.15, 0.85), skip = Math.floor(Math.random() * 3); let seen = 0, was = 0; const look = () => { if (!here(p)) return; const now = beats.length; if (now !== was) { was = now; seen += 1; } const n = beatNodes.reduce((a, b) => a + b.full.length, 0), done = beatNodes.reduce((a, b) => a + b.node.data.length, 0); if (isTyping && n > 18 && done / n > at && (seen > skip || !beats.length)) { strike(p); return; } if (!isTyping && !beats.length) { p.how = 'still'; arm(); return; } later(60, look); }; look(); return; }
+    let from = 0; const wait = span(1500, 12000), look = () => { if (!here(p)) return; const open = choicesContainer.classList.contains('active') && !document.querySelector('.interlude'); if (!open) from = 0; else if (!from) from = Date.now(); else if (Date.now() - from > wait) { const d = Math.random(); if (d < 0.2) { plan = null; return; } if (d < 0.4) { const c = choicesContainer, b = [...c.querySelectorAll('.choice-btn')]; if (b.length > 1) c.append(b[0]); S()?.key?.(); plan = null; return; } strike(p, ['cold', 'drain', 'freeze']); return; } later(150, look); }; look();
   }
 
   const title = document.getElementById('title-screen'); let undo = [];

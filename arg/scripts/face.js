@@ -47,7 +47,6 @@
     }
     x.restore();
   }
-  function noiseUp(ms) { const k = S()?.kit?.(); if (!k) return; const { ctx, master, noise } = k, t = ctx.currentTime, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), d = ms / 1000; s.buffer = noise(d); f.type = 'bandpass'; f.Q.value = 0.8; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(4200, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.55, t + d); s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + d); }
   function sub(sec = 1.1, from = 92) { const k = S()?.kit?.(); if (!k) return; const { ctx, env } = k, o = ctx.createOscillator(), t = ctx.currentTime; o.type = 'triangle'; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(27, t + sec); o.connect(env(1, 0.004, sec)); o.start(); o.stop(t + sec + 0.1); }
   const hit = () => { S()?.scream(); sub(); S()?.thud(); navigator.vibrate?.([90, 40, 220]); };
 
@@ -61,20 +60,20 @@
     many: t => t < 760 ? { many: true, dim: 0.7, seed: Math.floor(t / 90), t } : t < 830 ? null : slam(t - 830)
   };
   const CUE = {
-    lunge: [[60, () => noiseUp(230)], [290, hit]], late: [[0, () => S()?.breath()], [420, () => noiseUp(370)], [790, hit]], crawl: [[0, () => { S()?.breath(); S()?.squelch(2); }], [760, () => noiseUp(390)], [1150, hit]],
-    stare: [[200, () => S()?.thud()], [640, () => S()?.thud()], [1080, () => S()?.thud()], [1520, () => noiseUp(310)], [1830, hit]], stretch: [[0, () => { sub(2.2, 58); S()?.hiss?.(2); }], [900, () => S()?.squelch(2)], [1500, () => S()?.crunch()], [2050, () => { S()?.cut?.(); S()?.thud(); }]], many: [[0, () => { S()?.flies?.(0.8); noiseUp(830); }], [830, hit]]
+    lunge: [[290, hit]], late: [[0, () => S()?.breath()], [790, hit]], crawl: [[0, () => { S()?.breath(); S()?.squelch(2); }], [1150, hit]],
+    stare: [[200, () => S()?.thud()], [640, () => S()?.thud()], [1080, () => S()?.thud()], [1830, hit]], stretch: [[0, () => { sub(2.2, 58); S()?.hiss?.(2); }], [900, () => S()?.squelch(2)], [1500, () => S()?.crunch()], [2050, () => { S()?.cut?.(); S()?.thud(); }]], many: [[0, () => { S()?.flies?.(0.7); }], [830, hit]]
   };
   const pick = (want) => { const seen = window.W13Scares?.seen() || new Set(), left = KINDS.filter(k => !seen.has('o:' + k)); return want && !seen.has('o:' + want) ? want : any(left.length ? left : KINDS); };
 
   function run(who, want, host) {
-    who = AT[who] ? who : 'akiba_mai'; const kind = pick(want), last = LAST[kind], box = document.createElement('div'), cv = document.createElement('canvas'); box.className = `face-scare scare-${kind}`; box.setAttribute('aria-hidden', 'true'); box.append(cv); host.appendChild(box); window.W13Scares?.mark('o:' + kind);
+    who = AT[who] ? who : 'akiba_mai'; const kind = pick(want), peak = CUE[kind].at(-1)[0], wait = kind === 'stretch' || Math.random() < 0.35 ? 0 : kind === 'lunge' ? 80 + Math.random() * 420 : 150 + Math.random() ** 1.6 * 1700, last = LAST[kind] + wait, box = document.createElement('div'), cv = document.createElement('canvas'); box.className = `face-scare scare-${kind}`; box.setAttribute('aria-hidden', 'true'); box.append(cv); host.appendChild(box); window.W13Scares?.mark('o:' + kind);
     const gone = () => { if (!box.isConnected) return; box.remove(); host.classList.remove('shaken'); }, im = new Image(); im.src = portraitSrc(who, 'scare');
     im.decode().then(() => {
-      if (!box.isConnected) return; const f = bake(who, im), k = Math.min(1, 1100 / Math.max(innerWidth, innerHeight)), W = cv.width = Math.round(innerWidth * k), H = cv.height = Math.round(innerHeight * k), x = cv.getContext('2d'); let cue = [...CUE[kind]], shown = null; const start = performance.now();
+      if (!box.isConnected) return; const f = bake(who, im), k = Math.min(1, 1100 / Math.max(innerWidth, innerHeight)), W = cv.width = Math.round(innerWidth * k), H = cv.height = Math.round(innerHeight * k), x = cv.getContext('2d'); let cue = [...CUE[kind]], shown = null; S()?.dip?.(last + 1600 + Math.random() * 2600, 0.04); const start = performance.now();
       if (calm()) { draw(x, W, H, f, { zoom: 1, jaw: 0.3 }); hit(); setTimeout(gone, last); return; }
       (function step(now) {
-        if (!box.isConnected) return; const t = Math.max(0, now - start); while (cue.length && t >= cue[0][0]) { const [at, fn] = cue.shift(); fn(); if (at === CUE[kind].at(-1)[0]) host.classList.add('shaken'); }
-        if (t > last) return; const o = PLAY[kind](t); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+        if (!box.isConnected) return; const real = Math.max(0, now - start), t = !wait || real < peak - 1 ? real : Math.max(peak - 1, real - wait); while (cue.length && t >= cue[0][0]) { const [at, fn] = cue.shift(); fn(); if (at === CUE[kind].at(-1)[0]) host.classList.add('shaken'); }
+        if (real > last) return; const o = PLAY[kind](t); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
         if (o?.many) { const n = W > H ? 5 : 3, m = W > H ? 3 : 5; for (let i = 0; i < n * m; i++) { if (i * 45 > o.t) break; const w = W / n, h = H / m; x.save(); x.beginPath(); x.rect((i % n) * w, Math.floor(i / n) * h, w, h); x.clip(); draw(x, W, H, f, { small: true, same: i > 0, zoom: 1.2 * Math.min(w, h * 0.8) / Math.min(W * 1.04, H * 0.76), dx: (i % n + 0.5) * w - W / 2, dy: (Math.floor(i / n) + 0.5) * h - H * (H > W ? 0.45 : 0.4), dim: o.dim, turn: Math.sin(i * 7.3) * 0.16, jaw: 0.1 + 0.5 * (o.t / 760) ** 2, cut: 3, seed: o.seed }); x.restore(); } } else if (o) { draw(x, W, H, f, { ...o, dx: (o.dx || 0) * k, dy: (o.dy || 0) * k, ghost: (o.ghost || 0) * k }); shown = o; }
         requestAnimationFrame(step);
       })(start);

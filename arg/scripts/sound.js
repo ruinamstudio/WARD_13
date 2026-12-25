@@ -18,7 +18,7 @@
     g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(amount * 2.6, ctx.currentTime + 4);
     s.connect(g).connect(b.g); s.start(0, 1); b.nodes.push(s);
   }
-  let ctx = null, master = null, low = null, bed = null, beat = null;
+  let dips = 0, ctx = null, master = null, low = null, bed = null, beat = null;
   const enabled = () => { try { return localStorage.getItem(KEY) !== '0'; } catch { return true; } };
   const level = name => { try { const v = localStorage.getItem('ward13_vol_' + name); return v === null ? 0.7 : Math.min(100, Math.max(0, Number(v))) / 100; } catch { return 0.7; } };
   function setLevels() { if (!master) return; master.gain.value = level('fx') ** 1.6 * 1.25; low.gain.value = level('bed') ** 1.6 * 1.25; }
@@ -146,7 +146,7 @@
     tooth(v = 0.5) { if (!ready()) return; const t = ctx.currentTime; [2300 + Math.random() * 900, 4100 + Math.random() * 1200].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + 0.03); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime((i ? 0.05 : 0.11) * v + 0.01, t + 0.001); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045); o.connect(g).connect(master); o.start(t); o.stop(t + 0.06); }); },
     key() { if (!ready()) return; const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); s.buffer = noise(0.03); f.type = 'bandpass'; f.frequency.value = 1700 + Math.random() * 900; f.Q.value = 1.5; s.connect(f).connect(env(0.3, 0.001, 0.025)); s.start(); },
     drag() { if (!ready()) return; const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = noise(1.7); f.type = 'lowpass'; f.frequency.setValueAtTime(240, t); f.frequency.linearRampToValueAtTime(620, t + 1.4); g.gain.setValueAtTime(0, t); for (let i = 1; i < 18; i++) g.gain.linearRampToValueAtTime(0.25 + Math.random() * 0.6, t + i * 0.09); g.gain.linearRampToValueAtTime(0, t + 1.65); s.connect(f).connect(g).connect(master); s.start(); },
-    dip(ms) { if (!ctx || !low) return; const t = ctx.currentTime, v = low.gain.value; low.gain.setTargetAtTime(0.0001, t, 0.25); setTimeout(() => { low.gain.cancelScheduledValues(ctx.currentTime); low.gain.setTargetAtTime(level('bed') ** 1.6 * 1.25, ctx.currentTime, 0.9); }, ms); },
+    dip(ms, fade = 0.25) { if (!ctx || !low) return; const my = ++dips, t = ctx.currentTime; low.gain.cancelScheduledValues(t); low.gain.setTargetAtTime(0.0001, t, fade); setTimeout(() => { if (my !== dips) return; low.gain.cancelScheduledValues(ctx.currentTime); low.gain.setTargetAtTime(level('bed') ** 1.6 * 1.25, ctx.currentTime, 0.9); }, ms); },
     ping() { if (!ready()) return; [1318, 1760].forEach((f, i) => setTimeout(() => { const o = ctx.createOscillator(); o.frequency.value = f; o.connect(env(0.22, 0.004, 0.35)); o.start(); o.stop(ctx.currentTime + 0.5); }, i * 110)); },
     sting() { if (!ready()) return; [311, 329.6, 466.2, 987, 1046].forEach(f => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.linearRampToValueAtTime(-240, ctx.currentTime + 1.4); o.connect(env(0.13, 0.008, 1.5)); o.start(); o.stop(ctx.currentTime + 1.7); }); api.thud(); },
     heartbeat(ms) { clearInterval(beat); beat = null; if (!ms || !ready()) return; const go = () => { api.thud(); setTimeout(api.thud, 190); }; go(); beat = setInterval(go, ms); }

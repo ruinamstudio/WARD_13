@@ -2083,7 +2083,6 @@ function playSceneShock(nodeId) {
     if (todo === 'game') { if (window.W13Feel?.scene(nodeId) || window.W13Timed?.scene(nodeId)) return; }
     if (todo === 'own' || todo === 'tee') { window.W13Scares?.scene(nodeId); return; }
     if (todo === 'ear') { setTimeout(() => earScare(nodeId), 2600 + Math.random() * 5000); return; }
-    if (todo.startsWith('face:')) { setTimeout(() => { if (gameState.currentNode === nodeId) sound?.cut(); }, 1500); setTimeout(() => { if (gameState.currentNode === nodeId) faceScare(todo.slice(5), 'late'); }, 4300 + Math.random() * 2600); return; }
     if (!todo) quietWrongness(nodeId, node);
 }
 const WORD_SCARES = { p4_1: '不要', end_roro_2: '嗯', end_yura_2: '都是妳的錯', end_ekuro_5: '很好喔' };
@@ -2106,6 +2105,7 @@ function wordScare(nodeId) {
     el.appendChild(column);
     gameplayScreen.appendChild(el);
     sound?.cut();
+    const late = Math.random() ** 1.5 * 1900 - 500;
     setTimeout(() => {
         const wall = document.createElement('p');
         wall.className = 'word-wall';
@@ -2114,9 +2114,9 @@ function wordScare(nodeId) {
         sound?.scream();
         sound?.crunch();
         navigator.vibrate?.([60, 30, 60, 30, 200]);
-    }, 1150);
-    setTimeout(() => { el.innerHTML = `<p class="word-last">${word}</p>`; sound?.cut(); }, 2050);
-    setTimeout(() => el.remove(), 3300);
+    }, 1150 + late);
+    setTimeout(() => { el.innerHTML = `<p class="word-last">${word}</p>`; sound?.cut(); }, 2050 + late);
+    setTimeout(() => el.remove(), 3300 + late);
 }
 const THOUGHTS = {
     p3_4: { lines: ['殺了我', '好想死', '「妳憑什麼想死？」', '好想逃', '「不知足」', '不能死'], turn: '不能死', last: '不能死，死了會給人添麻煩。' }
@@ -2162,8 +2162,9 @@ function earScare(nodeId) {
     const sound = window.W13Sound;
     const kind = EAR_SCARES[nodeId];
     sound?.cut();
-    if (kind === 'cicada') { setTimeout(() => { if (gameState.currentNode === nodeId) sound?.cicada(); }, 1300); return; }
-    [1500, 2500, 3300, 3900].forEach((at, i) => setTimeout(() => { if (gameState.currentNode === nodeId) { sound?.[kind]?.(); if (i === 3) sound?.thud(); } }, at));
+    const wait = 200 + Math.random() * 3200;
+    if (kind === 'cicada') { setTimeout(() => { if (gameState.currentNode === nodeId) sound?.cicada(); }, wait); return; }
+    [0, 1000 + Math.random() * 900, 1900 + Math.random() * 1500, 3600 + Math.random() * 2600].map(at => at + wait).forEach((at, i) => setTimeout(() => { if (gameState.currentNode === nodeId) { sound?.[kind]?.(); if (i === 3) sound?.thud(); } }, at));
 }
 const TRAPS = {
     p2_2: { who: 'yura', ask: '妳到底能幹嘛？', clock: true,
@@ -2216,7 +2217,7 @@ function trapChoices(nodeId, done) {
             setTimeout(() => {
                 el.remove();
                 setTimeout(done, trap.who ? faceScare(trap.who) : 0);
-            }, trap.who ? 1300 : 700);
+            }, trap.who ? 350 + Math.random() ** 1.4 * 3000 : 700);
         }, 1500);
     };
     el.addEventListener('click', event => {
