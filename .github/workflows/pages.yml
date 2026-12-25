@@ -1,0 +1,51 @@
+name: Deploy WARD_13 to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      # 中文原稿 → 日文（預設）、繁中、簡中、英文、韓文，各一份
+      - name: Build every language
+        run: |
+          npm install --no-save --no-package-lock acorn@8 acorn-walk@8
+          node tools/i18n/build.js _site
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      # Pages 的來源如果還是「從分支發佈」，GitHub 會自己把中文原稿也放上去。等它放完再放，才不會被蓋掉
+      - name: Wait for the branch deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 10
+          for i in $(seq 40); do
+            left=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=${{ github.sha }}&per_page=50" -q '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment" and .status != "completed")] | length') || left=0
+            [ "$left" = 0 ] && break
+            sleep 6
+          done
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

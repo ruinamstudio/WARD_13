@@ -1,0 +1,58 @@
+(function () {
+  'use strict';
+  const FIX = { p3_4: 'face:roro', p4_waiting: 'face:sai', end_mizore_3: 'own', end_yura_6: 'own', end_roro_2: 'tee', end_zetsu_3: 'ear', end_ekuro_5: 'own', end_mahiru_4: 'own', end_sai_2: 'own', end_yoi_2: 'own', end_hina_3b: 'own', end_rinbaku_cage: 'own' };
+  const BIG = ['@word', '@ear', 'fall', 'roll', 'lick', 'ears', 'gash', 'torn', 'dents', 'sewn', 'cluster', 'gag', 'teeth', 'hair', 'stitch', 'eggs', 'peek', 'crack', 'knock', 'bug', 'hands', 'five', 'snow', 'split', 'smile', ...W13Scares.plus.big];
+  const SMALL = ['@flood', 'blink', 'frozen', 'rewrite', 'shadow', 'flip', 'cursor', 'erase', 'same', 'again', 'lock', 'battery', 'typing', 'loading', 'feet', 'days', 'voicemail', 'consent', 'search', 'drop', 'invert', 'call', 'dark', 'captcha', 'sale', ...W13Scares.plus.small];
+  const LOVE = ['smile', 'captcha', 'call', 'hair', 'sale'], FACE = ['torn', 'fall', 'sewn', 'truth', 'pupils', 'neck', 'closer', 'lens', 'pixel'];
+  const GAME = { 'phase-1': ['p1_recoil'], 'phase-2': ['p2_vanity', 'p2_mirror_cover', 'p2_mirror_repeat', 'p2_mirror_smile', 'p2_3'], 'phase-3': ['p3_3', 'p3_rehearsal'], 'phase-4': ['p4_linen', 'p4_3', 'p4_statement'], end_rinbaku: ['end_rinbaku_cage_2', 'end_rinbaku_cage_4'] };
+  const S = () => window.W13Sound, any = a => a[Math.floor(Math.random() * a.length)];
+  const part = id => id.startsWith('end_') ? id.match(/^end_[a-z]+/)[0] : story[id]?.phase || '';
+  const book = id => { const all = gameState.pace || (gameState.pace = { since: 9, used: [] }); const k = part(id); return [all, all[k] || (all[k] = { big: 0, small: 0, game: 0, pick: any(GAME[k] || ['']), most: 1 + Math.floor(Math.random() * 2) })]; };
+  const fresh = (list, used) => { const real = list.filter(k => k[0] !== '@'), left = real.filter(k => !used.includes(k)), seen = W13Scares.seen(), never = left.filter(k => !seen.has(k)), best = never.filter(k => LOVE.includes(k)); return any(best.length && Math.random() < 0.4 ? best : never.length ? never : left.length ? left : real); };
+  const bare = () => { const st = document.getElementById('character-stage'); return !st || st.classList.contains('hidden') || st.classList.contains('behind-cg'); };
+  let plan = null, timer = 0, held = false;
+  const quiet = id => /^(p2_stairs|day_|aside_|white_door|start$)/.test(id) || id === 'diagnosis' || /_method$|_cage_[56]$|^end_rinbaku(_\d|$)/.test(id);
+
+  function decide(id, own, read) {
+    own = own || (WORD_SCARES[id] ? ['@word'] : EAR_SCARES[id] ? ['@ear'] : THOUGHTS[id] ? ['@flood'] : null);
+    clearTimeout(timer); held = false; plan = null; const [all, b] = book(id); all.since += 1;
+    if (FIX[id] && !read) { all.since = 0; b.big += 1; if (!FIX[id].startsWith('face:') || Math.random() < 0.3) return FIX[id]; const go = [fresh(BIG, all.used)]; if (go[0] === 'five') go.push(any(['eye', 'ear', 'nose', 'lips', 'tongue', 'nail'])); all.used = [...all.used, go[0]].slice(-40); plan = { id, go, big: false, how: 'speech' }; arm(); return 'mine'; }
+    if (quiet(id) || skipMode) return '';
+    if (!read && GAME[part(id)]?.includes(id)) { if (!b.game && b.pick === id || !b.game && !GAME[part(id)].some(k => k !== id && !gameState.history.some(h => h.node === k)) && Math.random() < 0.5) { b.game = 1; all.since = 0; return 'game'; } if (part(id) === 'phase-3' && id === 'p3_3' && !b.game) { b.game = 1; all.since = 0; return 'game'; } }
+    const double = all.last === 1 && all.since === 1 && Math.random() < 0.05; if (all.since < 3 && !double) { all.last = 0; return ''; }
+    const first = part(id) === 'phase-1', roll = Math.random(), big = !first && !b.big && !Object.keys(FIX).some(k => part(k) === part(id)) && roll < 0.22, small = !big && b.small < b.most && roll < 0.42; if (!big && !small) return '';
+    if (first && !isArchivePolluted() && Math.random() < 0.5) return '';
+    b[big ? 'big' : 'small'] += 1; all.since = 0; all.last = 1; const mine = own && !all.used.includes(own[0]) && BIG.includes(own[0]) === big ? own : null, go = mine || [fresh(big ? BIG : SMALL, all.used)]; all.used = [...all.used, go[0]].slice(-40);
+    if (go[0] === 'five' && !go[1]) go.push(any(['eye', 'ear', 'nose', 'lips', 'tongue', 'nail']));
+    plan = { id, go, big, how: story[id].choices && Math.random() < 0.6 ? 'choice' : Math.random() < 0.55 ? 'speech' : 'still' }; arm(); return 'mine';
+  }
+  const here = p => plan === p && gameState.currentNode === p.id, fire = p => { if (!here(p)) return; plan = null; const mine = window.W13Hers?.due(); if (mine && Math.random() < 0.45) W13Scares.run('hers', [mine]); else if (p.big && Math.random() < 0.07 && CAST[document.getElementById('character-stage')?.dataset.char]) faceScare(document.getElementById('character-stage').dataset.char); else if (p.go[0] === '@word') wordScare(p.id); else if (p.go[0] === '@ear') earScare(p.id); else if (p.go[0] === '@flood') thoughtFlood(p.id); else if (FACE.includes(p.go[0]) && bare()) W13Scares.run(fresh(BIG.filter(k => !FACE.includes(k) && k !== 'five'), gameState.pace?.used || [])); else W13Scares.run(p.go[0], p.go.slice(1)); };
+  function arm() {
+    const p = plan;
+    if (p.how === 'still') { W13Scares.whenStill(p.id, () => fire(p), 1500 + Math.random() * 6000); return; }
+    if (p.how === 'speech') { const at = 0.3 + Math.random() * 0.5, skip = Math.floor(Math.random() * 3); let seen = 0, was = 0; const look = () => { if (!here(p)) return; const now = beats.length; if (now !== was) { was = now; seen += 1; } const n = beatNodes.reduce((a, b) => a + b.full.length, 0), done = beatNodes.reduce((a, b) => a + b.node.data.length, 0); if (isTyping && n > 18 && done / n > at && (seen > skip || !beats.length)) { held = true; S()?.dip?.(2600); timer = setTimeout(() => { fire(p); setTimeout(() => { held = false; }, 700); }, 1500 + Math.random() * 900); return; } if (!isTyping && !beats.length) { p.how = 'still'; arm(); return; } timer = setTimeout(look, 60); }; look(); return; }
+    let from = 0; const wait = 4000 + Math.random() * 8000, look = () => { if (!here(p)) return; const open = choicesContainer.classList.contains('active') && !document.querySelector('.interlude'); if (!open) from = 0; else if (!from) from = Date.now(); else if (Date.now() - from > wait) { const d = Math.random(); if (d < 0.25) { plan = null; return; } if (d < 0.5) { const c = choicesContainer, b = [...c.querySelectorAll('.choice-btn')]; if (b.length > 1) c.append(b[0]); S()?.key?.(); plan = null; return; } fire(p); return; } timer = setTimeout(look, 150); }; look();
+  }
+
+  const title = document.getElementById('title-screen'); let undo = [];
+  const clean = () => { undo.forEach(f => f()); undo = []; };
+  function menu() {
+    clean(); if (!title.classList.contains('active') || title.classList.contains('hidden') || !Object.keys(getUnlockedEndings()).length) return; const r = Math.random();
+    if (r < 0.04) { const list = [...title.querySelectorAll('.menu-btn')].filter(b => b.offsetParent && b.id !== 'btn-start'), b = any(list); if (!b) return; const old = b.textContent; b.textContent = any(['她在後面', '不要看', '離不開', '門鎖著', '還有誰']); const back = () => { if (b.textContent !== old) { b.textContent = old; S()?.key?.(); } b.removeEventListener('pointerenter', back); b.removeEventListener('focus', back); }; b.addEventListener('pointerenter', back); b.addEventListener('focus', back); undo.push(back); return; }
+    if (r < 0.07) { const met = Object.keys(CAST).filter(k => getUnlockedEndings()[`end_${k}`]), d = document.createElement('img'); d.className = 'extra-one'; d.alt = ''; d.setAttribute('aria-hidden', 'true'); d.src = portraitSrc(any(met.length ? met : ['akiba_mai']), 'surface'); title.appendChild(d); const go = e => { const q = d.getBoundingClientRect(); if (e.clientX > q.left - 40 && e.clientX < q.right + 40) { d.remove(); S()?.breath(); removeEventListener('pointermove', go); } }; addEventListener('pointermove', go); undo.push(() => { d.remove(); removeEventListener('pointermove', go); }); return; }
+    if (r < 0.09) { title.dataset.late = '1'; undo.push(() => { delete title.dataset.late; }); return; }
+    if (r < 0.10) { const d = document.createElement('div'); d.className = 'watcher'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i><b></b></i><i><b></b></i>'; title.appendChild(d); const go = e => d.querySelectorAll('i').forEach(i => { const q = i.getBoundingClientRect(), x = e.clientX - q.left - q.width / 2, y = e.clientY - q.top - q.height / 2, n = Math.hypot(x, y) || 1, m = Math.min(1, n / 240); i.firstChild.style.transform = `translate(${x / n * q.width * 0.24 * m}px,${y / n * q.height * 0.16 * m}px)`; }); addEventListener('pointermove', go); undo.push(() => { d.remove(); removeEventListener('pointermove', go); }); }
+  }
+  let up = false; new MutationObserver(() => { const now = title.classList.contains('active') && !title.classList.contains('hidden'); if (now !== up) { up = now; if (now) menu(); else clean(); } }).observe(title, { attributes: true, attributeFilter: ['class'] });
+  document.getElementById('btn-start')?.addEventListener('click', e => { if (title.dataset.late !== '1') return; e.stopImmediatePropagation(); e.preventDefault(); delete title.dataset.late; const d = document.createElement('div'); d.className = 'late-black'; document.body.appendChild(d); S()?.cut?.(); setTimeout(() => { d.remove(); e.target.click(); }, 3000); }, true);
+
+  const once = k => { const key = 'ward13_keys', v = (localStorage.getItem(key) || '').split(','); if (v.includes(k)) return false; localStorage.setItem(key, [...v, k].filter(Boolean).join(',')); return true; };
+  const kept = () => { try { return JSON.parse(localStorage.getItem('ward13_aside') || '{}'); } catch { return {}; } };
+  document.getElementById('btn-save')?.addEventListener('click', () => { if (kept().roro && !gameState.history.some(h => h.node === 'aside_roro') && once('save')) showSlip('〔已存檔。包含那句話。〕'); });
+  document.getElementById('btn-auto')?.addEventListener('click', () => { if (autoPlay && getUnlockedEndings().end_yoi && once('auto')) speakFromMemory('end_yoi', '終於不用你按了呀～', 700); });
+  document.getElementById('btn-menu')?.addEventListener('click', e => {
+    if (!getUnlockedEndings().end_rinbaku || !once('menu')) return; e.stopImmediatePropagation(); const d = document.createElement('div'); d.className = 'ask-leave'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.innerHTML = '<div><p>要離開了嗎？</p><button type="button" class="btn">離開</button><button type="button" class="btn">那我明天再來</button></div>';
+    const [a, b] = d.querySelectorAll('button'); a.onclick = () => { d.remove(); showTitleScreen(); }; b.onclick = () => { d.remove(); S()?.breath(); e.target.focus(); }; d.addEventListener('click', v => v.stopPropagation()); document.body.appendChild(d); b.focus();
+  }, true);
+  window.W13Pace = { plan: () => plan, decide, menu, held: () => held, FIX };
+})();

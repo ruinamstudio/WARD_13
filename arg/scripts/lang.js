@@ -1,0 +1,24 @@
+(function () {
+  'use strict';
+  const DIR = { ja: '', zh: 'zh/', 'zh-Hans': 'zh-hans/', en: 'en/', ko: 'ko/' }, NAME = { ja: '日本語', en: 'English', ko: '한국어', zh: '繁體中文', 'zh-Hans': '简体中文' };
+  const now = window.W13_LANG, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, set = (v, pick) => { try { localStorage.setItem('ward13_lang', v); if (pick) localStorage.setItem('ward13_lang_pick', v); } catch { } };
+  if (!now) return;
+  const here = new URL('../../', document.currentScript.src), root = now === 'ja' ? here : new URL('../', here);
+  const to = lang => new URL(DIR[lang], root).href + location.href.slice(here.href.length);
+  const go = lang => { if (!(lang in DIR) || lang === now) return; set(lang, true); location.href = to(lang); };
+  const q = new URLSearchParams(location.search), ask = q.get('lang');
+  if (ask !== null) { q.delete('lang'); const rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? `?${rest}` : '') + location.hash); }
+  if (ask in DIR && ask !== now) { set(ask, true); window.W13Moved = true; location.replace(to(ask)); }
+  else if (ask === now) set(now, true);
+  else if (now !== 'ja') set(now);
+  else {
+    const want = get('ward13_lang_pick') || 'ja'; set(want);
+    if (want !== 'ja' && want in DIR && !location.pathname.includes('/preview/')) { window.W13Moved = true; location.replace(to(want)); }
+  }
+  const fill = () => {
+    document.querySelectorAll('select[data-lang]').forEach(s => { if (s.options.length) return; Object.entries(NAME).forEach(([k, n]) => s.add(new Option(n, k, k === now, k === now))); s.onchange = () => go(s.value); s.closest('[hidden]')?.removeAttribute('hidden'); });
+    document.querySelectorAll('[data-lang-row]').forEach(d => { if (d.childElementCount) return; d.hidden = false; Object.entries(NAME).forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.lang = k; b.textContent = n; if (k === now) b.setAttribute('aria-current', 'true'); b.onclick = () => go(k); d.appendChild(b); }); });
+  };
+  document.addEventListener('DOMContentLoaded', fill);
+  window.W13Lang = { go, fill, now, DIR, NAME };
+})();

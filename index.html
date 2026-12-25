@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8"><link rel="icon" type="image/png" href="arg/assets/img/favicon.png">
+    <script src="arg/scripts/entry-route.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="WARD_13／虫單蟲虫虫虫：心理恐怖視覺小說。取材自作者真實經歷，人物與情節經合成及虛構化。">
+    <meta property="og:title" content="WARD_13／虫單蟲虫虫虫">
+    <meta property="og:description" content="痛苦之所以真實，是因為愛也曾存在。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ruinamstudio.github.io/WARD_13/assets/key.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0d0a0c">
+    <title>WARD_13／虫單蟲虫虫虫</title>
+    <link rel="stylesheet" href="style.css?v=20261229a">
+    <link rel="stylesheet" href="arg/styles/scrawl.css?v=3">
+    <link rel="stylesheet" href="arg/styles/scares.css?v=20261230l">
+    <link rel="stylesheet" href="arg/styles/curtain.css?v=6">
+    <link rel="stylesheet" href="arg/styles/board.css?v=1">
+</head>
+<body>
+    <!--
+        你連這裡都翻。
+
+        好。那我說一件沒有寫進遊戲裡的事。
+
+        後來很多人問我，那時候在想什麼。
+        他們希望我說，很害怕，很痛，很想死。
+
+        其實我在想，明天早八要點名。
+
+        （名簿上十二個名字，只有一個不是她的筆跡。主控台裡可以翻到背面。）
+
+        家裡還有人。叫名字，會出來。
+    -->
+    <div id="game-container">
+
+        <div id="phone-screen" class="screen active">
+            <div class="phone-shell" aria-label="手機聊天紀錄">
+                <header class="phone-header">
+                    <strong id="phone-group-name">同好會（11）</strong>
+                    <small id="phone-online-count">9 人在線上</small>
+                </header>
+                <div id="phone-chat" class="phone-chat" role="button" tabindex="0" aria-label="點擊讀取下一則聊天訊息"></div>
+                <div id="phone-typing" class="phone-typing hidden" aria-hidden="true"><em id="phone-typing-text"></em></div>
+                <footer class="phone-actions">
+                    <p id="phone-tap-hint" class="phone-tap-hint">點一下畫面，讀下一則</p>
+                    <button id="btn-open-archive" class="phone-primary" disabled>開啟附件</button>
+                    <button id="btn-skip-chat" class="phone-skip">略過</button>
+                </footer>
+            </div>
+        </div>
+
+        <div id="warning-screen" class="screen hidden">
+            <div class="warning-sheet">
+                <div class="lang-row" data-lang-row hidden></div>
+                <h1 class="warning-title">WARNING:<br>PSYCHOLOGICAL HORROR</h1>
+                <p>本作品包含以下內容，可能會引起極度不適、焦慮或創傷觸發：</p>
+                <ul class="warning-list">
+                    <li>自殺意念與自殘行為</li>
+                    <li>非合意性行為與性暴力的隱喻</li>
+                    <li>醫療濫用與藥物成癮</li>
+                    <li>強烈的解離與精神恐怖描寫</li>
+                    <li>突發的聲音與閃爍畫面</li>
+                </ul>
+                <p>此網站不適合心理狀態不穩定者、未滿 18 歲者瀏覽。<br>若您在遊玩過程中感到不適，請<strong>立即關閉網頁</strong>並尋求專業協助。</p>
+                <div class="warning-actions">
+                    <button id="btn-enter" class="btn btn-solid">我已滿 18 歲且心理狀態良好，願意承擔風險</button>
+                    <a id="btn-leave" class="btn" href="arg/index.html">離開此網站</a>
+                </div>
+                <div class="disclaimer">
+                    <p>本作取材自作者真實經歷，人物與情節經合成及虛構化。登場人物皆為成年人。</p>
+                    <p class="verse">「烈日消散與愛意褪去，<br>迷失於瘋狂之中，終將滅亡。」</p>
+                    <p>痛苦之所以真實，是因為愛也曾存在。</p>
+                    <p class="patient-note">Patient insists that the figures resemble "idols from Odaiba."<br>This symptom has been documented.<br>Further discussion is not recommended.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="title-screen" class="screen hidden">
+            <div class="title-block">
+                <h1 class="game-title">WARD_13</h1>
+                <p class="subtitle">虫單蟲虫虫虫</p>
+            </div>
+            <nav class="menu" aria-label="主選單">
+                <button id="btn-start" class="menu-btn">開始</button>
+                <button id="btn-load" class="menu-btn">繼續</button>
+                <button id="btn-chars" class="menu-btn">名簿</button>
+                <button id="btn-board" class="menu-btn">黑板</button>
+                <button id="btn-gallery" class="menu-btn">結局</button>
+                <button id="btn-settings" class="menu-btn">設定</button>
+            </nav>
+            <aside id="support-door-panel" class="support-door-panel hidden" aria-hidden="true">
+                <p>想看更完整的《WARD_13》？<br>那我邀請你成為 13 號病人。</p>
+                <p>翻譯：我窮到脫褲了，但我還想創作。</p>
+                <a id="support-door-link" class="support-door-link" href="arg/donate.html" target="_blank" rel="noopener noreferrer" hidden>請我喝咖啡</a>
+                <p id="support-door-soon">贊助的地方還在準備，先不用掏錢。</p>
+                <small>這是贊助作者創作，不是公益捐款。</small>
+                <small id="support-door-status">記得評估自己的經濟狀況，真的想贊助再投錢就好。希望大家都能平安快樂。</small>
+            </aside>
+            <div class="title-foot">
+                <p id="reader-clearance" class="reader-clearance"></p>
+                <p><a href="PRIVACY.md" target="_blank" rel="noopener noreferrer">隱私說明</a></p>
+                <p class="artist">主視覺　<span lang="ko">차라랑</span>　委託繪製</p>
+                <p id="credits-easter-egg" class="credits-clickable" role="button" tabindex="0">作者　秋葉蒔</p>
+            </div>
+        </div>
+
+        <div id="settings-screen" class="screen page hidden">
+            <div class="page-inner">
+                <header class="page-head"><h1>設定</h1><button id="btn-back-settings" class="btn">返回</button></header>
+                <div class="setting-item" hidden><label for="lang-select">語言</label><select id="lang-select" data-lang></select></div>
+                <div class="setting-item"><label for="brightness-slider">畫面亮度</label><input type="range" id="brightness-slider" min="30" max="200" value="100" step="1"><span id="brightness-val" class="slider-val">100%</span></div>
+                <div class="setting-item"><label for="volume-bed">背景聲音</label><input type="range" id="volume-bed" min="0" max="100" step="1"><span id="volume-bed-val" class="slider-val"></span></div>
+                <div class="setting-item"><label for="volume-fx">驚嚇聲音</label><input type="range" id="volume-fx" min="0" max="100" step="1"><span id="volume-fx-val" class="slider-val"></span></div>
+                <div class="setting-item pace"><span id="pace-label">閱讀節奏</span><div class="pace-row" role="group" aria-labelledby="pace-label"><button type="button" class="btn" data-pace="slow">慢</button><button type="button" class="btn" data-pace="normal">普通</button><button type="button" class="btn" data-pace="fast">快</button></div></div>
+                <p id="speed-sample" class="speed-sample" aria-hidden="true" data-text="放學了。大家都走了……你還在這裡嗎？"></p>
+                <p class="page-note">想要更細，拉下面兩條。</p>
+                <div class="setting-item"><label for="typespeed-slider">文字速度</label><input type="range" id="typespeed-slider" min="5" max="45" value="30" step="1"><span id="typespeed-val" class="slider-val"></span></div>
+                <div class="setting-item"><label for="autospeed-slider">自動播放間隔</label><input type="range" id="autospeed-slider" min="1.5" max="20" value="2.5" step="0.1"><span id="autospeed-val" class="slider-val"></span></div>
+                <p id="speed-note" class="page-note"></p>
+                <section class="save-manager">
+                    <h2>存檔</h2>
+                    <div id="save-slot-grid" class="save-slot-grid" aria-label="存檔欄位"></div>
+                    <div id="save-slot-info" class="save-slot-info"></div>
+                    <div class="save-slot-actions">
+                        <button id="btn-save-settings" class="btn">存在這格</button>
+                        <button id="btn-load-slot" class="btn">讀取這格</button>
+                        <button id="btn-delete-slot" class="btn">刪除這格</button>
+                    </div>
+                </section>
+                <p class="page-note">實況主模式只會塗黑令人不適的文字。</p>
+                <div class="setting-buttons">
+                    <button id="btn-fullscreen" class="btn">全螢幕</button>
+                    <button id="btn-clear-save" class="btn danger">清除所有紀錄</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gallery-screen" class="screen page hidden">
+            <div class="page-inner">
+                <header class="page-head"><h1>殺死秋葉蒔的十種方法　<span id="ending-progress"></span></h1><button id="btn-back-gallery" class="btn">返回</button></header>
+                <p id="gallery-hint" class="page-note"></p>
+                <div id="gallery-grid" class="gallery-grid"></div>
+                <div id="gallery-side" class="gallery-side"></div>
+                <h2 class="cg-title">看過的畫面　<span id="cg-count"></span></h2>
+                <div id="cg-wall" class="cg-wall"></div>
+            </div>
+        </div>
+
+        <div id="chars-screen" class="screen page hidden">
+            <div class="page-inner">
+                <header class="page-head"><h1>同好會名簿</h1><button id="btn-back-chars" class="btn">返回</button></header>
+                <p id="chars-subtitle" class="page-note"></p>
+                <div id="roster" class="roster"></div>
+                <article id="roster-detail" class="roster-detail hidden" aria-live="polite"></article>
+            </div>
+        </div>
+
+        <div id="gameplay-screen" class="screen hidden">
+            <div id="scene-bg" class="scene-bg" aria-hidden="true"></div>
+            <div id="scene-cg" class="scene-cg" aria-hidden="true"></div>
+            <div id="gameplay-stage" class="gameplay-stage solo-mode">
+                <aside id="character-stage" class="character-stage hidden">
+                    <img id="character-portrait-img" class="character-portrait-img" src="" alt="" decoding="async">
+                </aside>
+                <div class="story-column">
+                    <p class="scene-line"><span id="phase-indicator"></span><span id="scene-location"></span></p>
+                    <div id="nameplate" class="nameplate hidden" aria-live="polite">
+                        <strong id="character-name"></strong>
+                        <small id="character-role"></small>
+                    </div>
+                    <div id="text-container" class="text-container">
+                        <div id="history-log" hidden></div>
+                        <div id="current-text"></div>
+                        <span id="caret" class="caret" hidden></span>
+                    </div>
+                    <div id="choices-container" class="choices-container hidden" role="group" aria-label="選項"></div>
+                    <div id="advance-prompt" class="advance-prompt hidden" aria-hidden="true"><span>繼續</span></div>
+                </div>
+            </div>
+            <div id="bug-flood-container"></div>
+            <div id="idle-watcher" class="idle-watcher hidden" aria-hidden="true"><p id="idle-watcher-text"></p></div>
+            <div id="white-door-scene" class="white-door-scene hidden" aria-label="黑暗盡頭的白門">
+                <button id="btn-white-door" class="white-door" type="button" aria-label="打開白門"><span class="white-door-knob"></span></button>
+                <p>門外有人說，妳已經康復了。</p>
+            </div>
+            <div id="quick-save-overlay" class="quick-save-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quick-save-title">
+                <div class="quick-save-panel">
+                    <div class="page-head"><h2 id="quick-save-title">存在哪一格？</h2><button id="btn-close-quick-save" class="btn" type="button">取消</button></div>
+                    <div id="quick-save-grid" class="save-slot-grid"></div>
+                </div>
+            </div>
+            <div id="log-overlay" class="log-overlay hidden" role="dialog" aria-modal="true" aria-label="回顧">
+                <div class="log-bar">
+                    <div id="log-tabs" class="log-tabs" role="group" aria-label="篩選"></div>
+                    <button id="log-top" class="log-tool" type="button">最上面</button>
+                    <button id="btn-close-log" class="log-tool log-close" type="button">關閉</button>
+                </div>
+                <div id="log-content" class="log-content" tabindex="-1"></div>
+            </div>
+            <div class="ui-controls">
+                <button id="btn-roster" class="control-btn">名簿</button>
+                <button id="btn-log" class="control-btn">回顧</button>
+                <button id="btn-save" class="control-btn">存檔</button>
+                <button id="btn-auto" class="control-btn">自動</button>
+                <button id="btn-skip" class="control-btn">快轉</button>
+                <button id="btn-game-settings" class="control-btn">設定</button>
+                <button id="btn-menu" class="control-btn">離開</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="story.js?v=20261230a"></script>
+    <script src="arg/data/chart.js?v=20261229b"></script>
+    <script src="arg/data/scrawl-map.js?v=3"></script>
+    <script src="arg/scripts/scrawl.js?v=3"></script>
+    <script src="arg/scripts/door.js"></script>
+    <script src="narrative.js?v=20261228y"></script>
+    <script src="arg/scripts/sound.js?v=19"></script>
+    <script src="arg/scripts/voices.js?v=7"></script>
+    <script src="arg/data/support.js?v=1"></script>
+    <script src="script.js?v=20261230a"></script>
+    <script src="arg/scripts/family.js?v=4"></script>
+    <script src="arg/scripts/flesh.js?v=7"></script>
+    <script src="arg/scripts/real.js?v=4"></script>
+    <script src="arg/scripts/feel.js?v=2"></script>
+    <script src="arg/scripts/scares.js?v=20261230gn"></script>
+    <script src="arg/scripts/face.js?v=4n"></script>
+    <script src="arg/data/full.js?v=2"></script>
+    <script src="arg/scripts/blood.js?v=2n"></script>
+    <script src="arg/scripts/gross.js?v=3n"></script>
+    <script src="arg/scripts/more.js?v=12n"></script>
+    <script src="arg/scripts/hers.js?v=14n"></script>
+    <script src="arg/scripts/timed.js?v=20261230bn"></script>
+    <script src="arg/scripts/arcade.js?v=20261228zgn"></script>
+    <script src="arg/scripts/quiet.js?v=20261230an"></script>
+    <script src="arg/scripts/stay.js?v=20261228y"></script>
+    <script src="arg/scripts/beyond.js?v=2"></script>
+    <script src="arg/scripts/traces.js"></script>
+    <script src="arg/scripts/linger.js"></script>
+    <script src="arg/scripts/unsaid.js"></script>
+    <script src="arg/scripts/day.js"></script>
+    <script src="arg/data/board.js?v=1"></script>
+    <script src="arg/data/board-map.js?v=1"></script>
+    <script src="arg/scripts/board.js?v=1"></script>
+    <script src="arg/scripts/aside.js?v=20261229a"></script>
+    <script src="arg/scripts/pace.js?v=8n"></script>
+    <script src="arg/scripts/curtain.js?v=8"></script>
+    <script src="arg/scripts/proof.js?v=8n"></script>
+    <script src="arg/data/eleventh.js?v=6"></script>
+    <script src="arg/scripts/eleventh.js?v=7"></script>
+    <script src="arg/data/arg-manifest.js?v=20261229b"></script>
+    <script src="arg/scripts/arg-bridge.js?v=20261229b"></script>
+</body>
+</html>

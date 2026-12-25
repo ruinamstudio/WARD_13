@@ -1,0 +1,35 @@
+// 五個字走到這裡。
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id), S = () => window.W13Sound, wait = ms => new Promise(r => setTimeout(r, ms)), plate = $('plate'), pick = $('pick'), rage = $('rage'), sorry = $('sorry'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const say = async (t, ms) => { $('say').textContent = t; await wait(ms ?? 1300 + t.length * 95); }, ask = list => new Promise(r => { pick.innerHTML = ''; list.forEach(([t, v, k = 1]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.style.fontSize = `${k * 1.25}rem`; b.onclick = () => { pick.innerHTML = ''; r(v); }; pick.appendChild(b); }); });
+  const NO = ['「真的不吃？很好吃耶。」', '「吃一口就好。」', '「我特地去買的。」', '「妳不是最喜歡吃這個？」', '「頭痛就更要吃東西啊。」', '「妳這樣，大家很掃興。」', '「一口。就一口。嘴巴張開。」', '「妳是不是不喜歡爸爸？」'];
+  const RAGE = ['「妳為什麼要讓她知道那很傷人！」', '「妳就繼續嘻皮笑臉沒關係！」', '「反正妳這輩子也就這樣了！」', '「家裡的貓都比妳有用！」', '「別再整天把努力掛在嘴邊！」', '「妳到底能幹嘛！」', '「哭什麼哭！」', '「我早就看清妳是怎樣的人！」', '「連廢物都不如！」', '「養妳有什麼用！」', '「妳說話啊！」', '「妳還敢頂嘴！」'];
+  async function offer() {
+    plate.innerHTML = '<img src="assets/img/flesh/sausage.webp" alt=""><img class="b" src="assets/img/flesh/finger.webp" alt="">'; const [a, b] = plate.children, near = n => { plate.style.setProperty('--z', `${34 + n * 13}vmin`); plate.style.setProperty('--r', `${-8 + n * 3}deg`); b.style.opacity = Math.max(0, (n - 3) / 4); a.style.opacity = n > 6 ? 0 : 1; }; near(0);
+    await say('爬山。妳的頭很痛。'); await say('他拿著一根烤香腸走過來。'); $('say').textContent = '「要不要吃？」';
+    for (let n = 0; n <= NO.length; n++) { const last = n === NO.length, eat = await ask([['要', true, 1 + n * 0.09], [last ? '我說我不要！' : '不要', false, last ? 1.25 : 1 - n * 0.07]]); if (eat) { S()?.chew(); a.style.opacity = b.style.opacity = 0; await say('妳吃了。'); await say(n > 3 ? '有一點硬硬的東西，卡在牙齒中間。\n妳用舌頭把它推出來。是指甲。' : '頭還是很痛。'); await say('大家都很開心。'); await ask([['再來一次', 1]]); return offer(); } if (last) break; near(n + 1); S()?.squelch(0.6 + n * 0.3); $('say').textContent = NO[n]; }
+    S()?.cut(); a.style.opacity = b.style.opacity = 0; await say('……', 2600); await say('他摸摸鼻子，走到旁邊，自己吃掉了。'); await say('什麼事都沒有發生。\n一整天，大家都像沒事的人一樣。'); await say('天快黑的時候，妳們一起跑著趕上火車。\n風很涼。妳差一點就覺得很開心。'); await say('媽媽坐到妳旁邊，小聲說：\n「去跟爸爸道歉。」', 1500);
+  }
+  async function apologize() {
+    await ask([['對不起', 1, 0.8]]); $('say').textContent = ''; document.body.style.background = '#3a0608'; let n = 0, more = 1; S()?.scream?.();
+    const shout = t => { const e = document.createElement('b'), z = 1.4 + Math.random() * 2.6 + n * 0.12; e.textContent = t; e.style.cssText = `font-size:${z}rem;left:${Math.random() * 62 - 4}%;top:${Math.random() * 86}%;transform:rotate(${Math.random() * 24 - 12}deg)`; rage.appendChild(e); if (!calm) e.animate([{ scale: '2.4', opacity: 0 }, { scale: '1', opacity: 1 }], { duration: 160 }); S()?.thud(); navigator.vibrate?.(50); if (!calm) document.querySelector('main').animate([{ translate: '-9px 4px' }, { translate: '7px -5px' }, { translate: '0 0' }], 190); };
+    shout(RAGE[0]);
+    await new Promise(done => { const spawn = () => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '對不起'; const z = Math.max(0.6, 1.05 - n * 0.03); b.style.cssText = `left:${6 + Math.random() * 66}%;top:${8 + Math.random() * 78}%;transform:scale(${z})`; b.onclick = () => { b.disabled = true; b.style.opacity = 0.25; n += 1; shout(RAGE[n % RAGE.length]); if (n % 2) shout(RAGE[(n * 5) % RAGE.length]); if (n >= 13) { done(); return; } const add = n < 6 ? 2 : 1; for (let i = 0; i < add; i++) { more += 1; spawn(); } }; sorry.appendChild(b); if (more === 1) b.focus({ preventScroll: true }); }; spawn(); });
+    await wait(500); S()?.cut(); sorry.innerHTML = ''; rage.innerHTML = ''; document.body.style.background = '#0c0807'; await say('……', 3000); await say('他罵完了。他去睡了一下。'); await say('他走回來，說：\n「剛才說的那些，妳不要放在心上。」'); await say('媽媽問，晚餐要吃什麼。', 3600);
+  }
+  async function drive() {
+    document.body.style.background = '#7a3d18'; await say('……妳還記得更早的事。', 2800); await say('他抱著妳，坐在電腦前面。\n他握方向盤。妳負責按空白鍵。', 1800); $('say').textContent = '';
+    plate.innerHTML = '<canvas width="720" height="420"></canvas>'; const g = plate.firstChild.getContext('2d'); let z = 0, v = 1.2, press = 0, x = 0, end = 0, stop = false; const CHEER = ['「好棒！」', '「再按！再按！」', '「妳好會喔！」', '「第一名！」', '「我們家小蒔最厲害了！」'];
+    const hit = () => { if (stop) return; v = Math.min(9, v + 1.6); press += 1; S()?.note?.(523 + (press % 5) * 98, 0.3, 0.14); if (press % 3 === 0) $('say').textContent = CHEER[Math.min(4, press / 3 - 1)]; if (press >= 21 && !end) end = Date.now(); };
+    const key = e => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) hit(); } }; addEventListener('keydown', key); pick.innerHTML = ''; const b = document.createElement('button'); b.type = 'button'; b.className = 'space'; b.textContent = '空白鍵'; b.addEventListener('pointerdown', e => { e.preventDefault(); hit(); }); b.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.repeat) hit(); }); pick.appendChild(b); b.focus({ preventScroll: true });
+    await new Promise(done => { const loop = () => {
+      z += v; v += (1.2 - v) * 0.012; x = Math.sin(z / 170) * 120; const sky = g.createLinearGradient(0, 0, 0, 200); sky.addColorStop(0, '#ff9a5a'); sky.addColorStop(1, '#ffe2a0'); g.fillStyle = sky; g.fillRect(0, 0, 720, 200); g.fillStyle = '#fff3c8'; g.beginPath(); g.arc(520, 130, 46, 0, 7); g.fill();
+      for (let y = 200; y < 420; y += 4) { const d = 26 / (y - 188), s = 1 / d, w = 20 + s * 42, cx = 360 + x * d * 2.2 - x * 0.2, band = Math.floor((z * 0.5 + d * 420) / 26) % 2; g.fillStyle = band ? '#8fc25a' : '#7db04c'; g.fillRect(0, y, 720, 4); g.fillStyle = band ? '#ff5f5f' : '#fff'; g.fillRect(cx - w * 1.12, y, w * 2.24, 4); g.fillStyle = '#6d6a70'; g.fillRect(cx - w, y, w * 2, 4); if (band) { g.fillStyle = '#fff'; g.fillRect(cx - w * 0.03, y, w * 0.06, 4); } }
+      const far = end ? Math.min(1, (Date.now() - end) / 6000) : 0, k = 1 - far * 0.93, cy = 366 - far * 160, cx = 360 + Math.sin(z / 40) * 5 * k; g.save(); g.translate(cx, cy); g.scale(k, k); g.fillStyle = '#0003'; g.fillRect(-64, 26, 128, 12); g.fillStyle = '#222'; g.fillRect(-62, 0, 24, 34); g.fillRect(38, 0, 24, 34); g.fillStyle = '#e0315b'; g.fillRect(-52, -14, 104, 42); g.fillStyle = '#ffd34e'; g.fillRect(-52, 2, 104, 8); g.fillStyle = '#3b2b2e'; g.beginPath(); g.arc(-10, -34, 24, 0, 7); g.fill(); g.fillStyle = '#6b4a44'; g.beginPath(); g.arc(18, -24, 15, 0, 7); g.fill(); g.restore();
+      if (far >= 1) { stop = true; done(); return; } requestAnimationFrame(loop); }; loop(); });
+    removeEventListener('keydown', key); pick.innerHTML = ''; plate.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 3000, fill: 'forwards' }); document.body.style.background = '#000'; $('say').textContent = ''; await wait(3300); await say('那個時候，妳什麼都不用做，就可以被愛。', 4200); await say('這才是最可怕的地方。', 4200);
+    localStorage.setItem('ward13_sausage', '1'); $('say').innerHTML = '<a href="../index.html?story=1">回去</a>'; document.title = '……';
+  }
+  (async () => { await offer(); await apologize(); await drive(); })();
+})();

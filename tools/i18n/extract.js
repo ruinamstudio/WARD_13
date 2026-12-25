@@ -1,0 +1,6 @@
+// node tools/i18n/extract.js <輸出夾>：把所有要翻的句子列出來，一個檔案一份
+const { ROOT, jsFiles, htmlFiles, cssFiles, js, html, css, fs, path } = require('./core'); const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
+const seen = new Map(), all = {}; let id = 0, chars = 0;
+for (const f of [...htmlFiles(), ...jsFiles(), ...cssFiles()]) { const src = fs.readFileSync(path.join(ROOT, f), 'utf8'), rows = []; const fn = s => { if (!seen.has(s)) { seen.set(s, ++id); rows.push([id, s]); all[id] = s; chars += s.length; } return undefined; }, rx = r => { const k = `REGEX ${r}`; if (!seen.has(k)) { seen.set(k, ++id); rows.push([id, k]); all[id] = k; } return r; };
+  const back = (f.endsWith('.js') ? js : f.endsWith('.css') ? css : html)(src, fn, rx); if (f.endsWith('.js')) { try { require('acorn').parse(back, { ecmaVersion: 'latest' }); } catch (e) { console.log('壞掉', f, e.message); } } if (rows.length) fs.writeFileSync(path.join(out, f.replace(/\//g, '__') + '.txt'), rows.map(([i, s]) => `${i}\t${s}`).join('\n') + '\n'); console.log(String(rows.length).padStart(5), String(rows.reduce((a, r) => a + r[1].length, 0)).padStart(7), f); }
+fs.writeFileSync(path.join(out, 'all.json'), JSON.stringify(all)); console.log('句數', id, '字數', chars);

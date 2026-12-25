@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>受理窗口</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;overflow:hidden;background:#59645d;color:#1d2322;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-user-select:none;user-select:none}
+header{position:relative;z-index:5;padding:10px 20px;background:#2f4f4b;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:#fff;padding:10px 0}
+#desk{position:absolute;inset:0;padding:78px 16px 96px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#8d9a8f,#59645d 62%,#39413c);touch-action:manipulation;cursor:none;transition:background 1.2s}
+.sheet{position:relative;width:min(600px,100%);max-height:100%;aspect-ratio:1/1.18;padding:clamp(20px,5vw,44px);background:#fffdf4;box-shadow:0 2px 0 #d8d3c0,0 5px 0 #f4f0e0,0 7px 0 #cfc9b4,0 24px 50px #0007;overflow:hidden;transition:translate .5s cubic-bezier(.5,0,.8,.4),rotate .5s,opacity .5s}
+.sheet.in{translate:0 -120vh}.sheet.out{translate:-120vw 30vh;rotate:-28deg;opacity:.6}
+.sheet h1{margin:0;font-size:clamp(1.3rem,4vw,1.8rem);text-align:center;letter-spacing:.2em}.sheet .no{margin:4px 0 18px;text-align:center;color:#57625f}
+dl{display:grid;grid-template-columns:7em 1fr;margin:0;border:1px solid #6f7c78}dt,dd{margin:0;padding:12px 14px;border-bottom:1px solid #a9b4b0;line-height:1.6}dt{background:#eceee9;border-right:1px solid #a9b4b0}dl>:nth-last-child(-n+2){border-bottom:0}dd.big{min-height:5.6em;font-size:1.25rem}dd small{color:#a3182a}
+.reason{margin:16px 0 0;font-size:1.15rem;line-height:1.7;min-height:3.4em}.reason b{font-weight:600}
+.ink{position:absolute;translate:-50% -50%;padding:.05em .35em;border:.13em solid #b3121d;color:#b3121d;font-size:clamp(3rem,11vw,5rem);line-height:1.2;font-weight:900;white-space:nowrap;mix-blend-mode:multiply;pointer-events:none;-webkit-mask:url(assets/img/ruin/ink.webp) center/320px;mask:url(assets/img/ruin/ink.webp) center/320px}
+.ink::after{content:"";position:absolute;inset:-.13em;background:radial-gradient(circle at var(--x) var(--y),#b3121d44,transparent 60%)}
+#tool{position:fixed;z-index:8;left:0;top:0;width:120px;height:190px;margin:-170px 0 0 -60px;pointer-events:none;filter:drop-shadow(18px 26px 12px #0008);transition:translate .07s}#tool.up{translate:90px -150px;transition:translate .5s .15s}#tool.hit{translate:0 26px;filter:drop-shadow(2px 3px 2px #000a)}
+#foot{position:absolute;z-index:10;left:0;right:0;bottom:0;padding:14px;text-align:center}#foot button,#foot a{display:inline-block;min-height:54px;min-width:200px;padding:12px 30px;border:2px solid #7c0f17;background:#b3121d;color:#fff;font:inherit;font-size:1.2rem;text-decoration:none;cursor:pointer}#foot button:focus-visible{outline:3px solid #fff}
+#say{position:absolute;z-index:9;inset:0;display:grid;place-items:center;padding:5vw;text-align:center;pointer-events:none;color:#fff}#say p{margin:0;padding:.25em .5em;background:#0b0304e8;font-size:clamp(1.4rem,5vw,2.7rem);line-height:1.5;font-weight:700;max-width:22em}#say:empty{display:none}
+#say.whole{background:#a30d17;cursor:pointer;pointer-events:auto}#say.whole b{font-size:2.3em;line-height:1.05}#say.whole p{background:none;white-space:nowrap;font-size:min(12vw,14vh,8rem);line-height:1.18;font-weight:900;letter-spacing:.02em;max-width:none}
+#say.end{background:#fffdf4;color:#1d2322;pointer-events:auto}#say.end p{background:none;font-size:clamp(1.1rem,3vw,1.5rem);line-height:2.1;font-weight:400}
+.jolt{animation:jolt .28s}.quake{animation:jolt .16s 7}@keyframes jolt{20%{transform:translate(-7px,9px) rotate(-.5deg)}50%{transform:translate(6px,-5px) rotate(.4deg)}80%{transform:translate(-3px,2px)}}
+@media(max-width:560px){dl{grid-template-columns:5.2em 1fr}dt,dd{padding:9px 10px}.sheet{aspect-ratio:auto;min-height:430px}}
+@media(pointer:coarse){#tool{display:none}}@media(prefers-reduced-motion:reduce){.jolt,.quake{animation:none}}
+</style>
+</head>
+<!--
+  申請人那一欄，不要替他填。
+  他知道是他。這樣就夠了。
+-->
+<body>
+<header><span>社會福利補助　<b>受理窗口（內側）</b></span><a href="index.html">離開座位</a></header>
+<div id="desk"></div>
+<svg id="tool" viewBox="0 0 120 190" aria-hidden="true"><defs><linearGradient id="w"><stop stop-color="#2e160c"/><stop offset=".3" stop-color="#9a5a32"/><stop offset=".45" stop-color="#d39a68"/><stop offset=".7" stop-color="#6d381c"/><stop offset="1" stop-color="#22100a"/></linearGradient></defs><path d="M60 4c22 0 32 15 32 31 0 20-17 24-17 44v38H45V79c0-20-17-24-17-44C28 19 38 4 60 4z" fill="url(#w)"/><rect x="16" y="115" width="88" height="38" rx="5" fill="url(#w)"/><rect x="12" y="152" width="96" height="13" fill="#5b0a10"/><rect x="12" y="163" width="96" height="5" fill="#b3121d"/></svg>
+<div id="say" aria-live="assertive"></div>
+<div id="foot"><button type="button" id="hit">蓋章</button></div>
+<script>
+const CASES = [
+  ['道歉', '我那時候也還不懂事。', '已逾受理期限。'],
+  ['原諒', '都過這麼久了。', '對您來說很久。'],
+  ['澄清', '那是兩個人之間的事。', '缺另一人之同意。'],
+  ['同情', '我那時候是真的會去死。', '您說過很多次。查無辦理紀錄。'],
+  ['結案', '東西我都刪掉了。', '請檢附證明。口頭說明不予採計。'],
+  ['精神撫慰', '我也很痛苦。', '您看起來好好的。'],
+  ['重新開始', '可不可以當作沒發生過？', '好手好腳，請自行承擔。'],
+  ['查詢', '想知道她現在過得好不好。', '不關你的事。'],
+  ['申覆', '我也是人啊。', '']
+];
+// 這一句用最大的字
+const LAST = ['沒有資格存在於', '世界上呼吸的', '人渣'];
+const HER = ['我不原諒你。', '你說你會去死。\n你沒有。死的是我。', '你記得的那個版本，\n我一次都沒有同意過。', '我說不要的時候，你有聽到。\n你只是等我說完。', '你在夢裡還在追殺我。\n我滿身大汗地醒來。', '醒著的這一邊，\n也沒有比較好。', '別人問我為什麼不跑。\n從來沒有人問你為什麼要追。', '捧出真心的人，\n最後卻成了自己最殘忍的共犯嗎？', '你叫我不要說出去。\n我現在說給全世界聽。', '你後來有女朋友嗎？\n希望她跑得比我快。', '我本來會變成一個\n很普通、很吵、很煩人的大人。', '你毀掉的那個人，\n我每天都要替她起床。', '我不希望你死。\n我希望你活很久，每天都記得。', '……不對。\n你根本不會記得。', '所以我替你記。\n我會記到我死。'];
+const $ = s => document.querySelector(s), desk = $('#desk'), tool = $('#tool'), say = $('#say'), hit = $('#hit'); let at = 0, busy = false, free = 0, sheet, ac, over = false;
+function thud(k = 1) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * 0.22, ac.sampleRate), d = b.getChannelData(0), f = ac.createBiquadFilter(), h = ac.createGain();
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.13)); o.frequency.setValueAtTime(130 / k, t); o.frequency.exponentialRampToValueAtTime(34, t + 0.16); g.gain.setValueAtTime(0.85, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3 * k); f.type = 'lowpass'; f.frequency.value = 1500; h.gain.value = 0.5; n.buffer = b; o.connect(g).connect(ac.destination); n.connect(f).connect(h).connect(ac.destination); o.start(t); o.stop(t + 0.32 * k); n.start(t);
+  } catch { }
+  navigator.vibrate?.(k > 1 ? [90, 40, 220] : 45);
+}
+function deal() {
+  const [kind, plea] = CASES[Math.min(at, CASES.length - 1)]; sheet = document.createElement('section'); sheet.className = 'sheet in';
+  sheet.innerHTML = `<h1>${kind}申請書</h1><p class="no">第 ${at + 1} 件</p><dl><dt>申請人</dt><dd>　</dd><dt>申請項目</dt><dd>${kind}</dd><dt>申請理由</dt><dd class="big">「${plea}」</dd><dt>承辦人</dt><dd>秋葉蒔</dd></dl><p class="reason" role="status"></p>`;
+  desk.appendChild(sheet); sheet.offsetWidth; sheet.classList.remove('in'); setTimeout(() => { busy = false; }, 480);
+}
+function ink(x, y) {
+  const r = sheet.getBoundingClientRect(), e = document.createElement('span'); e.className = 'ink'; e.textContent = '退件'; e.style.cssText = `left:${(x - r.left) / r.width * 100}%;top:${(y - r.top) / r.height * 100}%;rotate:${Math.random() * 26 - 17}deg;--x:${Math.random() * 100}%;--y:${Math.random() * 100}%;opacity:${0.78 + Math.random() * 0.2}`; sheet.appendChild(e);
+}
+const shake = (c, el = desk) => { el.classList.remove('jolt', 'quake'); el.offsetWidth; el.classList.add(c); };
+function press(x, y) {
+  if (busy || over || !sheet) return; busy = true; const r = sheet.getBoundingClientRect(); x = Math.max(r.left + 40, Math.min(r.right - 40, x)); y = Math.max(r.top + 30, Math.min(r.bottom - 30, y));
+  tool.classList.add('hit'); setTimeout(() => { tool.classList.remove('hit'); tool.classList.add('up'); setTimeout(() => tool.classList.remove('up'), free ? 500 : 1500); }, 130); ink(x, y); shake('jolt');
+  if (free) return rage();
+  if (at === CASES.length - 1) { thud(2.2); setTimeout(() => { say.className = 'whole'; say.innerHTML = `<p>${LAST[0]}<br>${LAST[1]}<br><b>${LAST[2]}</b></p>`; shake('quake', document.body); thud(2.6); setTimeout(() => { say.onclick = go; hit.textContent = '繼續蓋'; busy = false; free = 1; hit.onclick = go; }, 1700); }, 420); return; }
+  thud(); sheet.querySelector('.reason').innerHTML = `退件理由：<b>${CASES[at][2]}</b>`; at += 1; const old = sheet; setTimeout(() => { old.classList.add('out'); setTimeout(() => old.remove(), 600); deal(); }, 1500);
+}
+function go() { say.onclick = null; say.className = ''; say.innerHTML = ''; hit.onclick = byKey; sheet.querySelector('.reason').textContent = ''; }
+function rage() {
+  thud(1 + free * 0.05); say.className = ''; say.innerHTML = `<p>${HER[free - 1].replace(/\n/g, '<br>')}</p>`; desk.style.background = `radial-gradient(ellipse at 50% 38%,hsl(${120 - Math.min(free, 8) * 15} 22% ${56 - free * 2}%),#2b1011)`; free += 1;
+  if (free <= HER.length) { setTimeout(() => { busy = false; }, 650); return; }
+  over = true; setTimeout(() => { tool.style.display = 'none'; hit.remove(); say.className = 'end'; say.innerHTML = '<p>今日受理完畢。<br><br>這個人在這裡沒有名字。<br>不是為了保護他。<br>是因為名字，要留給值得被記得的人。</p>'; $('#foot').innerHTML = '<a href="index.html">下班</a>'; try { localStorage.setItem('ward13_refused', '1'); } catch { } }, 3200);
+}
+const byKey = () => { const r = sheet.getBoundingClientRect(); press(r.left + r.width * (0.3 + Math.random() * 0.45), r.top + r.height * (0.3 + Math.random() * 0.55)); };
+hit.onclick = byKey; desk.addEventListener('pointerdown', e => press(e.clientX, e.clientY));
+addEventListener('pointermove', e => { tool.style.transform = `translate(${e.clientX}px,${e.clientY}px) rotate(5deg)`; }); tool.style.transform = `translate(${innerWidth * 0.8}px,${innerHeight * 0.55}px) rotate(5deg)`;
+busy = true; deal();
+</script>
+</body>
+</html>

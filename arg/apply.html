@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>補助申請表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e3e6e1;color:#1d2322;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}header{padding:14px 20px;background:#2f4f4b;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:#fff;padding:10px 0}
+main{max-width:760px;margin:24px auto 80px;padding:30px clamp(18px,5vw,48px) 40px;background:#fffef8}h1{margin:0;font-size:1.9rem}.no{margin:4px 0 22px;color:#57625f}fieldset{border:0;margin:0;padding:18px 0;border-top:1px solid #bcc5c0}legend{padding:0;font-weight:600;font-size:1.1rem;line-height:1.6;float:left;width:100%;margin-bottom:10px}textarea,input{clear:both;display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid #6f7c78;background:#fff;font:inherit;font-size:1.05rem;resize:vertical}input[readonly]{background:#eceee9}fieldset small{display:block;margin-top:8px;color:#a3182a;line-height:1.6;font-size:.98rem}button{width:100%;min-height:60px;margin-top:22px;border:0;background:#2f4f4b;color:#fff;font:inherit;font-size:1.2rem;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #a3182a;outline-offset:2px}
+.fine{background:#fff;border:2px solid #2f4f4b;color:#2f4f4b;animation:nd 5s infinite}@keyframes nd{0%,90%,100%{transform:none}93%{transform:rotate(-1.2deg)}96%{transform:rotate(1.2deg)}}.stamp.ok{border-color:#1d6b4c;color:#1d6b4c;font-size:3rem}.stamp.fall{animation:fall .7s forwards}@keyframes fall{to{transform:translateY(60px) rotate(18deg);opacity:0}}@media(prefers-reduced-motion:reduce){.fine{animation:none}}
+.turn{display:block;margin-top:16px;padding:18px;border:3px solid #b3121d;color:#4b1015;text-align:center;font-size:1.05rem;text-decoration:none}.turn b{display:block;color:#b3121d;font-size:1.7rem}
+.stamp{display:block;width:max-content;margin:30px auto 0;padding:6px 30px;border:8px solid #b3121d;color:#b3121d;font-size:3.6rem;font-weight:700;rotate:-9deg}
+</style>
+</head>
+<!--
+  第八次她沒有再來。
+  承辦人在系統上點了「結案」，理由選「問題已解決」。
+-->
+<body>
+<header><span>社會福利補助　線上申請</span><a href="index.html">回醫院首頁</a></header>
+<main><h1>補助申請表</h1><p class="no">案號　<span id="no">0413</span>　請逐項填寫。未填寫完整者不予受理。</p><form id="f"></form></main>
+<script>
+// 填的字只留在這個畫面上，不會儲存，也不會送出。
+const ASK = [
+  ['申請人', '', '秋葉蒔'], ['您是哪裡被怎樣？', '請寫清楚一點，承辦人看不懂。'], ['您當時有沒有說「不要」？', '有的話，請附上錄音。沒有的話，請說明為什麼沒有。'], ['為什麼沒有馬上報案？', '「害怕」不是理由，請重新填寫。'], ['您看起來很正常，為什麼要申請？', '智力測驗也沒有問題。請重新說明。'], ['您在大醫院看診是否已滿半年？', '未滿半年不能申請。申請後至少需要四個月。'], ['您為什麼不好好賺錢？', '本項經費來自人民的納稅錢。'],
+  ['您還有在上學，請說明您哪裡受到影響。', '會笑、會吃飯者，視為未受影響。'], ['父母收入與名下房產', '您的收入與父母合併計算。父母收入偏高，且名下有房，不符低收入戶資格。'], ['離家原因', '精神家暴難以舉證。本項不予採計。'], ['是否同時申請租屋補助？', '半年內未通過屬正常情形，請勿來電詢問。'], ['請附上家屬同意書。', '家屬表示：「不要再提了。」本項視為不同意。'], ['請附上對方的說明。', '對方表示是您自願的。請就此提出解釋。'], ['請證明您現在還在痛。', '需為三個月內之證明。'], ['請把以上內容，再親口說一次。', '上班時間，親自到場。承辦人今天請假。']
+];
+const f = document.getElementById('f'), no = document.getElementById('no'); let at = 0, round = 0;
+function add() {
+  const [q, note, fixed] = ASK[at], set = document.createElement('fieldset'), id = `q${round}_${at}`;
+  set.innerHTML = `<legend><label for="${id}">${at + 1}. ${q}</label></legend>${fixed ? `<input id="${id}" value="${fixed}" readonly>` : `<textarea id="${id}" rows="2"></textarea>`}`; f.insertBefore(set, go); at += 1;
+  if (fixed) return add(); set.scrollIntoView({ behavior: 'smooth', block: 'center' }); set.querySelector('textarea').focus({ preventScroll: true }); set.dataset.note = note;
+}
+const go = document.createElement('button'); go.type = 'submit'; go.textContent = '送出'; f.appendChild(go);
+f.onsubmit = e => {
+  e.preventDefault(); const set = [...f.querySelectorAll('fieldset')].pop(), box = set.querySelector('textarea');
+  if (!box.value.trim()) { set.querySelector('small')?.remove(); set.insertAdjacentHTML('beforeend', '<small role="alert">未填寫。</small>'); box.focus(); return; }
+  set.querySelector('small')?.remove(); if (set.dataset.note) set.insertAdjacentHTML('beforeend', `<small role="alert">${set.dataset.note}</small>`); box.readOnly = true;
+  if (at < ASK.length) { go.textContent = '資料不全，請繼續填寫'; add(); return; }
+  go.remove(); f.insertAdjacentHTML('beforeend', `<strong class="stamp">退件</strong><p style="text-align:center;font-size:1.15rem;line-height:1.9">理由：${['看起來好好的。', '好手好腳。', '申請人疑似裝可憐。'][Math.min(round, 2)]}</p><p style="text-align:center;line-height:1.9">性暴力補助（補辦）<br><b>已寄出</b>　請耐心等候<br><span id="mail">信箱：0 封</span></p>`);
+  const again = document.createElement('button'); again.type = 'button'; again.textContent = '重新申請'; again.onclick = () => { round += 1; at = 0; no.textContent = String(413 + round * 174).padStart(4, '0'); f.innerHTML = ''; go.textContent = '送出'; f.appendChild(go); scrollTo(0, 0); add(); }; f.appendChild(again);
+  const fine = document.createElement('button'); fine.type = 'button'; fine.className = 'fine'; fine.textContent = '我沒事'; fine.onclick = () => accept(); f.appendChild(fine);
+  if (round >= 1) { const turn = document.createElement('a'); turn.href = 'refuse.html'; turn.className = 'turn'; turn.innerHTML = '窗口裡面沒有人。<b>換你蓋章</b>'; f.appendChild(turn); (f.lastChild).scrollIntoView({ block: 'end' }); return; }
+  fine.scrollIntoView({ block: 'end' });
+};
+// 只有這一句，不用補件
+function accept() {
+  f.innerHTML = '<strong class="stamp ok">已受理</strong><p style="text-align:center;font-size:1.15rem;line-height:2">受理時間：0.4 秒<br>申請內容：我沒事<br>審查意見：內容完整，態度良好，無需補件。<br><b>本案結案。感謝您的配合。</b></p><p style="text-align:center;font-size:1.1rem;line-height:2;margin-top:34px">……原來只要這樣寫就好了。<br>早知道，我第一題就這樣寫。</p>';
+  try { const d = JSON.parse(localStorage.getItem('ward13_odd') || '{}'); if (!d.form) { d.form = Date.now(); localStorage.setItem('ward13_odd', JSON.stringify(d)); f.insertAdjacentHTML('beforeend', '<a class="turn" href="index.html#mai">她記下來了。<b>蒔的信，多了一段</b></a>'); } } catch { }
+  f.insertAdjacentHTML('beforeend', '<a class="turn" href="refuse.html">窗口裡面沒有人。<b>換你蓋章</b></a>'); f.querySelector('.stamp').scrollIntoView({ block: 'center' });
+}
+add();
+// 一直都是 0 封。
+</script>
+</body>
+</html>
