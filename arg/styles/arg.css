@@ -1676,7 +1676,26 @@ body.view-beauty .arg-shell { width: 100%; max-width: none; min-height: 100vh; m
 .institution { word-break: keep-all; overflow-wrap: anywhere; }
 @media (min-width: 431px) and (max-width: 860px) { .institution { font-size: clamp(1rem, 2.5vw, 1.2rem); } }
 :lang(ko){word-break:keep-all;overflow-wrap:break-word}
-:is(h1,h2,h3,.trace p,.trace strong,summary,button,th,dt):lang(ja){word-break:auto-phrase}
+:is(h1,h2,h3,.trace p,.trace strong,summary,button,th,dt,.page p,.page li,.page dd,.page td,.department-card strong):lang(ja){word-break:auto-phrase}
 h1{text-wrap:balance}
 .utility-nav a { white-space: nowrap; } @media (max-width: 960px) { .site-topline > span:lang(en) { display: none; } }
 .text-controls button { white-space: nowrap; } .simple-portal p, .page p { text-wrap: pretty; }
+
+/* 字會變長：先讓版面撐得住 */
+.map-hospital:is(:lang(zh), :lang(ja)) { word-break: keep-all; } .site-topline .topline-tools { margin-left: auto; } .page li, .page dd, .page td { text-wrap: pretty; } .info-card p + a, .info-card p + .button { margin-top: 12px; }
+@media (max-width: 760px) {
+  .page :is(.news-list, .news-archive) article p, .news-archive p, .doctor-profile dl, .doctor-profile dd, .doctor-profile dt, .access-details dd, .access-details p, .info-card p, .hospital-overview :is(dd, dt), .history-panel p, .designation-list li, .document-list li, .floor-row p, .referral-process p, .referral-process li, .referral-process ol span, .liaison-desk div p, .notice p, .page-heading p, .legacy-check :is(p, summary, code), .beauty-locked p { font-size: .875rem; line-height: 1.75; }
+  .page :is(.directory-note, .page-note, .professional-notice), .doctor-role, .doctor-department, .staff-update :is(span, strong), .news-meta :is(time, span), .schedule-banner span, .liaison-desk strong, .map-panel > p, .map-station, .breadcrumb :is(a, span), .stats-panel span, article span { font-size: .8rem; }
+  .site-footer .footer-nav a, .footer-meta :is(p, a), .page-top, .site-topline > span { font-size: .8rem; } .arg-nav a { font-size: .8rem; } .page .system-label { font-size: .72rem; } .site-updated { font-size: .68rem; } .department-card strong { font-size: .84rem; }
+  .referral-process li { min-height: 0; padding-block: 12px; }
+  .visit-flow { overflow: visible; } .visit-flow ol { min-width: 0; grid-template-columns: 1fr; } .visit-flow li, .visit-flow li:last-child { display: flex; gap: 14px; align-items: baseline; min-height: 0; padding: 13px 14px; border: 1px solid var(--line); border-top: 0; } .visit-flow li:first-child { border-top: 1px solid var(--line); } .visit-flow li:not(:last-child)::after { display: none; } .visit-flow p { margin: 0; font-size: .92rem; }
+}
+@media (max-width: 430px) {
+  .brand-row { align-items: center; } .institution-lockup { gap: 9px; } html[lang] .text-controls button { font-size: .72rem; min-height: 34px; }
+  html[lang="en"] .institution { font-size: .92rem; line-height: 1.3; } html[lang="ko"] .institution { font-size: .95rem; line-height: 1.35; }
+  html:is([lang="en"], [lang="ko"]) .institution-lockup { flex: 1 1 0; max-width: none; } html:is([lang="en"], [lang="ko"]) .header-actions { flex: none; width: auto; }
+  html[lang="en"] .text-controls { width: auto; } html[lang="en"] .text-controls button { padding-inline: 6px; } html[lang="en"] .arg-nav a { font-size: .76rem; }
+}
+.department-card li a > strong { min-width: 0; overflow-wrap: anywhere; } .department-card li a:lang(en) > strong { overflow-wrap: break-word; hyphens: auto; } :is(.page, .simple-portal) :is(p, li, dd, td, h1, h2, h3):lang(ja) { overflow-wrap: anywhere; }
+@media (min-width: 761px) { html[lang="en"] .institution { font-size: clamp(1rem, 1.75vw, 1.32rem); } .header-actions { flex: none; flex-wrap: nowrap; } }
+@media (max-width: 400px) { .department-card li a:lang(en) > strong { font-size: .74rem; letter-spacing: -.01em; } }

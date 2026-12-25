@@ -5,9 +5,9 @@ const out = path.resolve(process.argv[2] || '_site'), LANGS = { ja: '', zh: 'zh'
 const TOP = ['index.html', '404.html', 'style.css', 'story.js', 'script.js', 'narrative.js', 'robots.txt'], DIRS = ['arg', 'assets'], read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const FONT = {
   ja: [['"Noto Serif TC"', '"Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho"'], ['"Noto Serif CJK TC", |"Songti TC", |"Source Han Serif TC", |"PMingLiU", ?|"PingFang TC", ?|"Microsoft JhengHei", ?', ''], ['"Noto Sans TC"', '"Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo']],
-  'zh-Hans': [['"Noto Serif TC"', '"Noto Serif SC", "Songti SC", SimSun'], ['"Noto Serif CJK TC"', '"Noto Serif CJK SC"'], ['"Songti TC", |"Source Han Serif TC", |"PMingLiU", ?', ''], ['"PingFang TC"', '"PingFang SC"'], ['"Microsoft JhengHei"', '"Microsoft YaHei"'], ['"Noto Sans TC"', '"Noto Sans SC"'], ['"Yu Mincho", ', '']],
-  ko: [['"Noto Serif TC"', '"Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang'], ['"Noto Serif CJK TC", |"Songti TC", |"Source Han Serif TC", |"PMingLiU", ?|"PingFang TC", ?|"Microsoft JhengHei", ?', ''], ['"Noto Sans TC"', '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic"'], ['"Yu Mincho"', '"Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang'], ['"MS Gothic"', '"Malgun Gothic"']],
-  en: [['"Noto Serif TC"', 'Georgia, "Noto Serif", "Noto Serif TC"'], ['"Yu Mincho"', 'Georgia, "Yu Mincho"'], ['"Noto Sans TC"', '"Helvetica Neue", Arial, "Noto Sans TC"']]
+  'zh-Hans': [['"Noto Serif TC"', '"Noto Serif SC", "Songti SC", "Microsoft YaHei"'], ['"Noto Serif CJK TC"', '"Noto Serif CJK SC"'], ['"Songti TC", |"Source Han Serif TC", |"PMingLiU", ?', ''], ['"PingFang TC"', '"PingFang SC"'], ['"Microsoft JhengHei"', '"Microsoft YaHei"'], ['"Noto Sans TC"', '"Noto Sans SC"'], ['"Yu Mincho", ', '']],
+  ko: [['"Noto Serif TC"', '"Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, "Malgun Gothic"'], ['"Noto Serif CJK TC", |"Songti TC", |"Source Han Serif TC", |"PMingLiU", ?|"PingFang TC", ?|"Microsoft JhengHei", ?', ''], ['"Noto Sans TC"', '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic"'], ['"Yu Mincho"', '"Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, "Malgun Gothic"'], ['"MS Gothic"', '"Malgun Gothic"']],
+  en: [['"Noto Serif TC"', 'Georgia, "Noto Serif", "Times New Roman", "Noto Serif TC"'], ['"Yu Mincho"', 'Georgia, "Yu Mincho"'], ['"Noto Sans TC"', '"Helvetica Neue", Arial, "Noto Sans TC"']]
 };
 const font = (s, l) => (FONT[l] || []).reduce((t, [a, b]) => t.replace(new RegExp(a, 'g'), b), s);
 const all = [...htmlFiles(), ...jsFiles(), ...cssFiles()], build = crypto.createHash('sha1').update([...all, 'arg/scripts/lang.js', 'arg/data/arg-content.js'].map(read).join('')).update(Object.keys(LANGS).map(l => l === 'zh' ? '' : read(`tools/i18n/src/${l}.json`)).join('')).digest('hex').slice(0, 8);
@@ -22,7 +22,7 @@ for (const [lang, dir] of Object.entries(LANGS)) {
   let where = ''; const fn = s => { if (!dict) return undefined; if (dict[s] === undefined) miss.add(`${where}｜${s}`); return dict[s]; }, rx = r => { const v = fn(`REGEX ${r}`); return v ? v.replace(/^REGEX /, '') : r; };
   for (const f of all) {
     where = f; let s = read(f); const own = f.endsWith('investigation-content.js');
-    if (f.endsWith('.js')) { if (!own) s = js(s, fn, rx, lang); try { require('acorn').parse(s, { ecmaVersion: 'latest' }); } catch (e) { bad += 1; console.log('壞掉', lang, f, e.message); } }
+    if (f.endsWith('.js')) { if (!own) s = js(s, fn, rx, lang); if (f.endsWith('proof.js')) s = font(s, lang); try { require('acorn').parse(s, { ecmaVersion: 'latest' }); } catch (e) { bad += 1; console.log('壞掉', lang, f, e.message); } }
     else if (f.endsWith('.css')) s = font(css(s, fn), lang);
     else {
       s = font(html(s, fn, rx, lang), lang).replace(/<html\b[^>]*>/, m => `${m.replace(/\slang="[^"]*"/, '').slice(0, -1)} lang="${HTML[lang]}">`); const set = `<script>window.W13_LANG=${JSON.stringify(lang)};window.W13_LANG_DIR=${JSON.stringify(dir && `${dir}/`)}</script>`;

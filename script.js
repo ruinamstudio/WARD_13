@@ -590,7 +590,7 @@ function updateCharacterStage(nodeId, node) {
     stage.dataset.mood = mood;
     stage.classList.remove('hidden');
     document.getElementById('character-name').textContent = id === 'akiba_mai_lost' ? '＿＿＿' : (cast.trueName || cast.name);
-    document.getElementById('character-role').textContent = id === 'akiba_mai_lost' ? '第十二席' : `${nodeId.startsWith('end_rinbaku') && !nodeId.includes('cage') && id === 'rinbaku' ? '看護助理，從小住在隔壁' : window.W13Aside?.mark(id, cast.job + '，' + cast.item)}`;
+    document.getElementById('character-role').textContent = id === 'akiba_mai_lost' ? '第十二席' : `${nodeId.startsWith('end_rinbaku') && !nodeId.includes('cage') && id === 'rinbaku' ? '看護助理，從小住在隔壁' : window.W13Aside?.mark(id, cast.job + ({ en: ' · ', ja: '、', ko: ', ' }[document.documentElement.lang] || '，') + cast.item)}`;
     if (img && changed) {
         img.src = portraitSrc(id, mood);
         img.alt = cast.name;

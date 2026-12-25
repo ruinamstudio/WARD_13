@@ -1103,7 +1103,7 @@ window.WARD13_ARG_PUBLIC_2016 = {
     },
     en: {
       nav: { about: "Hospital Profile", cooperation: "For Medical Providers", news: "News" },
-      ui: { textSize: "Text size", small: "Small", standard: "Standard", large: "Large", print: "Print", siteMap: "Site map", updated: "Updated 2016/07/15" },
+      ui: { textSize: "Text size", small: "S", standard: "M", large: "L", print: "Print", siteMap: "Site map", updated: "Updated 2016/07/15" },
       portal2016: {
         audienceTitle: "Find information by purpose",
         patientTitle: "First-time patients", patientBody: "Initial registration, referral letters, what to bring, and the sequence of your visit.",
