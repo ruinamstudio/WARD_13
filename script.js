@@ -1459,8 +1459,10 @@ function saveGame() {
 }
 
 function loadState(state) {
+    if (document.querySelector('.trap')) { document.querySelectorAll('.trap').forEach(el => el.remove()); window.W13Sound?.heartbeat(0); }
     gameState = state;
     if (!gameState.history) gameState.history = [];
+    if (gameState.history[gameState.history.length - 1]?.node === gameState.currentNode) gameState.history.pop();
     if (!gameState.scores) gameState.scores = createInitialScores();
     if (!gameState.socialMemory) gameState.socialMemory = createSocialMemory();
     if (!gameState.errorFlags) gameState.errorFlags = {};
@@ -1607,16 +1609,25 @@ function getGrudge() {
     catch { return { loads: 0, places: [], picks: {}, betrayed: {} }; }
 }
 function setGrudge(g) { localStorage.setItem('ward13_grudge', JSON.stringify(g)); }
-const shortLine = text => { const s = (text.match(/[「“]([^」”]+)[」”]/)?.[1] || text).replace(/[「」『』“”]/g, ''); const n = { en: 46, ko: 24 }[window.W13_LANG] || 16; return s.length > n ? s.slice(0, n) + '…' : s; };
+const shortLine = text => { const s = (text.match(/[「“]([^」”]+)[」”]/)?.[1] || text).replace(/[「」『』“”]/g, ''); const n = { en: 110, ko: 60, ja: 60 }[window.W13_LANG] || 40; return s.length > n ? s.slice(0, n) + '…' : s; };
+let memoryTimer = null;
 function speakFromMemory(key, text, delay = 1500) {
     if (!INTERFACE_HAUNTS[key]) return;
-    setTimeout(() => { window.W13Sound?.breath(); showInterfaceHaunt(INTERFACE_HAUNTS[key], text); }, delay);
+    clearTimeout(memoryTimer);
+    let tries = 0;
+    const tell = () => {
+        if (cornerQuiet() || !gameplayScreen.classList.contains('active') || document.querySelector('.interlude, .face-scare, .word-scare, .sc, .ward-error.visible')) { if (tries++ < 80) memoryTimer = setTimeout(tell, 500); return; }
+        window.W13Sound?.breath(); showInterfaceHaunt(INTERFACE_HAUNTS[key], text);
+    };
+    memoryTimer = setTimeout(tell, delay);
 }
 function rememberRewind(target) {
     let now = null;
     try { now = JSON.parse(localStorage.getItem('ward13_save') || 'null'); } catch { }
-    const from = target.history?.length || 0, at = now?.history?.length || 0;
-    if (!now?.history || from > at || from === at && target.currentNode === now.currentNode) return;
+    const from = target.history?.length || 0, live = gameState?.history?.length >= from && gameState.history[gameState.history.length - 1]?.pick;
+    if (live) now = gameState;
+    const at = now?.history?.length || 0;
+    if (!now?.history || !live && (from > at || from === at && target.currentNode === now.currentNode)) return;
     const g = getGrudge();
     g.loads += 1;
     g.places.push(getSceneLocation(target.currentNode) || '病房');
@@ -1638,7 +1649,7 @@ function rememberChoice(nodeId, choice, lead) {
         g.rewound = false;
     }
     if (lead) g.picks[nodeId] = { who: lead, text: shortLine(choice.text) };
-    const wounds = [['把黑卡塞進她手裡。「這張給妳。今天可以喜歡我嗎？」', 'end_mizore'], ['「把她還給我！！」用力甩開結衣的手。', 'end_rinbaku'], ['「閉嘴！！」把整面鏡子翻過去。', 'end_yura'], ['搶走史季的板子，把心跳改成 0。', 'end_roro'], ['「還我！！」撲上去搶卡夾。', 'end_hina']];
+    const wounds = [['把黑卡塞進她手裡。「這張給妳。今天可以多喜歡我一點嗎？」', 'end_mizore'], ['「把她還給我！！」用力甩開結衣的手。', 'end_rinbaku'], ['「閉嘴！！」把整面鏡子翻過去。', 'end_yura'], ['搶走史季的板子，把心跳改成 0。', 'end_roro'], ['「還我！！」撲上去搶卡夾。', 'end_hina']];
     wounds.forEach(([piece, who]) => {
         if (choice.text !== piece) return;
         const b = g.betrayed[who] || (g.betrayed[who] = { times: 0 });
@@ -2191,6 +2202,7 @@ function trapChoices(nodeId, done) {
         clearInterval(clock);
         clearInterval(crowd);
         sound?.heartbeat(0);
+        if (!el.isConnected) return;
         el.querySelectorAll('button').forEach(b => { b.textContent = trap.end; b.disabled = true; });
         setTimeout(() => {
             sound?.cut();
@@ -2492,8 +2504,9 @@ function showChoices(choices) {
             gameState.pendingEcho = baseEcho;
             choicesContainer.classList.add('hidden');
             choicesContainer.classList.remove('active');
-            const from = gameState.currentNode;
+            const from = gameState.currentNode, held = gameState;
             const go = () => {
+                if (gameState !== held) return;
                 renderNode(choice.next);
                 if (livingReaction) {
                     setTimeout(() => {

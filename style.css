@@ -313,3 +313,6 @@ body > .interlude { position: fixed; z-index: 9999; }
 @media (max-width: 859px) { .awards-bars p { grid-template-columns: 9.5em 1fr 4.8em; gap: 10px; font-size: .93rem; } }
 
 @media (max-width: 859px) { .idle-watcher { top: 8vh; bottom: auto; left: 5vw; right: 5vw; text-align: center; text-shadow: 0 0 8px #000, 0 0 3px #000; } }
+img, canvas, svg, #gameplay-screen, #title-screen, #phone-screen { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+img, canvas { -webkit-touch-callout: none; } img::selection { background: transparent; }
+#current-text, #current-text :not(img) { -webkit-user-select: text; user-select: text; }
