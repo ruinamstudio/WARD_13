@@ -7,7 +7,7 @@ const load = f => { const w = {}; if (fs.existsSync(f)) new Function('window', f
 // 斜度、字距、粗細、大小、歪的程度。每個字自己歪自己的
 const HAND = { mizore: [-8, .04, 0, 1, .8, 3], yura: [-5, .04, .5, 1.02, .8, 2], roro: [0, 0, .2, .98, .3, 1], zetsu: [-7, .02, 1, 1.12, 1.2, 0], ekuro: [3, .04, .4, 1.02, .7, 0], mahiru: [-3, .05, .6, 1.06, 1.1, 2], sai: [-5, .02, .3, 1, .5, 1], yoi: [6, .07, .2, .98, 1.3, 0], hina: [-13, .01, .2, 1.06, .7, 3], rinbaku: [2, .03, .4, 1.02, .6, 1], '': [0, 0, .5, 1.05, 1.1, 0] };
 // 每種字型看起來大小不同，這裡拉齊
-const SIZE = { zh: [1.3, 1.24, 1.16, 1.27], 'zh-Hans': [1.5, 1.24, 1.3, 1.5], ja: [1.25, 1.2, 1.06, 1.25], en: [1.45, 1.4, 1.14, 1.55], ko: [1.4, 1.3, 1.12, 1.7] }[lang], files = fonts.split(',');
+const SIZE = { zh: [1.3, 1.24, 1.16, 1.27], 'zh-Hans': [1.5, 1.24, 1.3, 1.5], ja: [1.25, 1.2, 1.06, 1.25], en: [1.45, 1.4, 1.14, 1.6], ko: [1.4, 1.3, 1.12, 1.7] }[lang], files = fonts.split(',');
 const jobs = new Map(), add = (who, t, name) => t && jobs.set(`${who}|${t}`, { who, t, name });
 Object.entries(D.name).forEach(([k, t]) => add(k, t, 1)); ['open', 'lost', 'joke', 'first', 'cold'].forEach(k => D[k].forEach(([w, t]) => add(w, t))); Object.values(D.after).forEach(([w, t]) => add(w, t)); ['wait', 'missed', 'red'].forEach(k => Object.entries(D[k]).forEach(([w, t]) => add(w, t))); D.nobody.forEach(t => add('', t)); add('', D.sorry, 1); add('zetsu', D.fire);
 (async () => {

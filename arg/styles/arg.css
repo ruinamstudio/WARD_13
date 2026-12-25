@@ -1679,3 +1679,4 @@ body.view-beauty .arg-shell { width: 100%; max-width: none; min-height: 100vh; m
 :is(h1,h2,h3,.trace p,.trace strong,summary,button,th,dt):lang(ja){word-break:auto-phrase}
 h1{text-wrap:balance}
 .utility-nav a { white-space: nowrap; } @media (max-width: 960px) { .site-topline > span:lang(en) { display: none; } }
+.text-controls button { white-space: nowrap; } .simple-portal p, .page p { text-wrap: pretty; }

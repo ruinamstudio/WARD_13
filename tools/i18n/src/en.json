@@ -1712,7 +1712,7 @@
 "REGEX /病患/g":"REGEX /\\b[Tt]he patient\\b|\\b[Pp]atients?\\b/g",
 "REGEX /本院/g":"REGEX /\\b[Tt]his hospital\\b/g",
 "這裡":"this place",
-"REGEX /醫師/g":"REGEX /\\b[Dd]octors?\\b/g",
+"REGEX /醫師/g":"REGEX /\\b(?:[Hh]ospital )?[Dd]octors?\\b/g",
 "她們":"those girls",
 "REGEX /請/g":"REGEX /\\b[Pp]lease\\b/g",
 "求求妳":"please, I'm begging you",
