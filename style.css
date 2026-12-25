@@ -317,3 +317,6 @@ img, canvas, svg, #gameplay-screen, #title-screen, #phone-screen { -webkit-user-
 img, canvas { -webkit-touch-callout: none; } img::selection { background: transparent; }
 #current-text, #current-text :not(img) { -webkit-user-select: text; user-select: text; }
 :is(h1,h2,h3,.choice-btn,.btn,.menu-btn,.slip,#interface-haunt p):lang(ja) { word-break: auto-phrase; }
+.gallery-card strong, .gallery-card small { right: 10px; line-height: 1.25; } .gallery-card:has(small) strong { bottom: auto; top: auto; } .gallery-card { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; } .gallery-card strong, .gallery-card small { position: relative; left: auto; right: auto; bottom: auto; max-width: 100%; box-sizing: border-box; padding: 0 12px; } .gallery-card strong { margin-bottom: 4px; } .gallery-card small { margin-bottom: 13px; } .gallery-card strong:last-of-type:last-child { margin-bottom: 34px; }
+h1, h2, .btn, .chars-subtitle, .warning-content .btn { text-wrap: balance; } a.menu-btn { display: flex; align-items: center; } .roster-actions { position: relative; z-index: 2; }
+@media (max-width: 859px) { .setting-item { gap: 2px 16px; padding-top: 12px; } }

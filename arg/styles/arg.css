@@ -1678,3 +1678,4 @@ body.view-beauty .arg-shell { width: 100%; max-width: none; min-height: 100vh; m
 :lang(ko){word-break:keep-all;overflow-wrap:break-word}
 :is(h1,h2,h3,.trace p,.trace strong,summary,button,th,dt):lang(ja){word-break:auto-phrase}
 h1{text-wrap:balance}
+.utility-nav a { white-space: nowrap; } @media (max-width: 960px) { .site-topline > span:lang(en) { display: none; } }

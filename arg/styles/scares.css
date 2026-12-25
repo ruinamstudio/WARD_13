@@ -134,3 +134,4 @@ body .timed.held{background:#000;animation:none;transition:opacity .85s}.timed.h
 @media(orientation:portrait){.sc-peek.right.in img{transform:translateX(-3vh) rotate(-7deg)}.sc-peek.left.in img{transform:translateX(3vh) rotate(7deg)}}
 @media(orientation:landscape) and (max-height:520px){.sc-erase{justify-items:start;padding-left:max(5vw,env(safe-area-inset-left))}.sc-erase>div{min-height:0;padding:16px 24px;width:min(360px,46vw)}.sc-erase ol{line-height:1.75}}
 @media(orientation:portrait){.sc-erase{place-items:end center;padding-bottom:max(9vh,calc(70px + env(safe-area-inset-bottom)))}.sc-erase>div{min-height:0;box-sizing:border-box}}@media(orientation:portrait),(max-height:520px){.sc-erase ol{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.sc-erase .lie{grid-column:1/-1}}
+@media(max-width:700px){.t-round .t-line{font-size:1.02rem;line-height:1.45;text-wrap:balance}}.t-line:lang(ja){word-break:auto-phrase}

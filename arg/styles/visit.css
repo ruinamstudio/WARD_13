@@ -94,3 +94,5 @@ button.trace.trace.trace>span{flex:1;min-width:0}button.trace.trace.trace em{dis
 button.trace.trace.trace :is(b,i){white-space:pre-line}
 
 body .visit .v-hall .v-line{z-index:4;left:50%;right:auto;width:max-content;max-width:min(92vw,40em);translate:-50% 0;padding:8px 18px;background:#050708d9}
+body .visit .v-list button{column-gap:12px}body .visit .v-list s:is(:lang(ja),:lang(zh)){white-space:nowrap;flex:none}
+.sp-side table:lang(en){font-size:.76rem}.sp-side table:lang(en) :is(th,td){padding-inline:2px!important}
