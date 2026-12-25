@@ -1616,7 +1616,7 @@ function speakFromMemory(key, text, delay = 1500) {
     clearTimeout(memoryTimer);
     let tries = 0;
     const tell = () => {
-        if (cornerQuiet() || !gameplayScreen.classList.contains('active') || document.querySelector('.interlude, .face-scare, .word-scare, .sc, .ward-error.visible')) { if (tries++ < 80) memoryTimer = setTimeout(tell, 500); return; }
+        if (cornerQuiet() || !gameplayScreen.classList.contains('active') || document.querySelector('.interlude, .face-scare, .word-scare, .sc, .slip, .ward-error.visible')) { if (tries++ < 80) memoryTimer = setTimeout(tell, 500); return; }
         window.W13Sound?.breath(); showInterfaceHaunt(INTERFACE_HAUNTS[key], text);
     };
     memoryTimer = setTimeout(tell, delay);
