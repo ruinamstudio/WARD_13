@@ -40,7 +40,7 @@
 - `assets/sound/cicada_far.mp3`：Internet Archive `aporee_19268_22386`、パブリックドメイン・マーク
 - `assets/sound/cicada_near.mp3`：Freesound 749659、CC0
 
-このほか、三つの効果音は作者が AI で生成しました：`eggs.mp3`、`gulp.mp3`、`nail.mp3`。
+このほか、九つの効果音は作者が AI で生成しました：`eggs`、`gulp`、`nail`、`wall`、`syrup`、`swarm`、`fly`、`apple`、`towel`。
 
 ## 不具合の報告・お問い合わせ
 

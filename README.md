@@ -40,7 +40,7 @@
 - `assets/sound/cicada_far.mp3`：Internet Archive `aporee_19268_22386`，公有領域標章
 - `assets/sound/cicada_near.mp3`：Freesound 749659，CC0
 
-還有三段音效由作者以 AI 生成：`eggs.mp3`、`gulp.mp3`、`nail.mp3`。
+還有九段音效由作者以 AI 生成：`eggs`、`gulp`、`nail`、`wall`、`syrup`、`swarm`、`fly`、`apple`、`towel`。
 
 ## 回報與聯絡
 

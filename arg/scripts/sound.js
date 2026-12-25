@@ -32,7 +32,7 @@
       const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 14; lim.attack.value = 0.002;
       master.connect(lim); low.connect(lim); lim.connect(ctx.destination);
     }
-    ['cicada_far', 'cicada_near', 'eggs', 'gulp', 'nail'].forEach(load);
+    ['cicada_far', 'cicada_near', 'eggs', 'gulp', 'nail', 'wall', 'syrup', 'swarm', 'fly', 'apple', 'towel'].forEach(load);
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     return ctx;
   }
@@ -170,6 +170,7 @@
   Object.assign(api, {
     squelch(w = 1) { const k = !(w >= 0) ? 1 : w < 0.65 ? 0.5 : w < 1.5 ? 1 : w < 2.5 ? 2 : 3; if (!wet('squelch', k, k > 1 ? 1.05 : 0.95)) dry.squelch(w); },
     eggs() { if (!tape('eggs', 1.5)) api.squelch(2); }, gulp() { if (!tape('gulp', 1.5)) api.squelch(1.2); }, nail(snap) { if (!tape('nail', 1.2, snap ? 0.95 : 0)) { api.scratch(); if (snap) api.crunch(); } },
+    wall() { if (!tape('wall', 1.1)) api.scratch(); }, syrup() { if (!tape('syrup', 1.4)) api.squelch(3); }, swarm() { if (!tape('swarm', 1.3)) api.squelch(2); }, fly() { if (!tape('fly', 1.2)) api.flies(2); }, apple() { if (!tape('apple', 1.3)) api.chew(); }, towel() { if (!tape('towel', 1)) api.hiss(3); },
     gut() { if (!wet('gut')) dry.squelch(2); }, stitch() { if (!wet('stitch')) dry.snip(); },
     chew() { const l = jar('chew'); if (window.W13Wet && ready() && l.length < 2) { try { brew('chew'); } catch { } } if (!wet('chew')) dry.chew(); }, staple() { if (!wet('staple')) dry.staple(); }, drag() { if (!wet('drag')) dry.drag(); },
     crunch() { if (!wet('crunch')) dry.crunch(); }, tear() { if (!wet('tear')) dry.tear(); }, snip() { if (!wet('snip')) dry.snip(); }, retch() { if (!wet('retch')) dry.retch(); },

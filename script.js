@@ -2248,13 +2248,13 @@ function quietWrongness(nodeId, node) {
     if (dice < 0.03 && CAST[id] && node.phase !== 'phase-1') flashWrong(nodeId, 2500 + Math.random() * 4000);
     else if (dice < 0.25) setTimeout(() => { if (gameState.currentNode === nodeId) window.W13Sound?.breath(); }, 3000 + Math.random() * 5000);
 }
-const WET = { p1_4: 'crunch', p2_2: 'chew', p2_4: 'squelch', p3_2: 'snip', p4_1: 'eggs', end_mizore_2b: 'gulp', end_mizore_3: 'squelch', end_mizore_3b: 'breath', end_yura_3: 'staple', end_yura_4: 'squelch', end_yura_6: 'tear', end_roro_2: 'breath', end_roro_5: 'snip', end_zetsu_3: 'tear', end_ekuro_2: 'breath', end_ekuro_4: 'crunch', end_ekuro_5: 'squelch', end_mahiru_4: 'staple', end_mahiru_5: 'squelch', end_sai_2: 'snip', end_sai_2b: 'squelch', end_sai_4: 'flies', end_yoi_2: 'squelch', end_yoi_3: 'squelch', end_hina_3: 'breath', end_rinbaku_5: 'retch', end_rinbaku_cage_4: 'snip' };
+const WET = { p1_4: 'crunch', p2_2: 'chew', p2_4: 'squelch', p3_2: 'snip', p4_1: 'squelch', end_mizore_3: 'squelch', end_mizore_3b: 'breath', end_yura_3: 'staple', end_yura_4: 'squelch', end_yura_6: 'tear', end_roro_2: 'breath', end_roro_5: 'snip', end_zetsu_3: 'tear', end_ekuro_2: 'breath', end_ekuro_4: 'crunch', end_ekuro_5: 'squelch', end_mahiru_4: 'staple', end_mahiru_5: 'squelch', end_sai_2: 'snip', end_sai_2b: 'squelch', end_sai_4: 'flies', end_yoi_2: 'squelch', end_yoi_3: 'squelch', end_hina_3: 'breath', end_rinbaku_5: 'retch', end_rinbaku_cage_4: 'snip' };
 function beatSound() { gameplayScreen.classList.add('reading'); window.W13Scares?.subtle(); const kind = WET[gameState.currentNode]; if (kind && !skipMode) window.W13Sound?.[kind]?.(); const cue = CUES[gameState.currentNode]; if (cue && !skipMode && gored !== gameState.currentNode) { gored = gameState.currentNode; cue.forEach((c, i) => setTimeout(() => { if (gameState.currentNode !== gored) return; if (c in CAST) window.W13Voices?.say(c); else if (window.W13Voices?.gores.includes(c)) window.W13Voices.gore(c); else window.W13Sound?.[c]?.(); }, 900 + i * 2600)); } }
 let gored = '';
 const CUES = {
     p1_4: ['cicada'], p2_3: ['bowl'], p2_4: ['zetsu'], p3_hina: ['zetsu'], p4_2: ['cicada'], p4_waiting: ['ekuro'],
     end_mizore_3: ['bowl', 'cicada'], end_mizore_4: ['cicada'], end_yura_3: ['grind'], end_yura_6: ['peel'], end_yura_method: ['peel'], end_roro_4: ['roro'], end_zetsu_choice_a: ['zetsu'], end_zetsu_choice_b: ['zetsu'],
-    end_ekuro_2: ['ekuro'], end_ekuro_4: ['gurgle'], end_ekuro_5: ['needle'], end_mahiru_4: ['bulb'], end_mahiru_5: ['peel'], end_sai_2: ['gurgle'], end_sai_3: ['zap'], end_yoi_3: ['ring'], end_yoi_4: ['yoi'], end_rinbaku_4: ['gurgle', 'gulp']
+    end_ekuro_2: ['ekuro'], end_ekuro_4: ['gurgle'], end_ekuro_5: ['needle'], end_mahiru_4: ['bulb'], end_mahiru_5: ['peel'], end_sai_2: ['gurgle'], end_sai_3: ['zap'], end_yoi_3: ['ring'], end_yoi_4: ['yoi'], end_rinbaku_4: ['gurgle']
 };
 
 function updatePhase(phase) {
@@ -2309,6 +2309,17 @@ function typeText(text, callback) {
     if (skipMode && sceneRead) { while (beats.length > 1) showBeat(true); }
     showBeat(skipMode && sceneRead);
 }
+// 唸到那一段的那個地方，響一次：段落, 聲音, 唸到幾成
+const TAPES = {
+    p1_5: [[12, 'wall', 0.3]], p3_rehearsal: [[1, 'syrup', 0.4]], p4_1: [[7, 'eggs', 0.1]], end_mizore_2b: [[5, 'gulp', 0.6]], end_sai_2: [[8, 'swarm', 0.35]], end_sai_4: [[3, 'fly', 0.45]], end_hina_method: [[12, 'swarm', 0.65]], end_rinbaku_4: [[1, 'apple', 0.05], [1, 'gulp', 0.6]]
+};
+let tapes = [], tapeNode = '';
+function cueTapes(ps) {
+    const id = gameState.currentNode, plan = TAPES[id]; if (tapeNode !== id) { tapes = []; tapeNode = id; } if (!plan || skipMode) return;
+    const src = story[id].text.split(/\n{2,}/), bare = t => t.replace(/<[^>]*>/g, '').replace(/\s+/g, '');
+    ps.forEach(p => { const own = bare(p.textContent); plan.forEach(([at, name, when]) => { if (own && bare(src[at] || '').slice(0, 14) === own.slice(0, 14)) tapes.push({ p, name, left: Math.floor(p.textContent.length * when) }); }); });
+}
+function runTapes(p, n) { tapes = tapes.filter(t => { if (t.p !== p) return true; t.left -= n; if (t.left > 0) return true; window.W13Sound?.[t.name]?.(); return false; }); }
 function showBeat(instant = false) {
     const group = beats.shift();
     if (!group) { isTyping = false; beatDone?.(); return; }
@@ -2323,7 +2334,7 @@ function showBeat(instant = false) {
         const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
         while (walk.nextNode()) beatNodes.push({ node: walk.currentNode, full: walk.currentNode.data, p });
     });
-    parasShown += group.length; cueSceneCG();
+    parasShown += group.length; cueSceneCG(); if (!instant) cueTapes([...currentTextEl.querySelectorAll('.now')]);
     if (instant) { if (!beats.length) { isTyping = false; beatDone?.(); } return; }
     if (!skipMode) window.W13Voices?.read(currentTextEl.querySelectorAll('.now').length ? [...currentTextEl.querySelectorAll('.now')].map(p => p.textContent).join('\n') : '');
     if (typeSpeed === 0) { isTyping = true; beatSound(); completeText(); return; }
@@ -2338,8 +2349,10 @@ function showBeat(instant = false) {
         const b = beatNodes[at];
         if (!b) { completeText(); return; }
         b.p.hidden = false;
+        const was = n;
         n += Math.max(1, Math.round(12 / typeSpeed)) * (hurry ? 3 : 1);
         b.node.data = b.full.slice(0, n);
+        if (tapes.length) runTapes(b.p, Math.min(n, b.full.length) - was);
         const rest = hurry ? 0 : breathAfter(b.full, n);
         if (n >= b.full.length) { at += 1; n = 0; }
         textContainer.scrollTop = textContainer.scrollHeight;
@@ -2372,6 +2385,7 @@ function completeText() {
     isTyping = false;
     gameplayScreen.classList.remove('reading');
     beatNodes.forEach(b => { b.node.data = b.full; b.p.hidden = false; });
+    if (tapes.length && !skipMode) window.W13Sound?.[tapes[0].name]?.(); tapes = [];
     textContainer.scrollTop = textContainer.scrollHeight;
     triggerMishearing();
     if (beats.length) { setPrompt('繼續'); scheduleAdvance(); }

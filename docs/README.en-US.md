@@ -40,7 +40,7 @@ Almost all of the sound is synthesised live. Two recordings are also used. Neith
 - `assets/sound/cicada_far.mp3`: Internet Archive `aporee_19268_22386`, Public Domain Mark
 - `assets/sound/cicada_near.mp3`: Freesound 749659, CC0
 
-Three more sound effects were generated with AI by the author: `eggs.mp3`, `gulp.mp3`, `nail.mp3`.
+Nine more sound effects were generated with AI by the author: `eggs`, `gulp`, `nail`, `wall`, `syrup`, `swarm`, `fly`, `apple`, `towel`.
 
 ## Feedback and contact
 
