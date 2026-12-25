@@ -7,6 +7,13 @@
     }
   }
   try { const put = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { try { put.call(this, k, v); } catch { } }; } catch { }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (AC) {
+    const made = [], Kept = new Proxy(AC, { construct(T, args) { const c = new T(...args); made.push(c); return c; } });
+    try { window.AudioContext = Kept; window.webkitAudioContext = Kept; } catch { }
+    const wake = () => { if (!document.hidden) made.forEach(c => { if (c.state !== 'running' && c.state !== 'closed') try { c.resume()?.catch?.(() => { }); } catch { } }); };
+    ['touchend', 'click', 'keydown'].forEach(k => addEventListener(k, wake, { capture: true, passive: true })); addEventListener('pageshow', wake);
+  }
   const DIR = { ja: '', zh: 'zh/', 'zh-Hans': 'zh-hans/', en: 'en/', ko: 'ko/' }, NAME = { ja: '日本語', en: 'English', ko: '한국어', zh: '繁體中文', 'zh-Hans': '简体中文' };
   const now = window.W13_LANG, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, set = (v, pick) => { try { localStorage.setItem('ward13_lang', v); if (pick) localStorage.setItem('ward13_lang_pick', v); } catch { } };
   if (!now) return;

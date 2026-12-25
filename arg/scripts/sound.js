@@ -33,7 +33,7 @@
       master.connect(lim); low.connect(lim); lim.connect(ctx.destination);
     }
     ['cicada_far', 'cicada_near', 'eggs', 'gulp', 'nail', 'wall', 'syrup', 'swarm', 'fly', 'apple', 'towel'].forEach(load);
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
     return ctx;
   }
   const hiss_ = new Map();
@@ -176,6 +176,6 @@
     crunch() { if (!wet('crunch')) dry.crunch(); }, tear() { if (!wet('tear')) dry.tear(); }, snip() { if (!wet('snip')) dry.snip(); }, retch() { if (!wet('retch')) dry.retch(); },
     breath() { if (!wet('breath', undefined, 1.15, Math.random() < 0.5 ? -0.92 : 0.92)) dry.breath(); }
   });
-  document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
+  document.addEventListener('visibilitychange', () => { if (ctx) (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {}); });
   window.W13Sound = api;
 })();
