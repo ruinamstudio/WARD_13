@@ -1,10 +1,10 @@
 (function () {
   'use strict';
   if (!window.W13Scares) return;
-  const { layer, later, every, stop, end, S, rnd, any, undo, fuse, motion, at, here, EYES, MOUTH, who } = W13Scares.kit, TAU = Math.PI * 2, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), flesh = n => `arg/assets/img/flesh/${n}.webp`, $ = id => document.getElementById(id), S_ = () => S() || {};
+  const { now, layer, later, every, stop, end, S, rnd, any, undo, fuse, motion, at, here, EYES, MOUTH, who } = W13Scares.kit, TAU = Math.PI * 2, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), flesh = n => `arg/assets/img/flesh/${n}.webp`, $ = id => document.getElementById(id), S_ = () => S() || {};
   const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) }), ease = t => 1 - (1 - cl(t)) ** 3;
   const board = (cls, most = 1.2) => { const el = layer(`sc-x ${cls}`), c = document.createElement('canvas'), k = Math.min(most, devicePixelRatio || 1), W = innerWidth, H = innerHeight; c.width = W * k; c.height = H * k; el.append(c); const g = c.getContext('2d'); g.scale(k, k); g.lineCap = g.lineJoin = 'round'; return { el, c, g, W, H, k }; };
-  const run = fn => { const t0 = performance.now(); every(17, () => fn(performance.now() - t0)); };
+  const run = fn => { const t0 = now(); every(17, () => fn(now() - t0)); };
   const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const stand = () => { const im = $('character-portrait-img'), st = $('character-stage'); if (!im || !st || st.classList.contains('hidden') || st.classList.contains('behind-cg') || im.src.includes('_corrupted') || !EYES[st.dataset.char]) return null; return { im, id: st.dataset.char, r: im.getBoundingClientRect(), e: EYES[st.dataset.char], m: MOUTH[st.dataset.char] }; };
   const glyphs = (max = 160) => { const w = document.createTreeWalker($('current-text'), NodeFilter.SHOW_TEXT), r = document.createRange(), out = []; while (w.nextNode() && out.length < max) for (let i = 0; i < w.currentNode.data.length && out.length < max; i++) { if (!w.currentNode.data[i].trim()) continue; r.setStart(w.currentNode, i); r.setEnd(w.currentNode, i + 1); const q = r.getBoundingClientRect(); if (q.width && q.top > 0 && q.bottom < innerHeight) out.push(q); } return out; };
