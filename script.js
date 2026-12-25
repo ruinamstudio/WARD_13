@@ -883,14 +883,15 @@ function init() {
         initHorrorEasterEggs();
 
         const returnFrom404 = sessionStorage.getItem('ward13_return_from_404') === '1';
-        const returnSave = localStorage.getItem('ward13_save');
-        if (returnFrom404 && returnSave) {
+        let returnSave = null;
+        try { returnSave = JSON.parse(localStorage.getItem('ward13_save')); } catch { }
+        if (returnFrom404 && usable(returnSave)) {
             sessionStorage.removeItem('ward13_return_from_404');
             phoneScreen?.classList.add('hidden');
             warningScreen?.classList.add('hidden');
             titleScreen.classList.remove('hidden');
             titleScreen.classList.add('active');
-            loadState(JSON.parse(returnSave));
+            loadState(returnSave);
         } else {
             sessionStorage.removeItem('ward13_return_from_404');
             showPhonePrologue();
@@ -973,7 +974,7 @@ function clearSave() {
         localStorage.removeItem('ward13_save_slots');
         localStorage.removeItem('ward13_endings');
         localStorage.removeItem('ward13_active_slot');
-        ['ward13_curtain', 'ward13_cg', 'ward13_door', 'ward13_polluted', 'ward13_met', 'ward13_read', 'ward13_picks', 'ward13_visited', 'ward13_visit_said', 'ward13_grudge', 'ward13_faces', 'ward13_fails', 'ward13_scares', 'ward13_scared', 'ward13_stay', 'ward13_hers', 'ward13_dress', 'ward13_kids', 'ward13_eleventh', 'ward13_lost', 'ward13_caught', 'ward13_family', 'ward13_sausage', 'ward13_reply', 'ward13_prints', 'ward13_said', 'ward13_odd', 'ward13_pen', 'ward13_proof', 'ward13_guest', 'ward13_guest_no', 'ward13_won', 'ward13_night', 'ward13_board'].forEach(k => localStorage.removeItem(k));
+        ['ward13_curtain', 'ward13_cg', 'ward13_door', 'ward13_polluted', 'ward13_met', 'ward13_read', 'ward13_picks', 'ward13_visited', 'ward13_visit_said', 'ward13_grudge', 'ward13_faces', 'ward13_fails', 'ward13_scares', 'ward13_scared', 'ward13_stay', 'ward13_hers', 'ward13_dress', 'ward13_kids', 'ward13_eleventh', 'ward13_lost', 'ward13_caught', 'ward13_family', 'ward13_sausage', 'ward13_reply', 'ward13_prints', 'ward13_said', 'ward13_odd', 'ward13_pen', 'ward13_proof', 'ward13_guest', 'ward13_guest_no', 'ward13_won', 'ward13_night', 'ward13_board', 'ward13_aside', 'ward13_side', 'ward13_heard'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('ward13_scar', String(Number(localStorage.getItem('ward13_scar') || 0) + 1));
         sessionStorage.removeItem('ward13_return_from_404');
         activeSaveSlot = 1;
@@ -1447,15 +1448,18 @@ function startGame() {
     });
 }
 
+function usable(state) { return !!(state && typeof state === 'object' && (story[state.currentNode] || state.currentNode === 'end_rinbaku_1b')); }
 function loadGame() {
-    const saved = localStorage.getItem('ward13_save');
-    if (saved) { loadState(JSON.parse(saved)); return; }
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('ward13_save')); } catch { }
+    if (usable(saved)) { loadState(saved); return; }
     const latest = getLatestManualSlot();
-    if (latest?.state) loadState(JSON.parse(JSON.stringify(latest.state)));
+    if (usable(latest?.state)) { loadState(JSON.parse(JSON.stringify(latest.state))); return; }
+    startGame();
 }
 
 function saveGame() {
-    localStorage.setItem('ward13_save', JSON.stringify(gameState));
+    try { localStorage.setItem('ward13_save', JSON.stringify(gameState)); } catch { }
 }
 
 function loadState(state) {
@@ -1522,7 +1526,7 @@ function manualSave(slotIndex = activeSaveSlot) {
 function loadManualSlot(slotIndex) {
     if (window.W13Stay?.objects(slotIndex)) return;
     const slot = getSaveSlots()[slotIndex];
-    if (!slot?.state) {
+    if (!usable(slot?.state)) {
         alert(`${getSlotLabel(slotIndex)} 是空的。`);
         return;
     }

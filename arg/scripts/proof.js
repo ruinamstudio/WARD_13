@@ -71,8 +71,9 @@
     ok.onclick = () => { if (!any) return el.remove(); const x = Math.max(0, box[0] - 10), y = Math.max(0, box[1] - 10), w = Math.min(1000, box[2] + 10) - x, h = Math.min(300, box[3] + 10) - y, t = document.createElement('canvas'); t.width = w; t.height = h; t.getContext('2d').drawImage(c, x, y, w, h, 0, 0, w, h); el.remove(); done(t.toDataURL('image/png')); };
     return el;
   }
-  async function open() {
-    if (document.querySelector('.proof')) return; const kept = get('ward13_guest', {}), all = known(), o = { name: kept.name || '', sign: kept.sign || '', who: all[Math.floor(Math.random() * all.length)], line: LINE[Math.floor(Math.random() * LINE.length)] };
+  let opening = false;
+  async function open(still) {
+    if (opening || document.querySelector('.proof')) return; opening = true; const kept = get('ward13_guest', {}), all = known(), o = { name: kept.name || '', sign: kept.sign || '', who: all[Math.floor(Math.random() * all.length)], line: LINE[Math.floor(Math.random() * LINE.length)] };
     const el = document.createElement('div'); el.className = 'proof'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', '探病證明');
     el.innerHTML = '<img alt="探病證明"><form><label for="proof-name">你的名字</label><div class="proof-row"><input id="proof-name" maxlength="20" autocomplete="off" placeholder="可以不填"><button type="button" class="btn">手寫</button></div><p id="proof-by">誰來寫評語</p><div class="proof-who" role="radiogroup" aria-labelledby="proof-by"></div><label class="proof-tick"><input type="checkbox"> 列出結局名稱（會破梗）</label><div class="proof-row"><button type="submit" class="btn btn-solid">存成圖片</button><button type="button" class="btn">收起來</button></div><small>名字只留在這台裝置裡，不會傳出去。</small></form>';
     const img = el.querySelector('img'), form = el.querySelector('form'), input = el.querySelector('#proof-name'), tick = el.querySelector('[type=checkbox]'), who = el.querySelector('.proof-who'), [write, , shut] = form.querySelectorAll(':scope > .proof-row button'); let url = '', blob, turn = 0, timer;
@@ -82,7 +83,7 @@
     write.onclick = () => el.append(pad(s => { o.sign = s; keep(); show(); }));
     const close = () => { turn += 1; if (url) URL.revokeObjectURL(url); el.remove(); removeEventListener('keydown', key, true); }, key = e => { e.stopPropagation(); if (e.key === 'Escape') { const p = el.querySelector('.proof-pad'); if (p) p.remove(); else close(); } };
     form.onsubmit = async e => { e.preventDefault(); clearTimeout(timer); await show(); if (!blob) return; const file = new File([blob], 'WARD_13.png', { type: 'image/png' }); if (matchMedia('(hover: none)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (err) { if (err.name === 'AbortError') return; } } const a = document.createElement('a'); a.href = url; a.download = 'WARD_13.png'; document.body.append(a); a.click(); a.remove(); };
-    shut.onclick = close; el.onclick = e => e.stopPropagation(); addEventListener('keydown', key, true); await show(); document.body.append(el); window.W13Sound?.scratch?.();
+    shut.onclick = close; el.onclick = e => e.stopPropagation(); try { await show(); } finally { opening = false; } if (still && !still()) { if (url) URL.revokeObjectURL(url); return; } if (still) set('ward13_proof', 1); addEventListener('keydown', key, true); document.body.append(el); window.W13Sound?.scratch?.();
   }
   function board() {
     if (document.querySelector('.awards')) return; const list = DONE(), el = document.createElement('div'), got = list.filter(a => a[2]).length; el.className = 'awards'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', '成就');
@@ -94,7 +95,7 @@
   }
   const tab = document.createElement('button'); tab.type = 'button'; tab.id = 'btn-awards'; tab.className = 'menu-btn'; tab.textContent = '成就'; tab.onclick = board; document.getElementById('btn-gallery')?.after(tab);
   const p = document.createElement('button'); p.type = 'button'; p.id = 'btn-proof'; p.className = 'menu-btn'; p.textContent = document.documentElement.lang.startsWith('zh') ? '領取探病證明' : '探病證明'; p.onclick = e => { e.stopPropagation(); open(); }; tab.before(p);
-  let up = false; const look = () => { const now = title.classList.contains('active') && !title.classList.contains('hidden'); if (now === up) return; up = now; const n = ends(), h = new Date().getHours(); if (now && h >= 2 && h < 6) { try { localStorage.setItem('ward13_night', '1'); } catch { } } if (now && n && !get('ward13_proof', 0)) { set('ward13_proof', 1); setTimeout(() => { if (up && !document.querySelector('.curtain,.interlude')) open(); }, 1600); } };
+  let up = false, wait = 0; const look = () => { const now = title.classList.contains('active') && !title.classList.contains('hidden'); if (now === up) return; up = now; const n = ends(), h = new Date().getHours(); if (now && h >= 2 && h < 6) { try { localStorage.setItem('ward13_night', '1'); } catch { } } if (now && n && !get('ward13_proof', 0)) { const still = () => up && !document.querySelector('.curtain, .interlude, .awards, .proof'); clearTimeout(wait); wait = setTimeout(() => { if (still()) open(still); }, 1600); } };
   new MutationObserver(look).observe(title, { attributes: true, attributeFilter: ['class'] }); look();
   window.W13Proof = { open, draw, board };
 })();

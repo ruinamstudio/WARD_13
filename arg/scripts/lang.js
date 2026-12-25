@@ -1,5 +1,12 @@
 (function () {
   'use strict';
+  for (const n of ['localStorage', 'sessionStorage']) {
+    try { window[n].getItem(''); } catch {
+      const m = new Map();
+      try { Object.defineProperty(window, n, { configurable: true, value: { getItem: k => m.has(String(k)) ? m.get(String(k)) : null, setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: k => { m.delete(String(k)); }, clear: () => m.clear(), key: i => [...m.keys()][i] ?? null, get length() { return m.size; } } }); } catch { }
+    }
+  }
+  try { const put = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { try { put.call(this, k, v); } catch { } }; } catch { }
   const DIR = { ja: '', zh: 'zh/', 'zh-Hans': 'zh-hans/', en: 'en/', ko: 'ko/' }, NAME = { ja: '日本語', en: 'English', ko: '한국어', zh: '繁體中文', 'zh-Hans': '简体中文' };
   const now = window.W13_LANG, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, set = (v, pick) => { try { localStorage.setItem('ward13_lang', v); if (pick) localStorage.setItem('ward13_lang_pick', v); } catch { } };
   if (!now) return;
