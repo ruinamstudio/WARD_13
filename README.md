@@ -40,6 +40,11 @@
 - `assets/sound/cicada_far.mp3`：Internet Archive `aporee_19268_22386`，公有領域標章
 - `assets/sound/cicada_near.mp3`：Freesound 749659，CC0
 
+## 回報與聯絡
+
+如有 BUG 或翻譯問題，歡迎回報：[Issues](https://github.com/ruinamstudio/WARD_13/issues) 或 [ruinamstudio@gmail.com](mailto:ruinamstudio@gmail.com)  
+Issues 是公開的。會暴雷的內容，請改用寄信。
+
 ## 隱私
 
 見 [隱私說明](PRIVACY.md)。

@@ -40,6 +40,11 @@ Almost all of the sound is synthesised live. Two recordings are also used. Neith
 - `assets/sound/cicada_far.mp3`: Internet Archive `aporee_19268_22386`, Public Domain Mark
 - `assets/sound/cicada_near.mp3`: Freesound 749659, CC0
 
+## Feedback and contact
+
+Found a bug or a translation problem? Let me know: [Issues](https://github.com/ruinamstudio/WARD_13/issues) or [ruinamstudio@gmail.com](mailto:ruinamstudio@gmail.com)  
+Issues are public, so please email anything that contains spoilers.
+
 ## Privacy
 
 See the [privacy notes](../tools/i18n/privacy/en.md).

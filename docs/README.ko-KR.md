@@ -40,6 +40,11 @@
 - `assets/sound/cicada_far.mp3`: Internet Archive `aporee_19268_22386`, 퍼블릭 도메인 마크
 - `assets/sound/cicada_near.mp3`: Freesound 749659, CC0
 
+## 제보 및 문의
+
+버그나 번역 문제를 발견하시면 알려 주세요: [Issues](https://github.com/ruinamstudio/WARD_13/issues) 또는 [ruinamstudio@gmail.com](mailto:ruinamstudio@gmail.com)  
+Issues는 누구나 볼 수 있습니다. 스포일러가 있는 내용은 이메일로 보내 주세요.
+
 ## 개인정보
 
 [개인정보 안내](../tools/i18n/privacy/ko.md)를 확인하세요.

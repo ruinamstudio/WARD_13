@@ -40,6 +40,11 @@
 - `assets/sound/cicada_far.mp3`：Internet Archive `aporee_19268_22386`，公有领域标章
 - `assets/sound/cicada_near.mp3`：Freesound 749659，CC0
 
+## 反馈与联系
+
+如有 BUG 或翻译问题，欢迎反馈：[Issues](https://github.com/ruinamstudio/WARD_13/issues) 或 [ruinamstudio@gmail.com](mailto:ruinamstudio@gmail.com)  
+Issues 是公开的。会剧透的内容，请改用邮件。
+
 ## 隐私
 
 见 [隐私说明](../tools/i18n/privacy/zh-Hans.md)。
