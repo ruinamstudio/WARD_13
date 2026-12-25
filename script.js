@@ -1636,7 +1636,7 @@ function rememberRewind(target) {
     setGrudge(g);
     const n = g.loads;
     const who = now.choiceTrail?.slice(-1)[0] || 'end_mizore';
-    const lines = { end_rinbaku: `小蒔，這句話妳剛剛說過了喔。……第 ${n} 次了。`, end_roro: `讀檔。第 ${n} 次。地點：${g.places.slice(-1)[0]}。已存檔。`, end_yura: '妳剛剛不是從這裡走掉了嗎？……是珠希不夠可愛嗎？', end_mizore: '這一幕，我們演過了呢。……是我哪一句，讓前輩難過了嗎？', end_hina: '後悔了？時間我可以替妳買回來，記憶可不行。' };
+    const lines = { end_rinbaku: `小蒔，這句話妳剛剛說過了喔。……第 ${n} 次了。`, end_roro: `讀檔。第 ${n} 次。地點：${g.places.slice(-1)[0]}。已存檔。`, end_yura: '妳剛剛不是從這裡走掉了嗎？……是珠希不夠可愛嗎？', end_mizore: '這一幕，我們演過了呢。……是我哪一句，讓前輩難過了嗎？', end_hina: '後悔了？時間我可以替妳買回來，記憶可不行。', end_zetsu: '喂！！剛剛那個不算嗎！！……我可是認真喊的耶！！', end_ekuro: '又回來啦？沒關係，坐吧。……妳剛剛坐過的地方，還是溫的。', end_mahiru: '這個笑話我剛剛講過了耶！……妳那時候有笑喔。我記得。', end_sai: '妳也迷路了？……這條路，妳剛剛走過了。姊姊有看到。', end_yoi: '嗯～？依織夢過這一段了……夢裡面，妳選的不是這個喔。' };
     speakFromMemory(who, lines[who] || `你回來了。剛剛那個結果，你不喜歡嗎？（第 ${n} 次）`);
 }
 function rememberChoice(nodeId, choice, lead) {
