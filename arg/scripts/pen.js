@@ -75,12 +75,13 @@
       if (s.no) { foot.append(btn('寄一張空白的', () => { list.append(letter({ me: 1, t: '' })); box({ t: [met ? P.blank[Math.min(met - 1, P.blank.length - 1)] : P.forgot[0]] }); met += 1; }, 'blank')); return; }
       if (!s.name || s.asked || ask) { foot.append(form('name')); return; }
       if (r) { if (r[2] === 'keep') pick.append(btn('可以。', () => keep('yes')), btn('不可以。', () => keep('no'))); else opts(r).forEach(o => pick.append(btn(o[0], () => choose(o)))); foot.append(pick); }
-      else if (s.asks !== today() && !s.mem.like && !s.used.nolike && s.i > LIKE) foot.append(form('like')); else if (s.asks !== today() && !s.mem.birth && !s.used.nobirth && s.i > BIRTH) foot.append(form('birth')); else if (isCold()) { pick.append(btn('對不起。', () => { s.cold = 0; s.rude = 0; mail('對不起。', { t: [turn('sorry', M.sorry)], to: called() }); }), btn('寄一張空白的', () => mail('', { t: [rand(M.short)] }))); foot.append(pick); }
+      else if (wants()) foot.append(form(wants())); else if (isCold()) { pick.append(btn('對不起。', () => { s.cold = 0; s.rude = 0; mail('對不起。', { t: [turn('sorry', M.sorry)], to: called() }); }), btn('寄一張空白的', () => mail('', { t: [rand(M.short)] }))); foot.append(pick); }
       else if (s.many >= 20) foot.append(el('p', 'pen-wait', '明天再來看看。'));
       else { if (!s.offer) offer(); s.offer.forEach(i => pick.append(btn(Q[i][0], () => ask1(i)))); foot.append(pick, btn('換一批', () => { offer(); write(); }, 'skip')); }
       foot.append(btn('換個名字', () => { ask = 1; write(); foot.querySelector('input').focus(); }, 'skip'));
     }
-    function choose(o) { const i = (o[2] || '').indexOf(':'); if (i > 0) s.mem[o[2].slice(0, i)] = o[2].slice(i + 1); s.cur = null; mail(o[0], { t: extra([fill(o[1])]), to: called() }); }
+    const wants = () => s.asks === today() ? '' : !s.mem.like && !s.used.nolike && s.i > LIKE ? 'like' : !s.mem.birth && !s.used.nobirth && s.i > BIRTH ? 'birth' : '';
+    function choose(o) { const i = (o[2] || '').indexOf(':'); if (i > 0) s.mem[o[2].slice(0, i)] = o[2].slice(i + 1); s.cur = null; const w = wants(), t = [fill(o[1])]; mail(o[0], { t: w ? [...t, w === 'like' ? P.askLike : P.askBirth] : extra(t), to: called() }); }
     function box(r, daily) { s.box = { ...r, due: now() + (daily ? 0 : delay()), daily }; save(); wait(); }
     function wait() {
       if (!s.box.daily) foot.replaceChildren(el('p', 'pen-wait', '寄出去了。')); clearTimeout(timer); timer = setTimeout(() => { const e = el('div', 'pen-env'), b = btn('拆開', () => { const { due, daily: _, ...o } = s.box; delete s.box; const L = add(o); write(); down(L); }); e.append(el('span', '', called() ? `給 ${called()}` : '有你的信'), b); foot.replaceChildren(e); }, Math.max(0, s.box.due - now()));
