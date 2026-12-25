@@ -1615,7 +1615,8 @@ function speakFromMemory(key, text, delay = 1500) {
 function rememberRewind(target) {
     let now = null;
     try { now = JSON.parse(localStorage.getItem('ward13_save') || 'null'); } catch { }
-    if (!now?.history || (target.history?.length || 0) >= now.history.length) return;
+    const from = target.history?.length || 0, at = now?.history?.length || 0;
+    if (!now?.history || from > at || from === at && target.currentNode === now.currentNode) return;
     const g = getGrudge();
     g.loads += 1;
     g.places.push(getSceneLocation(target.currentNode) || '病房');
