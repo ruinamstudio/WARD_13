@@ -975,7 +975,7 @@ function clearSave() {
         localStorage.removeItem('ward13_save_slots');
         localStorage.removeItem('ward13_endings');
         localStorage.removeItem('ward13_active_slot');
-        ['ward13_curtain', 'ward13_cg', 'ward13_door', 'ward13_polluted', 'ward13_met', 'ward13_read', 'ward13_picks', 'ward13_visited', 'ward13_visit_said', 'ward13_grudge', 'ward13_faces', 'ward13_fails', 'ward13_scares', 'ward13_scared', 'ward13_stay', 'ward13_hers', 'ward13_dress', 'ward13_kids', 'ward13_eleventh', 'ward13_lost', 'ward13_caught', 'ward13_family', 'ward13_sausage', 'ward13_reply', 'ward13_prints', 'ward13_said', 'ward13_odd', 'ward13_pen', 'ward13_proof', 'ward13_guest', 'ward13_guest_no', 'ward13_won', 'ward13_night', 'ward13_board', 'ward13_aside', 'ward13_side', 'ward13_heard'].forEach(k => localStorage.removeItem(k));
+        ['ward13_curtain', 'ward13_cg', 'ward13_door', 'ward13_polluted', 'ward13_met', 'ward13_read', 'ward13_picks', 'ward13_visited', 'ward13_visit_said', 'ward13_grudge', 'ward13_faces', 'ward13_fails', 'ward13_scares', 'ward13_scared', 'ward13_stay', 'ward13_hers', 'ward13_dress', 'ward13_kids', 'ward13_eleventh', 'ward13_lost', 'ward13_caught', 'ward13_family', 'ward13_sausage', 'ward13_reply', 'ward13_prints', 'ward13_said', 'ward13_odd', 'ward13_pen', 'ward13_proof', 'ward13_guest', 'ward13_guest_no', 'ward13_won', 'ward13_night', 'ward13_board', 'ward13_aside', 'ward13_side', 'ward13_heard', 'ward13_sat'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('ward13_scar', String(Number(localStorage.getItem('ward13_scar') || 0) + 1));
         sessionStorage.removeItem('ward13_return_from_404');
         activeSaveSlot = 1;

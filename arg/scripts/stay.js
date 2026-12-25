@@ -1,7 +1,11 @@
 (function () {
   'use strict';
   const S = () => window.W13Sound, wait = ms => new Promise(r => setTimeout(r, ms));
-  const FLAG = 'ward13_stay';
+  const FLAG = 'ward13_stay', SAT = 'ward13_sat';
+  try {
+    const old = JSON.parse(localStorage.getItem('ward13_hers'));
+    if (old && !Array.isArray(old)) { const { visits, left, ...rest } = old; if (!localStorage.getItem(SAT)) localStorage.setItem(SAT, JSON.stringify({ visits, left })); localStorage.setItem('ward13_hers', JSON.stringify(Object.values(rest).filter(v => typeof v === 'string'))); }
+  } catch { }
   const name = key => INTERFACE_HAUNTS[key]?.fullName || '';
   function due() { const done = Object.keys(getUnlockedEndings()).filter(k => k !== 'end_rinbaku_good_mother'); return !localStorage.getItem(FLAG) && done.length >= 4 && done.includes('end_mizore'); }
   async function play(done) {
@@ -27,10 +31,10 @@
     el.classList.remove('close'); await say('……', 1200); await say('嗯。我在。', 1300); await say('你叫我的時候，聲音好好聽。', 1500);
     await say('你累的時候，就只待在這裡。好不好？', 200); const yes = await ask([['好。', true], ['我還要走。', false]]);
     if (yes) { await say('……真的？', 1300); await say('那你先坐著。會難過的東西，我幫你收起來。', 1700); } else { await say('嗯。那要小心走喔。', 1300); await say('門我不鎖。你隨時都可以回來。', 1700); img.style.opacity = 0; await wait(1600); }
-    localStorage.setItem(FLAG, yes ? 'yes' : 'no'); localStorage.removeItem('ward13_hers'); el.classList.remove('in'); await wait(900); el.remove(); document.title = title; done();
+    localStorage.setItem(FLAG, yes ? 'yes' : 'no'); localStorage.removeItem(SAT); el.classList.remove('in'); await wait(900); el.remove(); document.title = title; done();
   }
 
-  const root = document.documentElement, $ = id => document.getElementById(id), hers = () => localStorage.getItem(FLAG) === 'yes', store = () => { try { return JSON.parse(localStorage.getItem('ward13_hers') || '{}') || {}; } catch { return {}; } }, keep = o => localStorage.setItem('ward13_hers', JSON.stringify({ ...store(), ...o }));
+  const root = document.documentElement, $ = id => document.getElementById(id), hers = () => localStorage.getItem(FLAG) === 'yes', store = () => { try { return JSON.parse(localStorage.getItem(SAT) || '{}') || {}; } catch { return {}; } }, keep = o => localStorage.setItem(SAT, JSON.stringify({ ...store(), ...o }));
   const before = store(), since = before.left ? Math.max(0, Date.now() - before.left) : 0, warned = new Set(); let counted = false, stolen = null;
   const span = ms => { const m = Math.round(ms / 60000); return m < 1 ? '一下子' : m < 60 ? `${m} 分鐘` : m < 2880 ? `${Math.floor(m / 60)} 小時 ${m % 60} 分` : `${Math.floor(m / 1440)} 天`; };
   addEventListener('pagehide', () => { if (localStorage.getItem(FLAG)) keep({ left: Date.now() }); });
