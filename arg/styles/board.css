@@ -26,3 +26,5 @@
 @media(orientation:landscape) and (max-height:520px){#title-screen>.menu{grid-template-columns:auto auto auto;gap:0 28px}#title-screen .menu-btn{font-size:1.15rem;min-height:44px}#title-screen .subtitle{margin-top:6px}}
 @media(max-width:859px) and (orientation:portrait){#title-screen{display:flex;flex-direction:column;box-sizing:border-box;padding:calc(20px + var(--safe-t,0px)) 22px calc(12px + var(--safe-b,0px));overflow:hidden auto}#title-screen>.title-block,#title-screen>.menu,#title-screen>.title-foot{position:relative;inset:auto;flex:none}#title-screen>.menu{margin:auto 0 4px}}
 @media(max-width:859px) and (orientation:portrait){#title-screen .menu-btn{min-height:44px;font-size:1.2rem;padding:5px 0;text-shadow:0 0 10px #0d0a0c,0 1px 3px #0d0a0c}#title-screen .wall-note~.wall-note{display:none}}
+@media(min-width:701px){.bd-face{left:calc(100% - 26px)}}
+@media(min-width:701px) and (max-width:980px) and (min-height:521px){.board:not(.bd-fire,.bd-wall,.bd-cold) .bd-body{grid-template-columns:minmax(0,1fr)}.board:not(.bd-fire,.bd-cold) .bd-say:nth-child(even){translate:22px 0}.board:not(.bd-fire,.bd-cold) .bd-say{max-width:calc(100% - 24px)}}

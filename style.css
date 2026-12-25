@@ -322,3 +322,4 @@ h1, h2, .btn, .chars-subtitle, .warning-content .btn { text-wrap: balance; } a.m
 @media (max-width: 859px) { .setting-item { gap: 2px 16px; padding-top: 12px; } }
 @media (max-width: 859px) and (min-height: 521px) { .proof { flex-direction: column; justify-content: flex-start; gap: 18px; } .proof img { flex: none; max-height: 62dvh; } }
 @media (max-height: 760px) { .interface-haunt, .ward-error { top: max(9vh, 58px); } } body:has(#log-overlay:not(.hidden)) .slip { display: none; }
+#gameplay-screen { overflow: hidden; overflow: clip; }

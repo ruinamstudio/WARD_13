@@ -2270,6 +2270,7 @@ const CUES = {
     end_ekuro_2: ['ekuro'], end_ekuro_4: ['gurgle'], end_ekuro_5: ['needle'], end_mahiru_4: ['bulb'], end_mahiru_5: ['peel'], end_sai_2: ['gurgle'], end_sai_3: ['zap'], end_yoi_3: ['ring'], end_yoi_4: ['yoi'], end_rinbaku_4: ['gurgle']
 };
 
+gameplayScreen?.addEventListener('scroll', () => { if (gameplayScreen.scrollTop || gameplayScreen.scrollLeft) gameplayScreen.scrollTo(0, 0); });
 function updatePhase(phase) {
     const currentFilter = document.body.style.filter;
     document.body.className = phase || '';
