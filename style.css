@@ -261,7 +261,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 @keyframes door-slip { from { transform: translateY(40px) rotate(2deg); opacity: 0; } }
 .door-note .door-hint { color: #b8a78c; } .door-row { display: flex; gap: 12px; margin-top: 14px; }
 @media (prefers-reduced-motion: reduce) { .door-note *, .white-door.held .white-door-knob { animation-duration: .01s; } }
-@media (max-width: 860px) and (orientation: portrait) { .door-note { inset: 0; padding: 26px 20px; } .door-code { padding: 14px 14px; font-size: 1rem; } }
+@media (max-width: 860px) and (min-height: 500px) { .door-note { inset: 0; padding: 26px 20px; } .door-code { padding: 14px 14px; font-size: 1rem; } }
 
 .scene-cg { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .8s; pointer-events: none; background: #0d0a0c; }
 .scene-cg.on { opacity: 1; }
@@ -323,3 +323,5 @@ h1, h2, .btn, .chars-subtitle, .warning-content .btn { text-wrap: balance; } a.m
 @media (max-width: 859px) and (min-height: 521px) { .proof { flex-direction: column; justify-content: flex-start; gap: 18px; } .proof img { flex: none; max-height: 62dvh; } }
 @media (max-height: 760px) { .interface-haunt, .ward-error { top: max(9vh, 58px); } } body:has(#log-overlay:not(.hidden)) .slip { display: none; }
 #gameplay-screen { overflow: hidden; overflow: clip; }
+.gallery-card.blank strong, .gallery-card.blank.open strong { left: auto; right: auto; }
+@media (max-width: 860px) and (orientation: portrait) { .seat strong { overflow-wrap: break-word; } .seat strong:lang(en) { font-size: .92rem; } }

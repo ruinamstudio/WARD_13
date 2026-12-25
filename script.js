@@ -780,6 +780,7 @@ function init() {
         });
         document.getElementById('log-top')?.addEventListener('click', () => { logContent.scrollTo({ top: 0, behavior: 'smooth' }); });
         document.getElementById('btn-skip')?.addEventListener('click', toggleSkip);
+        document.querySelector('.ui-controls')?.addEventListener('click', e => { if (e.detail) e.target.closest('button')?.blur(); });
         document.getElementById('btn-roster')?.addEventListener('click', () => {
             updateCharacterCards();
             rosterReturn = gameplayScreen;
@@ -1116,6 +1117,7 @@ function revealTitleScreen() {
 }
 
 function updateSupportDoor() {
+    window.W13Bridge?.();
     const unlocked = getUnlockedEndings();
     const isVisible = !!unlocked.end_rinbaku_good_mother;
     supportDoorPanel?.classList.toggle('hidden', !isVisible);
