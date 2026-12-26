@@ -109,7 +109,7 @@
   }
   async function ride() {
     goal(''); const el = put($(`<div class="v-ride" style="background-image:url(${real('lift')})"><img alt="" src="${new URL('../assets/portraits/akiba_mai_face.webp', base).href}"><p class="v-lcd">1</p></div>`)), lcd = el.querySelector('.v-lcd'); S().hiss?.(5);
-    for (const n of ['4', '7', '9', '11', '12']) { await wait(430); if (!alive) return; lcd.textContent = n; S().key?.(); } el.classList.add('dark'); S().cut(); await wait(700); if (!alive) return; el.classList.remove('dark'); el.classList.add('back'); lcd.textContent = '12'; S().breath(); await wait(1500); if (!alive) return; el.classList.add('dark'); await wait(420); el.classList.remove('dark', 'back'); lcd.textContent = '13'; S().chime(); await wait(1100); if (alive) corridor();
+    for (const n of ['4', '7', '9', '11', '12']) { await wait(430); if (!alive) return; lcd.textContent = n; S().key?.(); } el.classList.add('dark'); S().cut(); await wait(700); if (!alive) return; el.classList.remove('dark'); el.classList.add('back'); lcd.textContent = '12'; (S().gasp || S().breath)(); await wait(1500); if (!alive) return; el.classList.add('dark'); S().lift(0.6); await wait(420); el.classList.remove('dark', 'back'); lcd.textContent = '13'; await wait(1100); if (alive) corridor();
   }
 
   function corridor() {

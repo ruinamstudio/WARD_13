@@ -156,7 +156,7 @@
       [0, 1500, 2050].forEach((at, k) => later(at, () => { let d = ''; const rays = 7 + k * 5; for (let i = 0; i < rays; i++) { let a = i / rays * 6.283 + rnd(-0.3, 0.3), x = cx, y = cy, seg = 3 + k * 2; d += `M${x} ${y}`; while (seg--) { a += rnd(-0.35, 0.35); const l = rnd(30, 90) * (1 + k * 0.7); x += Math.cos(a) * l; y += Math.sin(a) * l; d += `L${x} ${y}`; if (Math.random() < 0.4) d += `l${rnd(-40, 40)} ${rnd(-40, 40)}M${x} ${y}`; } } svg.insertAdjacentHTML('beforeend', `<path d="${d}"/>`); S()?.crunch(); S()?.thud(); navigator.vibrate?.(70); el.animate([{ transform: 'translate(7px,-5px)' }, { transform: 'none' }], 120); }));
       end(24000);
     },
-    knock() { cut(); later(900, () => { S()?.knock(); navigator.vibrate?.([60, 220, 60, 220, 60]); }); later(3900, () => { S()?.knock(); }); later(6900, () => S()?.breath()); end(9000); },
+    knock() { cut(); later(900, () => { S()?.knock(); navigator.vibrate?.([60, 550, 60, 550, 60]); }); later(3900, () => { S()?.knock(); }); later(6900, () => S()?.breath()); end(9000); },
     cursor() {
       if (touch.matches) return SC.hands();
       const el = layer('sc-cursor', '<svg viewBox="0 0 20 28"><path d="M1 1v21l5-5 4 9 4-2-4-8h7z"/></svg>'), c = el.firstChild; let x = innerWidth + 10, y = innerHeight * 0.3, t = 0; const exit = document.getElementById('btn-menu'), was = exit?.textContent; undo.push(() => { if (exit) exit.textContent = was; });

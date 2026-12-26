@@ -36,10 +36,14 @@
       const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 14; lim.attack.value = 0.002;
       master.connect(lim); low.connect(lim); lim.connect(ctx.destination);
     }
+    more();
     ['cicada_far', 'cicada_near', 'eggs', 'gulp', 'nail', 'wall', 'syrup', 'swarm', 'fly', 'apple', 'towel', 'cry_a', 'cry_b', 'cry_c', 'cry_d', ...(typeof document !== 'undefined' && document.getElementById('gameplay-screen') ? ['pant', 'held', 'murmur', 'bare', 'tube', 'queue', 'stamp'] : [])].forEach(load);
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     return ctx;
   }
+  // 每種好幾個，不連續放同一個
+  const SETS = { sandbag: 3, shoe: 4, door: 3, sponge: 6, scissors: 3, strip: 3, beat: 3, bead: 4 }, GAME = { sack: 2, gasp: 3, shard: 2, drop: 3 }; let asked = false;
+  function more() { if (asked || typeof document === 'undefined') return; asked = true; const game = !!document.getElementById('gameplay-screen'); for (const [k, n] of Object.entries(game ? { ...SETS, ...GAME } : SETS)) for (let i = 1; i <= n; i++) load(`${k}_${i}`); (game ? ['buzz', 'tv'] : document.querySelector('[data-visit]') ? ['lift', 'gasp_1', 'gasp_2', 'gasp_3'] : []).forEach(load); }
   const hiss_ = new Map();
   function noise(sec) { const key = Math.max(1, Math.ceil(sec * 10)); let b = hiss_.get(key); if (!b || b.sampleRate !== ctx.sampleRate) { b = makeNoise(key / 10); hiss_.set(key, b); } return b; }
   function makeNoise(sec) {
@@ -173,16 +177,28 @@
   const dry = {}; ['squelch', 'crunch', 'chew', 'tear', 'snip', 'staple', 'retch', 'breath', 'thud', 'drag'].forEach(n => { dry[n] = api[n]; });
   // 會一直在的那種：回傳 { to, stop }
   function hold(name, vol = 1, a = 0, b = 0, rate = 1) { if (!ready() || !real[name]) return null; const s = ctx.createBufferSource(), g = ctx.createGain(), z = edge(real[name]); s.buffer = real[name]; s.loop = true; s.loopStart = z + a; s.loopEnd = Math.min(real[name].duration, b ? z + b : real[name].duration - 0.05); s.playbackRate.value = rate; g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(vol, ctx.currentTime + 0.6); s.connect(g).connect(master); s.start(0, z + a); let off = false; return { to(v, r) { if (off) return; const t = ctx.currentTime; g.gain.setTargetAtTime(v, t, 0.5); if (r) s.playbackRate.setTargetAtTime(r, t, 0.8); }, stop(ms = 300) { if (off) return; off = true; g.gain.setTargetAtTime(0, ctx.currentTime, ms / 3000); setTimeout(() => { try { s.stop(); } catch { } }, ms * 2 + 80); } }; }
+  const lastOf = {}, lastAt = {};
+  function pick(name, vol = 1, o = {}) {
+    if (!ready()) return false; const all = { ...SETS, ...GAME }[name] || 0, l = []; for (let i = 1; i <= all; i++) if (real[`${name}_${i}`]) l.push(i); if (!l.length) return false;
+    const t = ctx.currentTime; if (o.gap && t - (lastAt[name] || -9) < o.gap) return true; lastAt[name] = t;
+    const c = l.filter(i => i !== lastOf[name]), i = c.length ? c[Math.floor(Math.random() * c.length)] : l[0]; lastOf[name] = i;
+    const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); s.buffer = real[`${name}_${i}`]; s.playbackRate.value = (o.rate || 1) * (0.95 + Math.random() * 0.1); g.gain.value = vol; if (o.sec) { g.gain.setValueAtTime(vol, t + o.sec * 0.6); g.gain.linearRampToValueAtTime(0.0001, t + o.sec); } if (p.pan) p.pan.value = o.pan ?? (Math.random() - 0.5) * 0.24;
+    s.connect(g).connect(p).connect(master); s.start(); if (o.sec) s.stop(t + o.sec + 0.02); return true;
+  }
+  const oldStep = api.step, oldKnock = api.knock, oldRing = api.ring, oldTooth = api.tooth, oldChime = api.chime;
   const oldCry = api.scream, oldPing = api.ping; let cried = '';
   Object.assign(api, {
     hold, scream() { const l = ['a', 'b', 'c', 'd'].filter(k => k !== cried && real['cry_' + k]); if (!l.length) return oldCry(); cried = l[Math.floor(Math.random() * l.length)]; tape('cry_' + cried, 0.95); api.thud(); },
     held(from = 0) { if (!tape('held', 1.25, from)) api.breath(); }, bare(from = 0) { if (!tape('bare', 1.0, from)) { api.step(); setTimeout(api.step, 700); } }, tube() { if (!tape('tube', 0.62)) api.hiss(2); }, queue() { if (!tape('queue', 0.8)) oldPing(); }, stamp() { if (!tape('stamp', 1.1)) { api.staple(); api.thud(); } }, murmur(sec = 4, vol = 0.9) { const h = hold('murmur', vol); if (h) setTimeout(() => h.stop(900), sec * 1000); return h; },
-    squelch(w = 1) { const k = !(w >= 0) ? 1 : w < 0.65 ? 0.5 : w < 1.5 ? 1 : w < 2.5 ? 2 : 3; if (!wet('squelch', k, k > 1 ? 1.05 : 0.95)) dry.squelch(w); },
+    squelch(w = 1) { const k = !(w >= 0) ? 1 : w < 0.65 ? 0.5 : w < 1.5 ? 1 : w < 2.5 ? 2 : 3; const own = pick('sponge', 0.75 + 0.1 * k, { rate: 1.12 - 0.13 * k, gap: 0.05 }); if (!wet('squelch', k, (k > 1 ? 1.05 : 0.95) * (own ? 0.72 : 1)) && !own) dry.squelch(w); },
     eggs() { if (!tape('eggs', 1.5)) api.squelch(2); }, gulp() { if (!tape('gulp', 1.5)) api.squelch(1.2); }, nail(snap) { if (!tape('nail', 1.2, snap ? 0.95 : 0)) { api.scratch(); if (snap) api.crunch(); } },
     wall() { if (!tape('wall', 1.1)) api.scratch(); }, syrup() { if (!tape('syrup', 1.4)) api.squelch(3); }, swarm() { if (!tape('swarm', 1.3)) api.squelch(2); }, fly() { if (!tape('fly', 1.2)) api.flies(2); }, apple() { if (!tape('apple', 1.3)) api.chew(); }, towel() { if (!tape('towel', 1)) api.hiss(3); },
     gut() { if (!wet('gut')) dry.squelch(2); }, stitch() { if (!wet('stitch')) dry.snip(); },
-    chew() { const l = jar('chew'); if (window.W13Wet && ready() && l.length < 2) { try { brew('chew'); } catch { } } if (!wet('chew')) dry.chew(); }, staple() { if (!wet('staple')) dry.staple(); }, drag() { if (!wet('drag')) dry.drag(); },
-    crunch() { if (!wet('crunch')) dry.crunch(); }, tear() { if (!wet('tear')) dry.tear(); }, snip() { if (!wet('snip')) dry.snip(); }, retch() { if (!wet('retch')) dry.retch(); },
+    chew() { const l = jar('chew'); if (window.W13Wet && ready() && l.length < 2) { try { brew('chew'); } catch { } } if (!wet('chew')) dry.chew(); }, staple() { if (!wet('staple')) dry.staple(); }, drag() { const own = pick('sack', 1.7, { sec: 1.6, gap: 0.3 }); if (!wet('drag', undefined, own ? 0.55 : 1) && !own) dry.drag(); },
+    crunch() { if (!wet('crunch')) dry.crunch(); }, tear() { const own = pick('strip', 0.8, { rate: 0.92, gap: 0.08 }); if (!wet('tear', undefined, own ? 0.8 : 1) && !own) dry.tear(); }, snip() { const own = pick('scissors', 0.95, { gap: 0.05 }); if (!wet('snip', undefined, own ? 0.6 : 1) && !own) dry.snip(); }, retch() { if (!wet('retch')) dry.retch(); },
+    thud() { pick('sandbag', 0.95, { rate: 0.88, gap: 0.05, pan: 0 }); dry.thud(); }, step() { if (!pick('shoe', 0.85)) oldStep(); }, knock() { if (!pick('door', 1.5, { pan: Math.random() < 0.5 ? -0.7 : 0.7 })) oldKnock(); },
+    ring() { tape('buzz', 0.85); oldRing(); }, tooth(v = 0.5) { if (!pick('bead', 0.35 + 0.8 * Math.min(1, v), { gap: 0.03 })) oldTooth(v); }, gasp() { if (!pick('gasp', 0.95, { pan: 0 })) api.breath(); }, shard() { if (!pick('shard', 0.85)) api.crunch(); }, drop(v = 0.6) { pick('drop', v, { gap: 0.2 }); }, tv() { if (!tape('tv', 1)) api.snip(); }, lift(from = 0) { if (!tape('lift', 1, from)) setTimeout(oldChime, 420); },
+    heartbeat(ms) { clearInterval(beat); beat = null; if (!ms || !ready()) return; const go = () => { if (pick('beat', 1.15, { rate: ms < 500 ? 1.25 : 1, pan: 0 })) return; dry.thud(); setTimeout(dry.thud, 190); }; go(); beat = setInterval(go, ms); },
     breath() { if (!wet('breath', undefined, 1.15, Math.random() < 0.5 ? -0.92 : 0.92)) dry.breath(); }
   });
   document.addEventListener('visibilitychange', () => { if (ctx) (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {}); });
