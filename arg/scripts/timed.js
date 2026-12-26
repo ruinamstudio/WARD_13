@@ -31,8 +31,8 @@
     later(ms + 900, () => { const b = { 'phase-1': 'dusk', 'phase-2': 'red', 'phase-3': 'mania', 'phase-4': 'cold' }[story[gameState.currentNode]?.phase]; if (b) S()?.bed(b); el.classList.add('back'); }); later(ms + 1700, stop);
   }
   function remind(nodeId) {
-    const s = gameState.slipped; if (!s || cornerQuiet(nodeId) || gameState.history.length < s.at + 2) return; const [who, ...say] = LOST[s.game] || [], own = cornerOwner(nodeId); delete gameState.slipped; if (!who || own && own !== who) return;
-    setTimeout(() => { if (gameState.currentNode === nodeId && !document.querySelector('.sc, .interlude')) speakFromMemory(who, say[(s.n - 1) % say.length], 0); }, 3200);
+    const s = gameState.slipped; if (!s || cornerQuiet(nodeId) || gameState.history.length < s.at + 2) return; const [who, ...say] = LOST[s.game] || [], own = cornerOwner(nodeId); if (!who) { delete gameState.slipped; return; } if (own && own !== who) return;
+    setTimeout(() => { if (gameState.slipped === s && gameState.currentNode === nodeId && !skipMode && !document.querySelector('.sc, .interlude')) { delete gameState.slipped; speakFromMemory(who, say[(s.n - 1) % say.length], 0); } }, 3200);
   }
   function win() { S()?.heartbeat(0); const el = document.querySelector('.timed'); if (!el) { stop(); return; } if (now && !el.classList.contains('won')) { let w = {}; try { w = JSON.parse(localStorage.getItem('ward13_won')) || {}; } catch { } w[now] = (w[now] || 0) + 1; localStorage.setItem('ward13_won', JSON.stringify(w)); } el.classList.add('won'); S()?.breath(); later(520, stop); }
   const beat = ms => S()?.heartbeat(ms);
