@@ -32,7 +32,7 @@
       const el = layer('sc-near sc-block'), f = window.W13Face.live(el, who), my = token; let t1 = 0; el.style.opacity = 0;
       const go = () => {
         if (my !== token || t1) return; t1 = now(); el.style.opacity = 1; const draw = () => { const q = now() - t1; f.put({ zoom: 0.72 + 0.7 * Math.min(1, q / 55) + q / 2200, shake: calm.matches ? 0 : Math.exp(-q / 260) + 0.12, turn: calm.matches ? 0 : 0.12 * Math.exp(-q / 180) }, 900 + q); }; draw(); every(17, draw);
-        S()?.scream(); navigator.vibrate?.([90, 40, 220]); later(ms, () => { cut(); S()?.clack?.(); document.querySelectorAll('.sc').forEach(x => { if (x !== el) x.remove(); }); f.c.remove(); end(black); });
+        S()?.scream(); navigator.vibrate?.([90, 40, 220]); later(ms, () => { cut(); S()?.clack?.(); document.querySelectorAll('.sc').forEach(x => { if (x !== el) x.remove(); }); window.W13Tint?.after(f.c); f.c.remove(); end(black); });
       };
       Promise.resolve(f.ready).then(go, go); later(700, go);
     });
@@ -357,7 +357,7 @@ dents() {
   let sceneAt = Date.now(), moves = 0; addEventListener('pointermove', () => { moves += 1; }, { passive: true });
   const recent = () => { try { return JSON.parse(localStorage.getItem('ward13_scares') || '[]'); } catch { return []; } };
   function room() { const box = ['nameplate', 'text-container'].map(id => document.getElementById(id)?.getBoundingClientRect()).filter(r => r?.height).map(r => r.top); return { side: innerWidth >= 860 || innerWidth > innerHeight, right: document.querySelector('.story-column')?.getBoundingClientRect().right || 0, top: Math.min(innerHeight, ...box) }; }
-  function run(id, args = []) { if (!SC[id]) return; if (calm.matches && MOVES.has(id)) id = 'dark', args = []; stop(); busy = true; was = id; if (CREEP.includes(id)) soon(here()); document.getElementById('interface-haunt')?.classList.remove('visible'); localStorage.setItem('ward13_scares', JSON.stringify([...recent(), id].slice(-12))); mark(id); if (!calm.matches) pace(); SC[id](...args); }
+  function run(id, args = []) { if (!SC[id]) return; if (calm.matches && MOVES.has(id)) id = 'dark', args = []; stop(); busy = true; was = id; if (CREEP.includes(id)) soon(here()); document.getElementById('interface-haunt')?.classList.remove('visible'); localStorage.setItem('ward13_scares', JSON.stringify([...recent(), id].slice(-12))); mark(id); if (!calm.matches) pace(); SC[id](...args); window.W13Tint?.play(id); }
   const blocked = () => !G().classList.contains('active') || document.hidden || !logOverlay.classList.contains('hidden') || document.querySelector('.interlude, .face-scare, .word-scare, .sc, .ping');
   function whenStill(nodeId, fn, least = 1300) { const from = Date.now(), r = Math.random(), need = r < 0.35 ? rnd(60, 260) : r < 0.75 ? rnd(500, 1700) : rnd(1800, 3000); let quiet = 0; every(150, off => { if (gameState.currentNode !== nodeId) { off(); return; } quiet = isTyping || blocked() ? 0 : quiet + 150; if (Date.now() - from > least && quiet >= need) { off(); fn(); } }); }
   function surprise(nodeId) { const used = recent(), mine = (HERS[$('character-stage')?.dataset.char] || []).filter(id => !used.includes(id)); if (Math.random() < 0.45) { gross(nodeId); return; } if (mine.length && Math.random() < 0.65) { whenStill(nodeId, () => run(any(mine)), rnd(2500, 8000)); return; } const pool = [...POOL, ...(PICTURES.some(p => p.at === '*') ? ['picture'] : [])].filter(id => !used.includes(id)); whenStill(nodeId, () => run(any(pool.length ? pool : POOL)), rnd(2500, 9000)); }

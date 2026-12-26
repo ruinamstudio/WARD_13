@@ -30,3 +30,6 @@
 @media(min-width:701px) and (max-width:980px) and (min-height:521px){.board:not(.bd-fire,.bd-wall,.bd-cold) .bd-body{grid-template-columns:minmax(0,1fr)}.board:not(.bd-fire,.bd-cold) .bd-say:nth-child(even){translate:22px 0}.board:not(.bd-fire,.bd-cold) .bd-say{max-width:calc(100% - 24px)}}
 
 @media(max-height:480px) and (orientation:landscape){#title-screen .wall-note~.wall-note~.wall-note{display:none}#title-screen .menu-btn{text-shadow:0 0 3px #0d0a0c,0 0 9px #0d0a0c,0 0 16px #0d0a0c}}
+
+.bd-bar{position:absolute;right:clamp(16px,4vw,60px);bottom:max(26px,calc(env(safe-area-inset-bottom) + 22px));display:flex;gap:8px;z-index:3}.bd-page{min-height:44px;min-width:44px;padding:4px 16px;border:0;background:#f1efe4;color:#25322c;font:inherit;font-weight:700;cursor:pointer}.bd-page:disabled{opacity:.35;cursor:default}.bd-page:focus-visible{outline:3px solid #ffd447;outline-offset:3px}.bd-say.was>*{opacity:.58}.back .bd-slab{animation:none}.control-btn[hidden]{display:none}
+@media(max-width:430px){.ui-controls .control-btn{padding:0 3px;font-size:clamp(.69rem,3.25vw,.88rem);white-space:nowrap}}

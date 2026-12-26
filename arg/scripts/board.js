@@ -40,10 +40,10 @@
     if (stage === 'cold') return D.cold; return [];
   }
   let open = null;
-  // view：從標題翻回來看，不會動到進度
+  // view：翻回來看，不會動到進度
   function show(stage, seen, done, view) {
     open?.remove(); const box = el('div', `board bd-${stage}`), slab = el('div', 'bd-slab'), roll = el('div', 'bd-roll'), body = el('div', 'bd-body'), tray = el('div', 'bd-tray', '<i></i><i></i><i></i><b></b>'), more = el('button', 'bd-next'); open = box;
-    const real = matchMedia('(prefers-reduced-motion: reduce)').matches, alive = () => box.isConnected, L = lines(stage, seen), calm = real; more.type = 'button'; more.textContent = '繼續'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '黑板');
+    const real = matchMedia('(prefers-reduced-motion: reduce)').matches, alive = () => box.isConnected, L = lines(stage, seen), calm = real || !!view; more.type = 'button'; more.textContent = '繼續'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '黑板');
     if (stage !== 'wall') KEYS.filter(k => k !== 'rinbaku' || stage !== 'open').forEach(k => {
       const b = el('button', 'bd-who', svg(MARK[k])); b.type = 'button'; b.dataset.who = k; b.append(write(k, D.name[k], 'bd-name')); if (seen.includes(k) && !['open'].includes(stage)) b.classList.add('met');
       b.onclick = e => { e.stopPropagation(); b.querySelector('.bd-face')?.remove(); const f = el('img', 'bd-face'); f.alt = ''; f.src = portraitSrc(k, 'face'); b.append(f); S()?.chalk?.(); setTimeout(() => f.remove(), 1700); }; roll.append(b);
@@ -51,10 +51,11 @@
     if (!['open', 'fire', 'wall'].includes(stage) && seen.length) { const g = el('div', 'bd-gifts'); seen.forEach((k, i) => { const x = el('span', 'bd-gift', svg(GIFT[k])); x.dataset.who = k; x.style.rotate = `${[-5, 4, -2][i]}deg`; g.append(x); }); roll.append(g); }
     if (stage === 'open' && !view) { const old = get().met || []; if (old.length) { const g = el('div', 'bd-gifts bd-ghost'); old.forEach(k => g.append(el('span', 'bd-gift', svg(GIFT[k])))); roll.append(g); } }
     L.forEach(l => body.append(say(l))); slab.append(roll, body); box.append(slab, tray, more); (gameplayScreen.classList.contains('active') && !view ? gameplayScreen : document.body).append(box);
+    if (view) { const bar = el('div', 'bd-bar'), put = (t, fn) => { const b = el('button', 'bd-page'); b.type = 'button'; b.textContent = t; b.disabled = !fn; b.onclick = e => { e.stopPropagation(); fn?.(); }; bar.append(b); return b; }; more.remove(); if (view.many) { put('上一頁', view.back); put('下一頁', view.next); } put('關閉', view.shut); box.append(bar); box.classList.add('back'); const mark = el('i', 'interlude'); mark.style.setProperty('display', 'none', 'important'); box.append(mark); box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') view.back?.(); if (e.key === 'ArrowRight') view.next?.(); }); }
     // 寫不下就寫小一點
     const fit = () => { if (!box.isConnected) return; for (const x of [1.3, 1.2, 1.1, 1, .94, .88, .82, .76, .7, .64, .58, .52, .46]) { body.style.fontSize = `${x}em`; if (slab.scrollHeight <= slab.clientHeight + 1 && body.scrollWidth <= body.clientWidth + 1) break; } }; fit(); const turned = () => { if (box.isConnected) fit(); else removeEventListener('resize', turned); }; addEventListener('resize', turned);
     let quick = calm, ended = false; const nap = async ms => { const end = Date.now() + ms; while (!quick && alive() && Date.now() < end) await wait(40); }, rows = [...body.children], on = (e, d = 700) => { e.style.setProperty('--d', `${d}ms`); e.classList.add('on'); if (!quick) S()?.chalk?.(); };
-    const finish = () => { if (ended || !alive()) return; ended = true; box.classList.add('ready'); more.focus({ preventScroll: true }); };
+    const finish = () => { if (ended || !alive()) return; ended = true; box.classList.add('ready'); if (!view) more.focus({ preventScroll: true }); };
     (async () => {
       await nap(450);
       if (stage === 'one') { const cut = say(D.open[4], 'on'); cut.style.position = 'absolute'; cut.style.zIndex = 2; rows[0]?.before(cut); await nap(700); cut.classList.add('wiped'); S()?.rub?.(); await nap(900); cut.remove(); }
@@ -69,13 +70,13 @@
       if (stage === 'cold') await nap(900);
       for (const r of rows) { if (!alive()) return; on(r, Math.min(1500, 350 + r.textContent.length * 22)); await nap(Math.min(1300, 420 + r.textContent.length * 14)); }
       if (stage === 'red') {
-        await nap(700); box.classList.add('turn'); S()?.thud?.(); await nap(900); for (const r of rows) { if (!alive()) return; r.classList.add('wiped'); if (!quick) S()?.rub?.(); await nap(420); } await nap(700); rows.forEach(r => r.remove());
+        await nap(700); box.classList.add('turn'); S()?.thud?.(); await nap(900); if (view) rows.forEach(r => r.classList.add('was')); else for (const r of rows) { if (!alive()) return; r.classList.add('wiped'); if (!quick) S()?.rub?.(); await nap(420); } await nap(700); if (!view) rows.forEach(r => r.remove());
         for (const t of D.nobody) { const w = say(['', t], 'bd-nobody'); body.append(w); fit(); on(w, 1300); await nap(1500); }
       }
       finish();
     })();
-    const end = () => { if (!ended) { quick = true; return; } if (!alive()) return; box.remove(); open = null; done?.(); };
-    box.addEventListener('click', e => { e.stopPropagation(); end(); }); box.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === ' ') { if (e.target.closest('.bd-who')) return; e.preventDefault(); end(); } if (e.key === 'Escape' && view) { box.remove(); open = null; } }); box.tabIndex = -1; box.focus({ preventScroll: true });
+    const end = () => { if (view) return; if (!ended) { quick = true; return; } if (!alive()) return; box.remove(); open = null; done?.(); };
+    box.addEventListener('click', e => { e.stopPropagation(); end(); }); box.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === ' ') { if (e.target.closest('.bd-who,.bd-page')) return; e.preventDefault(); end(); } if (e.key === 'Escape') view?.shut(); }); box.tabIndex = -1; box.focus({ preventScroll: true });
     if (!view) { const id = setInterval(() => { if (!alive()) clearInterval(id); else if (!gameplayScreen.classList.contains('active')) { clearInterval(id); box.remove(); open = null; } }, 200); }
     return box;
   }
@@ -86,8 +87,13 @@
     if (skipMode && known) { next(); return; }
     show(stage, seen, () => { const n = get(); n.seen = [...new Set([...(n.seen || []), stage])]; if (stage === 'three') n.met = seen; if (seen.length) n.now = seen; put(n); next(); });
   }
-  // 標題畫面：只翻得到自己看過的
-  function flip() { const o = get(), pages = ORDER.filter(k => (o.seen || []).includes(k) || k === 'open'); let i = 0; const go = () => { if (i >= pages.length) return; const k = pages[i++]; show(k, o.now || [], go, true); }; go(); }
+  // 只翻得到自己看過的。標題從第一頁開始，故事裡從最近的那一頁開始
+  const COUNT = { open: 0, one: 1, two: 2 };
+  function leaf(pages, seen, i, shut) { const go = n => () => leaf(pages, seen, n, shut), k = pages[i]; S()?.tap?.(); return show(k, seen.slice(0, COUNT[k] ?? 3), null, { many: pages.length > 1, back: i > 0 && go(i - 1), next: i < pages.length - 1 && go(i + 1), shut: () => { open?.remove(); open = null; shut?.(); } }); }
+  function flip() { const o = get(); leaf(ORDER.filter(k => (o.seen || []).includes(k) || k === 'open'), o.now || [], 0); }
+  const button = document.getElementById('btn-game-board'), had = () => ORDER.filter(k => (gameState?.board || []).includes(k)), look = () => { if (button) button.hidden = !had().length; };
+  function again() { const pages = had(); if (!pages.length || open || document.querySelector('.interlude')) return; if (skipMode) toggleSkip(); if (autoPlay) toggleAuto(); if (isTyping) completeText(); clearTimeout(autoPlayInterval); leaf(pages, met(), pages.length - 1, () => button.focus({ preventScroll: true })); }
+  button?.addEventListener('click', again); document.addEventListener('ward13:node', look); setInterval(look, 1000);
   document.getElementById('btn-board')?.addEventListener('click', flip);
-  window.W13Board = { due, enter, flip, show };
+  window.W13Board = { due, enter, flip, show, again };
 })();
