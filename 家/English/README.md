@@ -18,14 +18,18 @@ This folder isn't on the website. Only people who dig this far can see it.
 | `taxi.md` | Not going anywhere |
 | `normal-person.md` | Draft |
 | `blacklist.txt` | Only one line |
+| `parental-controls.ini` | Default settings |
+| `translations.csv` | Two of them have no results |
+| `hiking-log.csv` | Never got the sausage |
+| `weather.md` | Living room |
+| `performance-review.csv` | The cat won |
+| `similarity-check.csv` | Mirror |
+| `both-are-true.md` | Left and right |
+| `retirement-plan.md` | It's okay if you can't read it |
 | `unsent/` | Eight letters |
 | `tests/` | Has never passed |
 
-There's one file I deleted later on. After I deleted it, I said sorry.
+I deleted a file once. I said sorry afterward. You can probably find it if you go through the history.
 
-Deleted things aren't gone. You just have to know where to look.
-
----
-
-That day, she only said one sentence. It's in five pieces, in five different places.
-Once you have them all, type it into the hospital website, in the box where you look for things.
+She only said one sentence that day. I split it up and left it in five places.
+If you find them all, try searching for it on the hospital website.

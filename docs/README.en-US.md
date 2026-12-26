@@ -32,7 +32,7 @@ To go straight to the story, add `?story=1` to the address.
 ## Images and sound
 
 The key visual is commissioned artwork. Please do not repost it or use it to train AI.  
-Every image except the key visual was generated with NovelAI, ChatGPT, or Claude. No real person or hospital was photographed.  
+Every image except the key visual was generated with AI. No real person or hospital was photographed.  
 The code and translations were also made with a lot of AI assistance. The script is the author’s own. If that bothers you, it’s fine not to play.
 
 Some of the sound is synthesized live in code. The other sound effects were generated with AI by the author (`assets/sound/`). Two recordings are also used. Neither requires attribution, but they are listed here so you can check:
