@@ -13,13 +13,13 @@
 
   function mount(host) {
     const chart = window.W13_CHART || {};
-    const box = el('section', 'cb'); box.id = 'chart'; box.innerHTML = '<h2>病例</h2><p class="cb-lead">翻閱後請放回原處。她會知道。</p><div class="cb-book"><div class="cb-desk"><div class="cb-pg cb-l"></div><div class="cb-pg cb-r"></div></div><div class="cb-tabs" role="group" aria-label="病患標籤"></div></div><div class="cb-nav"><button type="button" class="cb-prev">上一頁</button><span aria-live="polite"></span><button type="button" class="cb-next">下一頁</button></div>'; host.append(box);
+    const box = el('section', 'cb'); box.id = 'chart'; box.innerHTML = '<h2>病歷</h2><p class="cb-lead">翻閱後請放回原處。她會知道。</p><div class="cb-book"><div class="cb-desk"><div class="cb-pg cb-l"></div><div class="cb-pg cb-r"></div></div><div class="cb-tabs" role="group" aria-label="病患標籤"></div></div><div class="cb-nav"><button type="button" class="cb-prev">上一頁</button><span aria-live="polite"></span><button type="button" class="cb-next">下一頁</button></div>'; host.append(box);
     const book = box.querySelector('.cb-book'), desk = box.querySelector('.cb-desk'), L = box.querySelector('.cb-l'), R = box.querySelector('.cb-r'), tabs = box.querySelector('.cb-tabs'), prev = box.querySelector('.cb-prev'), next = box.querySelector('.cb-next'), num = box.querySelector('.cb-nav span');
     const wide = () => desk.clientWidth > 620; let who = -1, pages = [], at = 0, busy = false;
 
     const form = rows => { const d = el('dl', 'cb-form'); rows.forEach(([a, b]) => d.append(el('dt', '', a), el('dd', '', b))); return d; };
     const sheet = (title, ...kids) => () => { const s = el('div', 'cb-in'); if (title) s.append(el('h3', '', title)); s.append(...kids.map(k => k.cloneNode(true))); return s; }, sign = page => () => { const s = page(); s.classList.add('cb-signed'); s.append(signed()); return s; };
-    const cover = () => { const s = el('div', 'cb-in cb-cover'); s.append(el('b', '', '第 13 觀察區'), el('strong', '', '病例')); SEAL.forEach((t, i) => { const x = el('i', `cb-seal k${i}`, t); s.append(x); }); const w = el('i', 'cb-hand', '真華美啊'); s.append(w); window.W13Scrawl?.(w, 0.5); return s; };
+    const cover = () => { const s = el('div', 'cb-in cb-cover'); s.append(el('b', '', '第 13 觀察區'), el('strong', '', '病歷')); SEAL.forEach((t, i) => { const x = el('i', `cb-seal k${i}`, t); s.append(x); }); const w = el('i', 'cb-hand', '真華美啊'); s.append(w); window.W13Scrawl?.(w, 0.5); return s; };
     const ruled = () => el('div', 'cb-in cb-ruled');
 
     function fill(title, items) {
