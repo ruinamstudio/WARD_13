@@ -16,8 +16,8 @@
   let plan = null, timer = 0, held = false;
   const later = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); }, span = (a, b) => a + Math.random() * (b - a);
   // 同一種來法，不連續用兩次
-  const LEAD = { cold: [0.3, 0.3], drain: [0.25, 0.25], false: [0.3, 0.2], freeze: [0.15, 0.25] };
-  function lead(p, only) { const all = gameState.pace || {}, list = Object.keys(LEAD).filter(k => k !== all.lead && (!only || only.includes(k))), sum = list.reduce((n, k) => n + LEAD[k][p.big ? 0 : 1], 0); let r = Math.random() * sum; const k = list.find(x => (r -= LEAD[x][p.big ? 0 : 1]) <= 0) || list[0] || 'cold'; all.lead = k; return k; }
+  const LEAD = { cold: [0.62, 0.62], drain: [0.1, 0.1], false: [0.18, 0.14], freeze: [0.1, 0.14] };
+  function lead(p, only) { const all = gameState.pace || {}, list = Object.keys(LEAD).filter(k => (k === 'cold' || k !== all.lead) && (!only || only.includes(k))), sum = list.reduce((n, k) => n + LEAD[k][p.big ? 0 : 1], 0); let r = Math.random() * sum; const k = list.find(x => (r -= LEAD[x][p.big ? 0 : 1]) <= 0) || list[0] || 'cold'; all.lead = k; return k; }
 
   const quiet = id => /^(p2_stairs|day_|aside_|white_door|start$)/.test(id) || id === 'diagnosis' || /_method$|_cage_[56]$|^end_rinbaku(_\d|$)/.test(id);
 
@@ -47,10 +47,10 @@
   function strike(p, only) {
     if (!here(p)) return; const k = lead(p, only);
     if (k === 'cold') { fire(p); return; }
-    if (k === 'drain') { const ms = span(3500, 8500); p.ready = true; S()?.dip?.(ms + 5000, ms / 3600); later(ms + span(0, 1800), () => fire(p)); return; }
+    if (k === 'drain') { const ms = span(900, 2800); p.ready = true; S()?.dip?.(ms + 5000, ms / 3600); later(ms + span(0, 500), () => fire(p)); return; }
     held = true; S()?.dip?.(k === 'false' ? 1500 : 3200, 0.05);
-    if (k === 'freeze') { later(span(700, 2900), () => { fire(p); setTimeout(() => { held = false; }, 700); }); return; }
-    later(span(1200, 2300), () => { held = false; if (!here(p)) return; p.ready = true; const n = beats.length, from = Date.now(), most = span(2500, 9000), look = () => { if (!here(p)) return; if (beats.length !== n || Date.now() - from > most) { later(span(120, 1100), () => fire(p)); return; } later(80, look); }; look(); });
+    if (k === 'freeze') { later(span(200, 1200), () => { fire(p); setTimeout(() => { held = false; }, 700); }); return; }
+    later(span(350, 1100), () => { held = false; if (!here(p)) return; p.ready = true; const n = beats.length, from = Date.now(), most = span(900, 5000), look = () => { if (!here(p)) return; if (beats.length !== n || Date.now() - from > most) { later(span(40, 700), () => fire(p)); return; } later(80, look); }; look(); });
   }
   function arm() {
     const p = plan;

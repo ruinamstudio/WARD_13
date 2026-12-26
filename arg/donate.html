@@ -37,7 +37,7 @@ header{background:#1f6f63;color:#fff;padding:14px 20px}header a{color:#fff;text-
 <section class="plain" id="bed"><h2>申請病床和病例</h2><p>還沒開放。價格和付款方式都還沒決定，現在先不要為了這個付錢。</p><p>看平面圖、試住、翻別人的病例，都不用錢。以後想要一張正式的病床，和一本寫著自己名字的病例，才需要贊助。</p><p>開放的時候，會寫在這裡。</p></section>
 </main>
 <script src="data/support.js?v=1"></script>
-<script src="scripts/sound.js?v=22"></script>
+<script src="scripts/sound.js?v=23"></script>
 <script>
 const PAY = window.W13_SUPPORT || []; document.getElementById('pay').replaceWith(...PAY.map(p => { const a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = PAY.length > 1 ? `謝謝健保費，我會去看醫生（${p.name}）` : '謝謝健保費，我會去看醫生'; return a; })); document.getElementById('soon').hidden = PAY.length > 0;
 const SAY = ['哐噹。箱子是空的，所以聲音很大。', '哐噹。隔壁床的人醒了一下。', '哐噹。她在樓上聽見了，坐了起來。', '她問護理師，那是什麼聲音。', '護理師說，有人來看妳了。', '（這些硬幣是畫的。不過她有聽見。）']; let n = 0;

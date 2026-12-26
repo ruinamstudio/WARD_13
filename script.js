@@ -592,9 +592,15 @@ function updateCharacterStage(nodeId, node) {
     document.getElementById('character-name').textContent = id === 'akiba_mai_lost' ? '＿＿＿' : (cast.trueName || cast.name);
     document.getElementById('character-role').textContent = id === 'akiba_mai_lost' ? '第十二席' : `${nodeId.startsWith('end_rinbaku') && !nodeId.includes('cage') && id === 'rinbaku' ? '看護助理，從小住在隔壁' : window.W13Aside?.mark(id, cast.job + ({ en: ' · ', ja: '、', ko: ', ' }[document.documentElement.lang] || '，') + cast.item)}`;
     if (img && changed) {
-        img.src = portraitSrc(id, mood);
+        const src = portraitSrc(id, mood), turn = img.turn = {};
         img.alt = cast.name;
-        if (!sameFace) { stage.classList.remove('enter'); void stage.offsetWidth; stage.classList.add('enter'); }
+        if (sameFace) img.src = src;
+        else {
+            // 圖準備好之前先空著，不留上一個人
+            img.classList.add('not-yet'); stage.classList.remove('enter'); img.src = src;
+            const show = () => { if (img.turn !== turn) return; img.classList.remove('not-yet'); void stage.offsetWidth; stage.classList.add('enter'); };
+            img.decode().then(show, () => { if (img.complete) show(); else img.addEventListener('load', show, { once: true }); });
+        }
     }
 }
 
@@ -2110,7 +2116,7 @@ function wordScare(nodeId) {
     el.appendChild(column);
     gameplayScreen.appendChild(el);
     sound?.cut();
-    const late = Math.random() ** 1.5 * 1900 - 500;
+    const late = Math.random() ** 1.5 * 1200 - 900;
     setTimeout(() => {
         const wall = document.createElement('p');
         wall.className = 'word-wall';
@@ -2149,7 +2155,7 @@ function thoughtFlood(nodeId, set = THOUGHTS[nodeId]) {
         if (n % 9 === 0) sound?.breath();
         else if (n % 4 === 0) sound?.tap();
         n += 1;
-        if (n < total) setTimeout(add, Math.max(16, 620 * 0.86 ** n));
+        if (n < total) setTimeout(add, Math.max(12, 330 * 0.84 ** n));
         else setTimeout(() => {
             if (gone()) return;
             el.classList.add('turned');
@@ -2157,7 +2163,7 @@ function thoughtFlood(nodeId, set = THOUGHTS[nodeId]) {
             sound?.scream();
             navigator.vibrate?.([80, 30, 240]);
             setTimeout(() => { if (gone()) return; sound?.cut(); el.className = 'word-scare'; el.innerHTML = `<p class="word-last">${set.last}</p>`; setTimeout(() => el.remove(), 2600); }, 900);
-        }, 500);
+        }, 60 + Math.random() * 400);
     };
     add();
 }

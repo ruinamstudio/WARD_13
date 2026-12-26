@@ -7,18 +7,24 @@
   const touch = matchMedia('(hover: none)');
   const any = list => list[Math.floor(Math.random() * list.length)];
   const rnd = (a, b) => a + Math.random() * (b - a);
-  let token = 0, timers = [], undo = [], busy = false, px = innerWidth * 0.6, py = innerHeight * 0.5, moved = 0;
+  let token = 0, undo = [], busy = false, px = innerWidth * 0.6, py = innerHeight * 0.5, moved = 0;
   addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; moved = Date.now(); }, { passive: true });
   addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; moved = Date.now(); }, { passive: true });
   addEventListener('keydown', e => { if (document.querySelector('.sc-tee')) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (document.querySelector('.sc-block') && (e.key === ' ' || e.key === 'Enter') && !e.target.closest?.('.sc-block')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   // 每一次的快慢都不一樣。背不起來的
-  let tempo = 1, since = 0; const now = () => since + (performance.now() - since) / tempo;
-  function pace() { const was = pace.was || 1; do tempo = any([rnd(0.84, 0.96), rnd(1, 1.12), rnd(1.14, 1.34)]); while (Math.abs(tempo - was) < 0.07); pace.was = tempo; since = performance.now(); const tune = () => document.getAnimations?.().forEach(a => { const el = a.effect?.target; if (a.playbackRate === 1 && el && (el.closest?.('.sc') || world().includes(el))) try { a.updatePlaybackRate(1 / tempo); if (!el.closest('.sc')) undo.push(() => a.updatePlaybackRate(1)); } catch { } }); every(48, tune); requestAnimationFrame(tune); }
-  const later = (ms, fn) => { const my = token; timers.push(setTimeout(() => { if (my === token) fn(); }, ms * tempo)); };
-  const every = (ms, fn) => { const my = token, id = setInterval(() => { if (my !== token) { clearInterval(id); return; } fn(() => clearInterval(id)); }, ms); undo.push(() => clearInterval(id)); };
+  // 時間自己走自己的：可以壓得很短，到了那一下再放回原來的速度
+  let tempo = 1, base = 0, from = 0; const now = () => from + (performance.now() - base) / tempo, clocks = new Set();
+  const arm = o => { clearTimeout(o.id); o.id = setTimeout(() => { if (o.each) { if (o.my !== token) return; o.due = Math.max(o.due + o.each, now()); arm(o); o.fn(() => { clearTimeout(o.id); clocks.delete(o); }); } else { clocks.delete(o); if (o.my === token) o.fn(); } }, Math.max(0, (o.due - now()) * tempo)); };
+  function rate(k) { from = now(); base = performance.now(); tempo = k; clocks.forEach(arm); tune(); }
+  const HURRY = { crack: [0.2, 0.42], loading: [0.17, 0.34], zoomout: [0.2, 0.4], snow: [0.24, 0.55], fog: [0.24, 0.5], tape: [0.22, 0.5], camera: [0.24, 0.5], crowd: [0.22, 0.42], selfie: [0.3, 0.5], swarm: [0.35, 0.65], sewn: [0.35, 0.62], shadow: [0.22, 0.5], torch: [0.3, 0.6], teeth: [0.45, 0.8], dark: [0.24, 0.5], peek: [0.3, 0.7], hands: [0.4, 0.7], hers: [0.28, 0.55], numb: [0.45, 0.75], grab: [0.45, 0.8], fingers: [0.35, 0.65], under: [0.45, 0.8], neck: [0.4, 0.7], feet: [0.35, 0.6], inhale: [0.4, 0.7], slide: [0.35, 0.6], sink: [0.45, 0.75], hug: [0.45, 0.7], home: [0.5, 0.8], mold: [0.45, 0.75], veins: [0.5, 0.8], peel: [0.45, 0.75], bleed: [0.45, 0.75], stitch: [0.5, 0.85], record: [0.55, 0.85], price: [0.5, 0.8], blink: [0.5, 0.85] };
+  const tuned = new WeakMap(), tune = () => document.getAnimations?.().forEach(a => { const el = a.effect?.target, r = 1 / tempo; if (!el || !(el.closest?.('.sc') || world().includes(el)) || (!tuned.has(a) && a.playbackRate !== 1) || tuned.get(a) === r) return; try { a.updatePlaybackRate(r); if (!tuned.has(a) && !el.closest('.sc')) undo.push(() => a.updatePlaybackRate(1)); tuned.set(a, r); } catch { } });
+  function pace(id) { const h = HURRY[id]; if (h) rate(rnd(...h)); else { const was = pace.was || 1; let k; do k = any([rnd(0.8, 0.94), rnd(0.96, 1.08), rnd(1.1, 1.24)]); while (Math.abs(k - was) < 0.07); rate(pace.was = k); } const my = token, id2 = setInterval(() => { if (my !== token) clearInterval(id2); else tune(); }, 48); requestAnimationFrame(tune); }
+  const later = (ms, fn) => { const o = { due: now() + ms, fn, my: token }; clocks.add(o); arm(o); };
+  // 一秒畫很多次的照真的時間跑，其他的跟著一起變快
+  const every = (ms, fn) => { const my = token; if (ms >= 60) { const o = { due: now() + ms, each: ms, fn, my }; clocks.add(o); arm(o); return; } const id = setInterval(() => { if (my !== token) { clearInterval(id); return; } fn(() => clearInterval(id)); }, ms); undo.push(() => clearInterval(id)); };
   function layer(cls, html = '') { const el = document.createElement('div'); el.className = `sc ${cls}`; if (!cls.includes('sc-block')) el.setAttribute('aria-hidden', 'true'); el.innerHTML = html; el.addEventListener('click', e => { if (cls.includes('sc-block')) e.stopPropagation(); }); G().appendChild(el); return el; }
   let was = ''; const CREEP = ['veins', 'mold', 'bleed', 'sink', 'roll', 'lick', 'drop', 'peel', 'stitch', 'price', 'days', 'record', 'maggots', 'eggs', 'lens', 'gag', 'sort', 'tuck', 'numb', 'dents', 'blink', 'cluster']; let eased = 0, once = 0;
-  function stop() { token++; if (CREEP.includes(was)) eased = Date.now(); was = ''; busy = false; tempo = 1; timers.forEach(clearTimeout); timers = []; undo.splice(0).forEach(fn => { try { fn(); } catch { } }); document.querySelectorAll('.sc').forEach(el => el.remove()); }
+  function stop() { token++; if (CREEP.includes(was)) eased = Date.now(); was = ''; busy = false; tempo = 1; base = from = 0; clocks.forEach(o => clearTimeout(o.id)); clocks.clear(); undo.splice(0).forEach(fn => { try { fn(); } catch { } }); document.querySelectorAll('.sc').forEach(el => el.remove()); }
   const end = ms => later(ms, stop);
   const world = () => [document.getElementById('scene-bg'), document.getElementById('gameplay-stage'), document.querySelector('.ui-controls')].filter(Boolean);
   function move(frames, opt) { world().forEach(el => { const a = el.animate(frames, { fill: 'forwards', ...opt }); undo.push(() => a.cancel()); }); }
@@ -27,7 +33,7 @@
   const cut = () => S()?.cut();
   const soon = who => { window.W13Face?.need?.(who); window.W13Face?.warm?.(who); };
   function strike(who, { quiet = 0, ms = 380, black = 620 } = {}) {
-    cut(); if (quiet) S()?.dip?.(quiet + ms + black, 0.02);
+    quiet = quiet && rnd(0.25, 1) * quiet; cut(); if (quiet) S()?.dip?.(quiet + ms + black, 0.02);
     later(quiet, () => {
       const el = layer('sc-near sc-block'), f = window.W13Face.live(el, who), my = token; let t1 = 0; el.style.opacity = 0;
       const go = () => {
@@ -44,6 +50,7 @@
     const on = e => { const a = e.accelerationIncludingGravity; if (!a || a.x === null) return; const turn = (screen.orientation?.angle || 0) * Math.PI / 180, ios = /iP(hone|ad|od)/.test(navigator.userAgent) ? -1 : 1, x = -a.x * ios, y = a.y * ios; g.x = Math.max(-3, Math.min(3, (x * Math.cos(turn) - y * Math.sin(turn)) / 9.8)); g.y = Math.max(-3, Math.min(3, (x * Math.sin(turn) + y * Math.cos(turn)) / 9.8)); if (Math.hypot(a.x, a.y, a.z) > 15) jolt(); };
     addEventListener('devicemotion', on); undo.push(() => removeEventListener('devicemotion', on));
   }
+  const peak = k => { const S0 = window.W13Sound, was = S0?.[k]; if (was) S0[k] = (...a) => { if (busy && tempo < 1) rate(1); return was(...a); }; }; ['scream', 'sting'].forEach(peak);
   const K = { now, undo: fn => undo.push(fn), every, later, end, motion, at: () => [px, py] };
   function typeInto(el, text, ms, done) { let i = 0; every(ms, off => { el.textContent = text.slice(0, ++i); if (i % 2) S()?.key(); if (i >= text.length) { off(); done?.(); } }); }
   function eraseFrom(el, ms, done) { every(ms, off => { el.textContent = el.textContent.slice(0, -1); if (Math.random() < 0.5) S()?.key(); if (!el.textContent) { off(); done?.(); } }); }
@@ -162,13 +169,13 @@
     },
     peek() {
       const side = Math.random() < 0.5 ? 'left' : 'right', el = layer(`sc-peek ${side}`), out = Math.min(innerHeight * 0.11, innerWidth * 0.2); window.W13Hers.whole(el, here()).put(innerHeight * (innerWidth < innerHeight ? 0.86 : 1.12), side === 'left' ? -out : innerWidth + out, innerHeight * (innerWidth < innerHeight ? 1.03 : 1.14)); later(80, () => el.classList.add('in'));
-      new Image().src = portraitSrc(here(), 'scare'); let gone = false; const back = () => { if (gone) return; gone = true; el.classList.remove('in'); el.classList.add('quick'); later(500, () => S()?.step()); later(1100, () => S()?.dip?.(2600, 0.02)); later(rnd(1900, 2700), () => { const o = layer(`sc-peek ${side === 'left' ? 'right' : 'left'}`), m = document.createElement('img'); m.alt = ''; m.src = portraitSrc(here(), 'scare'); m.style.cssText = `height:${innerHeight * 2.1}px;left:${(side === 'left' ? 0.62 : 0.38) * 100}%;top:50%`; o.append(m); o.classList.add('in', 'lunge'); S()?.sting?.(); navigator.vibrate?.([60, 30, 160]); later(300, () => { cut(); S()?.clack?.(); o.remove(); end(300); }); }); };
-      every(150, () => { const x = px / innerWidth; if (Date.now() - moved < 200 && (side === 'left' ? x < 0.24 : x > 0.76)) back(); }); later(14000, back);
+      new Image().src = portraitSrc(here(), 'scare'); let gone = false; const back = () => { if (gone) return; gone = true; el.classList.remove('in'); el.classList.add('quick'); later(500, () => S()?.step()); later(1100, () => S()?.dip?.(2600, 0.02)); later(rnd(1200, 3600), () => { const o = layer(`sc-peek ${side === 'left' ? 'right' : 'left'}`), m = document.createElement('img'); m.alt = ''; m.src = portraitSrc(here(), 'scare'); m.style.cssText = `height:${innerHeight * 2.1}px;left:${(side === 'left' ? 0.62 : 0.38) * 100}%;top:50%`; o.append(m); o.classList.add('in', 'lunge'); S()?.sting?.(); navigator.vibrate?.([60, 30, 160]); later(300, () => { cut(); S()?.clack?.(); o.remove(); end(300); }); }); };
+      every(150, () => { const x = px / innerWidth; if (Date.now() - moved < 200 && (side === 'left' ? x < 0.24 : x > 0.76)) back(); }); later(rnd(4000, 9000), back);
     },
     crack() {
       const el = layer('sc-crack', '<svg></svg>'), svg = el.firstChild; const cx = px, cy = py;
       [0, 1500, 2050].forEach((at, k) => later(at, () => { let d = ''; const rays = 7 + k * 5; for (let i = 0; i < rays; i++) { let a = i / rays * 6.283 + rnd(-0.3, 0.3), x = cx, y = cy, seg = 3 + k * 2; d += `M${x} ${y}`; while (seg--) { a += rnd(-0.35, 0.35); const l = rnd(30, 90) * (1 + k * 0.7); x += Math.cos(a) * l; y += Math.sin(a) * l; d += `L${x} ${y}`; if (Math.random() < 0.4) d += `l${rnd(-40, 40)} ${rnd(-40, 40)}M${x} ${y}`; } } svg.insertAdjacentHTML('beforeend', `<path d="${d}"/>`); S()?.shard(); S()?.thud(); navigator.vibrate?.(70); el.animate([{ transform: 'translate(7px,-5px)' }, { transform: 'none' }], 120); }));
-      soon(here()); const late = rnd(6500, 12000); later(late - 700, () => S()?.dip?.(2600, 0.02)); later(late, () => { S()?.shard(); S()?.thud(); strike(here(), { ms: 420 }); });
+      soon(here()); const late = rnd(5000, 9000); later(late - 700, () => S()?.dip?.(2600, 0.02)); later(late, () => { S()?.shard(); S()?.thud(); strike(here(), { ms: 420 }); });
     },
     knock() { cut(); later(900, () => { S()?.knock(); navigator.vibrate?.([60, 550, 60, 550, 60]); }); later(3900, () => { S()?.knock(); }); later(6900, () => S()?.breath()); end(9000); },
     cursor() {
@@ -203,7 +210,7 @@
     },
     torch() {
       const x = any([0.12, 0.86]), y = rnd(0.25, 0.55), el = layer('sc-torch', '<i></i>'), dark = el.lastChild, z = Math.min(innerHeight * 0.66, innerWidth * 0.8), f = window.W13Face.live(null, here(), 'sc-lit', 520, z, z); f.c.style.cssText = `width:${z}px;height:${z}px;left:${x * innerWidth - z / 2}px;top:${y * innerHeight - z * 0.45}px`; el.prepend(f.c); cut(); let hit = 0;
-      every(33, off => { f.put({ zoom: 0.96, dim: 0.9 }); dark.style.background = `radial-gradient(circle ${innerWidth < 860 ? 92 : 135}px at ${px}px ${py}px,#0000 0,#000b 70%,#000 100%)`; if (Math.hypot(px - x * innerWidth, py - y * innerHeight) < 130) hit += 1; if (hit > 16) { off(); f.c.remove(); S()?.tap(); later(1700, () => S()?.breath()); later(2900, () => { dark.style.background = '#000'; S()?.clack?.(0.7); strike(here(), { quiet: 850 }); }); } }); later(16500, () => { if (hit <= 16) { dark.style.background = '#000'; S()?.clack?.(0.7); strike(here(), { quiet: 1100 }); } }); soon(here());
+      every(33, off => { f.put({ zoom: 0.96, dim: 0.9 }); dark.style.background = `radial-gradient(circle ${innerWidth < 860 ? 92 : 135}px at ${px}px ${py}px,#0000 0,#000b 70%,#000 100%)`; if (Math.hypot(px - x * innerWidth, py - y * innerHeight) < 130) hit += 1; if (hit > 5) { off(); f.c.remove(); S()?.tap(); later(500, () => S()?.breath()); later(rnd(700, 2600), () => { dark.style.background = '#000'; S()?.clack?.(0.7); strike(here(), { quiet: 850 }); }); } }); later(rnd(6000, 11000), () => { if (hit <= 5) { dark.style.background = '#000'; S()?.clack?.(0.7); strike(here(), { quiet: 1100 }); } }); soon(here());
     },
     snow() {
       const el = layer('sc-snow', `<img src="assets/full/${here()}_near.webp" alt=""><canvas width="240" height="135"></canvas>`), c = el.querySelector('canvas'), g = c.getContext('2d'); every(50, () => { const im = g.createImageData(240, 135); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 178; } g.putImageData(im, 0, 0); }); S()?.hiss?.(4.9); soon(here()); later(300, () => el.classList.add('in')); later(5500, () => strike(here(), { ms: 260 }));
@@ -357,10 +364,13 @@ dents() {
   let sceneAt = Date.now(), moves = 0; addEventListener('pointermove', () => { moves += 1; }, { passive: true });
   const recent = () => { try { return JSON.parse(localStorage.getItem('ward13_scares') || '[]'); } catch { return []; } };
   function room() { const box = ['nameplate', 'text-container'].map(id => document.getElementById(id)?.getBoundingClientRect()).filter(r => r?.height).map(r => r.top); return { side: innerWidth >= 860 || innerWidth > innerHeight, right: document.querySelector('.story-column')?.getBoundingClientRect().right || 0, top: Math.min(innerHeight, ...box) }; }
-  function run(id, args = []) { if (!SC[id]) return; if (calm.matches && MOVES.has(id)) id = 'dark', args = []; stop(); busy = true; was = id; if (CREEP.includes(id)) soon(here()); document.getElementById('interface-haunt')?.classList.remove('visible'); localStorage.setItem('ward13_scares', JSON.stringify([...recent(), id].slice(-12))); mark(id); if (!calm.matches) pace(); SC[id](...args); window.W13Tint?.play(id); }
+  // 還沒開始就結束：鋪陳到一半，直接撲上來
+  const CALM = new Set(['smile', 'captcha', 'call', 'hair', 'sale', 'tee', 'sold', 'maggots', 'stitch', 'consent', 'search', 'unsent', 'voicemail', 'encore', 'joke', 'five', 'flee', 'counter', 'picture', 'hers', 'truth', 'grab', 'closer', 'lens', 'sway', 'rewrite']);
+  function lunge(id) { if (CALM.has(id) || Math.random() > 0.2) return; const who = here(); soon(who); later(rnd(500, 3600), () => { if (document.querySelector('.sc-near')) return; strike(who, { ms: rnd(300, 560), black: rnd(260, 620) }); }); }
+  function run(id, args = []) { if (!SC[id]) return; if (calm.matches && MOVES.has(id)) id = 'dark', args = []; stop(); busy = true; was = id; if (CREEP.includes(id)) soon(here()); document.getElementById('interface-haunt')?.classList.remove('visible'); localStorage.setItem('ward13_scares', JSON.stringify([...recent(), id].slice(-12))); mark(id); pace(id); lunge(id); SC[id](...args); window.W13Tint?.play(id); }
   const blocked = () => !G().classList.contains('active') || document.hidden || !logOverlay.classList.contains('hidden') || document.querySelector('.interlude, .face-scare, .word-scare, .sc, .ping');
   function whenStill(nodeId, fn, least = 1300) { const from = Date.now(), r = Math.random(), need = r < 0.35 ? rnd(60, 260) : r < 0.75 ? rnd(500, 1700) : rnd(1800, 3000); let quiet = 0; every(150, off => { if (gameState.currentNode !== nodeId) { off(); return; } quiet = isTyping || blocked() ? 0 : quiet + 150; if (Date.now() - from > least && quiet >= need) { off(); fn(); } }); }
-  function surprise(nodeId) { const used = recent(), mine = (HERS[$('character-stage')?.dataset.char] || []).filter(id => !used.includes(id)); if (Math.random() < 0.45) { gross(nodeId); return; } if (mine.length && Math.random() < 0.65) { whenStill(nodeId, () => run(any(mine)), rnd(2500, 8000)); return; } const pool = [...POOL, ...(PICTURES.some(p => p.at === '*') ? ['picture'] : [])].filter(id => !used.includes(id)); whenStill(nodeId, () => run(any(pool.length ? pool : POOL)), rnd(2500, 9000)); }
+  function surprise(nodeId) { if (Math.random() < 0.16) { const who = here(); soon(who); whenStill(nodeId, () => { stop(); busy = true; mark('o:lunge'); strike(who, { ms: rnd(320, 620), black: rnd(260, 520) }); }, rnd(700, 6000)); return; } const used = recent(), mine = (HERS[$('character-stage')?.dataset.char] || []).filter(id => !used.includes(id)); if (Math.random() < 0.45) { gross(nodeId); return; } if (mine.length && Math.random() < 0.65) { whenStill(nodeId, () => run(any(mine)), rnd(2500, 8000)); return; } const pool = [...POOL, ...(PICTURES.some(p => p.at === '*') ? ['picture'] : [])].filter(id => !used.includes(id)); whenStill(nodeId, () => run(any(pool.length ? pool : POOL)), rnd(900, 7000)); }
   const GROSS = ['fall', 'roll', 'lick', 'under', 'gash', 'torn', 'dents', 'sewn', 'cluster', 'gag', 'truth', 'eggs', 'bug', 'teeth', 'hair', 'stitch'];
   function gross(nodeId) { const used = recent(), list = GROSS.filter(id => !used.includes(id)); whenStill(nodeId, () => run(any(list.length ? list : GROSS)), rnd(2500, 8000)); }
   let owe = '';
@@ -450,5 +460,5 @@ dents() {
   });
   let backs = 0;
   document.getElementById('btn-close-log')?.addEventListener('click', () => { backs += 1; const st = $('character-stage'); if (backs % 3 !== 2 || !isArchivePolluted() || st.classList.contains('hidden')) return; mark('o:behind'); const el = layer('sc-behind', `<img src="${portraitSrc(st.dataset.char, 'face')}" alt="">`); setTimeout(() => el.remove(), 1300); });
-  window.W13Scares = { kit: { now, layer, later, every, stop, end, S, rnd, any, undo: fn => undo.push(fn), hold: () => { busy = true; }, fuse, motion, at: () => [px, py], here, EYES, MOUTH }, add, plus: PLUS, get hundred() { return main(); }, whenStill, mark, seen, all: ALL, note, scene, own: id => SCENES[id], owed, surprise, gross, subtle, stop, run, mayInterrupt, get list() { return Object.keys(SC); } };
+  window.W13Scares = { kit: { now, layer, later, every, stop, end, S, rnd, any, undo: fn => undo.push(fn), hold: () => { busy = true; }, fuse, motion, at: () => [px, py], here, EYES, MOUTH, rate, strike, soon }, add, plus: PLUS, get hundred() { return main(); }, whenStill, mark, seen, all: ALL, note, scene, own: id => SCENES[id], owed, surprise, gross, subtle, stop, run, mayInterrupt, get list() { return Object.keys(SC); } };
 })();

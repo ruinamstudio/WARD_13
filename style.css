@@ -373,3 +373,5 @@ select { -webkit-appearance: none; appearance: none; } .setting-item select, #se
 .scene-cg:has(img:is([data-key="padded"], [data-key="sun"], [data-key="eyes"], [data-key="arms"], [data-key="yui"], [data-key="mirror"], [data-key="e_ekuro"], [data-key="e_mahiru"], [data-key="e_cage"], [data-key="e_rinbaku"], [data-key="e_yoi"], [data-key="e_mizore"]))::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 58% 66% at 68% 42%, #0000 38%, #140306a6 78%, #0a0204f0 100%); animation: cg-close 15s 1.8s ease-in-out both; } @keyframes cg-close { from { opacity: 0; } }
 @media (max-width: 860px) { .scene-cg:has(img[data-key])::after { background: radial-gradient(ellipse 78% 62% at 50% 40%, #0000 40%, #140306a0 80%, #0a0204e8 100%) !important; } }
 @media (prefers-reduced-motion: reduce) { .scene-cg img[data-key][data-key] { animation: none; filter: var(--rot, none); } .scene-cg::after { animation: none !important; } }
+
+.character-portrait-img.not-yet { visibility: hidden !important; }
