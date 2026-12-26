@@ -35,12 +35,10 @@
 除了主視覺，圖片都是用 NovelAI、ChatGPT、Claude 生成的，沒有拍攝任何真人或真實醫院。  
 程式和翻譯也有很多 AI 輔助。劇本是作者自己的。介意的話，可以不玩。
 
-聲音幾乎都是程式即時合成。另外使用兩段錄音，都不需要標註來源，列在這裡方便查證：
+聲音一部分由程式即時合成，其他音效由作者以 AI 生成（`assets/sound/`）。另外使用兩段錄音，都不需要標註來源，列在這裡方便查證：
 
 - `assets/sound/cicada_far.mp3`：Internet Archive `aporee_19268_22386`，公有領域標章
 - `assets/sound/cicada_near.mp3`：Freesound 749659，CC0
-
-還有九段音效由作者以 AI 生成：`eggs`、`gulp`、`nail`、`wall`、`syrup`、`swarm`、`fly`、`apple`、`towel`。
 
 ## 回報與聯絡
 

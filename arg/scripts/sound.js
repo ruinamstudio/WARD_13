@@ -41,7 +41,6 @@
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     return ctx;
   }
-  // 每種好幾個，不連續放同一個
   const SETS = { sandbag: 3, shoe: 4, door: 3, sponge: 6, scissors: 3, strip: 3, beat: 3, bead: 4, snap: 4, pry: 6, split: 2, joint: 3, eye: 3, clack: 3, squeak: 3, rub: 3, pen: 4, chalk: 3 }, GAME = { sack: 2, gasp: 3, shard: 2, drop: 3, barb: 3, sew: 4, bunk: 3 }; let asked = false;
   function more() { if (asked || typeof document === 'undefined') return; asked = true; const game = !!document.getElementById('gameplay-screen'); for (const [k, n] of Object.entries(game ? { ...SETS, ...GAME } : SETS)) for (let i = 1; i <= n; i++) load(`${k}_${i}`); (game ? ['buzz', 'tv', 'grubs', 'shutter'] : document.querySelector('[data-visit]') ? ['lift', 'gasp_1', 'gasp_2', 'gasp_3'] : []).forEach(load); }
   const hiss_ = new Map();

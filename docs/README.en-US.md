@@ -35,12 +35,10 @@ The key visual is commissioned artwork. Please do not repost it or use it to tra
 Every image except the key visual was generated with NovelAI, ChatGPT, or Claude. No real person or hospital was photographed.  
 The code and translations were also made with a lot of AI assistance. The script is the author’s own. If that bothers you, it’s fine not to play.
 
-Almost all of the sound is synthesised live. Two recordings are also used. Neither requires credit; they are listed so they can be checked.
+Some of the sound is synthesized live in code. The other sound effects were generated with AI by the author (`assets/sound/`). Two recordings are also used. Neither requires attribution, but they are listed here so you can check:
 
 - `assets/sound/cicada_far.mp3`: Internet Archive `aporee_19268_22386`, Public Domain Mark
 - `assets/sound/cicada_near.mp3`: Freesound 749659, CC0
-
-Nine more sound effects were generated with AI by the author: `eggs`, `gulp`, `nail`, `wall`, `syrup`, `swarm`, `fly`, `apple`, `towel`.
 
 ## Feedback and contact
 

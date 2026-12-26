@@ -978,7 +978,7 @@ function clearSave() {
         localStorage.removeItem('ward13_save_slots');
         localStorage.removeItem('ward13_endings');
         localStorage.removeItem('ward13_active_slot');
-        ['ward13_curtain', 'ward13_cg', 'ward13_door', 'ward13_polluted', 'ward13_met', 'ward13_read', 'ward13_picks', 'ward13_visited', 'ward13_visit_said', 'ward13_grudge', 'ward13_faces', 'ward13_fails', 'ward13_scares', 'ward13_scared', 'ward13_stay', 'ward13_hers', 'ward13_dress', 'ward13_kids', 'ward13_eleventh', 'ward13_lost', 'ward13_caught', 'ward13_family', 'ward13_sausage', 'ward13_reply', 'ward13_prints', 'ward13_said', 'ward13_odd', 'ward13_pen', 'ward13_proof', 'ward13_guest', 'ward13_guest_no', 'ward13_won', 'ward13_night', 'ward13_board', 'ward13_aside', 'ward13_side', 'ward13_heard', 'ward13_sat'].forEach(k => localStorage.removeItem(k));
+        ['ward13_curtain', 'ward13_cg', 'ward13_door', 'ward13_polluted', 'ward13_met', 'ward13_read', 'ward13_picks', 'ward13_visited', 'ward13_visit_said', 'ward13_grudge', 'ward13_faces', 'ward13_fails', 'ward13_scares', 'ward13_scared', 'ward13_stay', 'ward13_hers', 'ward13_dress', 'ward13_kids', 'ward13_eleventh', 'ward13_lost', 'ward13_caught', 'ward13_family', 'ward13_sausage', 'ward13_reply', 'ward13_prints', 'ward13_said', 'ward13_odd', 'ward13_pen', 'ward13_proof', 'ward13_guest', 'ward13_guest_no', 'ward13_won', 'ward13_night', 'ward13_board', 'ward13_round', 'ward13_aside', 'ward13_side', 'ward13_heard', 'ward13_sat'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('ward13_scar', String(Number(localStorage.getItem('ward13_scar') || 0) + 1));
         sessionStorage.removeItem('ward13_return_from_404');
         activeSaveSlot = 1;
@@ -1728,6 +1728,7 @@ function renderNode(nodeId) {
 
     const displayText = composeNodeText(nodeId, node);
     currentRenderedText = displayText;
+    if (skipMode) window.W13Pace?.grab?.(nodeId);
     window.W13Aside?.enter(nodeId);
     window.W13Aside?.later(nodeId);
 
@@ -2269,7 +2270,7 @@ function quietWrongness(nodeId, node) {
     const dice = Math.random();
     const id = document.getElementById('character-stage')?.dataset.char;
     if (dice < 0.03 && CAST[id] && node.phase !== 'phase-1') flashWrong(nodeId, 2500 + Math.random() * 4000);
-    else if (dice < 0.25) setTimeout(() => { if (gameState.currentNode === nodeId) window.W13Sound?.breath(); }, 3000 + Math.random() * 5000);
+    else if (dice < 0.1 + 0.03 * (window.W13Pace?.week?.() || 0)) setTimeout(() => { if (gameState.currentNode === nodeId) window.W13Sound?.breath(); }, 3000 + Math.random() * 5000);
 }
 const WET = { p1_4: 'crunch', p2_2: 'chew', p2_4: 'squelch', p3_2: 'snip', p4_1: 'squelch', end_mizore_3: 'squelch', end_mizore_3b: 'breath', end_yura_3: 'staple', end_yura_4: 'squelch', end_yura_6: 'tear', end_roro_2: 'breath', end_roro_5: 'snip', end_zetsu_3: 'tear', end_ekuro_2: 'breath', end_ekuro_4: 'crunch', end_ekuro_5: 'squelch', end_mahiru_4: 'staple', end_mahiru_5: 'squelch', end_sai_2: 'snip', end_sai_2b: 'squelch', end_sai_4: 'flies', end_yoi_2: 'squelch', end_yoi_3: 'squelch', end_hina_3: 'breath', end_rinbaku_5: 'retch', end_rinbaku_cage_4: 'snip' };
 function beatSound() { gameplayScreen.classList.add('reading'); window.W13Scares?.subtle(); const kind = WET[gameState.currentNode]; if (kind && !skipMode) window.W13Sound?.[kind]?.(); const cue = CUES[gameState.currentNode]; if (cue && !skipMode && gored !== gameState.currentNode) { gored = gameState.currentNode; cue.forEach((c, i) => setTimeout(() => { if (gameState.currentNode !== gored) return; if (c in CAST) window.W13Voices?.say(c); else if (window.W13Voices?.gores.includes(c)) window.W13Voices.gore(c); else window.W13Sound?.[c]?.(); }, 900 + i * 2600)); } }

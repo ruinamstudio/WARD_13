@@ -17,7 +17,7 @@
   const later = (ms, fn) => { const my = token; timers.push(setTimeout(() => { if (my === token) fn(); }, ms * tempo)); };
   const every = (ms, fn) => { const my = token, id = setInterval(() => { if (my !== token) { clearInterval(id); return; } fn(() => clearInterval(id)); }, ms); undo.push(() => clearInterval(id)); };
   function layer(cls, html = '') { const el = document.createElement('div'); el.className = `sc ${cls}`; if (!cls.includes('sc-block')) el.setAttribute('aria-hidden', 'true'); el.innerHTML = html; el.addEventListener('click', e => { if (cls.includes('sc-block')) e.stopPropagation(); }); G().appendChild(el); return el; }
-  let was = ''; const CREEP = ['veins', 'mold', 'bleed', 'sink', 'roll', 'lick', 'drop', 'peel', 'stitch', 'price', 'days', 'record', 'maggots', 'eggs', 'lens', 'gag', 'sort', 'tuck', 'numb', 'dents', 'blink', 'cluster']; let eased = 0, once = false;
+  let was = ''; const CREEP = ['veins', 'mold', 'bleed', 'sink', 'roll', 'lick', 'drop', 'peel', 'stitch', 'price', 'days', 'record', 'maggots', 'eggs', 'lens', 'gag', 'sort', 'tuck', 'numb', 'dents', 'blink', 'cluster']; let eased = 0, once = 0;
   function stop() { token++; if (CREEP.includes(was)) eased = Date.now(); was = ''; busy = false; tempo = 1; timers.forEach(clearTimeout); timers = []; undo.splice(0).forEach(fn => { try { fn(); } catch { } }); document.querySelectorAll('.sc').forEach(el => el.remove()); }
   const end = ms => later(ms, stop);
   const world = () => [document.getElementById('scene-bg'), document.getElementById('gameplay-stage'), document.querySelector('.ui-controls')].filter(Boolean);
@@ -25,7 +25,6 @@
   const face = who => portraitSrc(who, 'wrong');
   const here = () => { const id = document.getElementById('character-stage')?.dataset.char; return CAST[id] && id !== 'rinbaku' ? id : 'akiba_mai'; };
   const cut = () => S()?.cut();
-  // 先完全沒有聲音，再來
   const soon = who => { window.W13Face?.need?.(who); window.W13Face?.warm?.(who); };
   function strike(who, { quiet = 0, ms = 380, black = 620 } = {}) {
     cut(); if (quiet) S()?.dip?.(quiet + ms + black, 0.02);
@@ -413,7 +412,7 @@ dents() {
   function subtle() {
     if (busy || skipMode) return;
     const phase = G().dataset.phase, odds = { 'phase-1': isArchivePolluted() ? 0.05 : 0.02, 'phase-2': 0.07, 'phase-3': 0.05, 'phase-4': 0.09 }[phase] ?? 0.07;
-    if (Math.random() > odds) return;
+    if (Math.random() > odds * (0.5 + 0.12 * (window.W13Pace?.week?.() || 0))) return;
     later(rnd(600, 2600), () => { const ids = Object.keys(SUBTLE).filter(id => !lastSubtle.includes(id)).sort(() => Math.random() - 0.5); for (const id of ids) if (SUBTLE[id]()) { lastSubtle = [...lastSubtle, id].slice(-14); mark('s:' + id); return; } });
   }
 
@@ -432,10 +431,9 @@ dents() {
     quietUntil = Date.now() + ({ 'phase-1': 30000, 'phase-2': 15000, 'phase-4': 40000 }[phase] || 20000); return true;
   }
 
-  // 鬆一口氣，按下一句的那一下
   const relief = e => {
-    if (!eased) return; const ago = Date.now() - eased; if (ago < 900) return; eased = 0; if ((gameState.history?.length || 0) < 3) once = false; if (once || calm.matches || ago > 12000 || Math.random() > 0.7 || !G().classList.contains('active') || e.target.closest?.('.ui-controls,.modal,.panel') || cornerQuiet()) return;
-    once = true; const go = () => { if (busy || !G().classList.contains('active') || cornerQuiet() || document.querySelector('.sc,.face-scare,.interlude,.timed,.word-scare')) return; busy = true; strike(here(), { ms: 240, black: 260 }); }; setTimeout(go, 170);
+    if (!eased) return; const ago = Date.now() - eased; if (ago < 900) return; eased = 0; if ((gameState.history?.length || 0) < 3) once = 0; const w = window.W13Pace?.week?.() || 0; if (once >= (w < 3 ? 1 : w < 7 ? 2 : 3) || calm.matches || ago > 12000 || Math.random() > 0.7 || !G().classList.contains('active') || e.target.closest?.('.ui-controls,.modal,.panel') || cornerQuiet()) return;
+    once += 1; const go = () => { if (busy || !G().classList.contains('active') || cornerQuiet() || document.querySelector('.sc,.face-scare,.interlude,.timed,.word-scare')) return; busy = true; strike(here(), { ms: 240, black: 260 }); }; setTimeout(go, 170);
   };
   addEventListener('pointerdown', relief, { capture: true, passive: true }); addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') relief(e); }, true);
 

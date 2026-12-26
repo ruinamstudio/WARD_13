@@ -18,7 +18,6 @@
     const last = String(done[done.length - 1]).split('-')[0], key = pick(left.filter(x => x.split('-')[0] !== last).length ? left.filter(x => x.split('-')[0] !== last) : left), [i, n] = key.split('-'), w = WHO[i]; done.push(key); keep('ward13_murmur', done); tell(w, w[2][n]);
   };
   const tell = (w, t) => console.log(`%c${t}%c　——${w[0]}`, `color:${w[1]};font-size:14px`, `color:${w[1]};font-size:13px;font-weight:700`);
-  // 三分鐘沒有動
   let moved = Date.now(), rest = 180000, sat = []; ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(k => addEventListener(k, () => { moved = Date.now(); rest = 180000; }, { passive: true, capture: true }));
   setInterval(() => { if (document.hidden || Date.now() - moved < rest) return; if (sat.length > WHO.length - 2) sat = sat.slice(-1); const w = pick(WHO.filter(x => !sat.includes(x[0]))); sat.push(w[0]); rest += 240000 + Math.random() * 120000; tell(w, pick(w[3])); }, 5000);
   const SOS = [

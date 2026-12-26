@@ -11,7 +11,6 @@
   function clear(woke) { const o = live; if (!o) return; live = null; o.timers.forEach(clearTimeout); cancelAnimationFrame(o.raf); const end = () => o.undo.reverse().forEach(f => { try { f(); } catch { } }); if (woke && o.wake) o.wake(end); else end(); }
   const css = (o, el, v) => { for (const k in v) { const was = el.style[k]; el.style[k] = v[k]; o.undo.push(() => { el.style[k] = was; }); } };
   const DO = {
-    // 她一直看著
     gaze: { ok: shown, go(o) {
       const id = stage.dataset.char, e = EYES[id], c = document.createElement('canvas'), g = c.getContext('2d'), k = Math.min(2, devicePixelRatio || 1); c.className = 'still-cv'; c.width = innerWidth * k; c.height = innerHeight * k; g.scale(k, k); G.append(c); o.undo.push(() => c.remove());
       let skin = '#f3dfd6'; try { const s = document.createElement('canvas'); s.width = s.height = 1; const q = s.getContext('2d'); q.drawImage(im, im.naturalWidth * (e[0] + e[2]) / 2, im.naturalHeight * ((e[1] + e[3]) / 2 + 0.022), 3, 3, 0, 0, 1, 1); const d = q.getImageData(0, 0, 1, 1).data; if (d[3] > 200) skin = `rgb(${d[0]},${d[1]},${d[2]})`; } catch { }
@@ -21,19 +20,16 @@
       o.loop(draw); o.later(15000, () => S().dip?.(16000));
       o.wake = end => { const t = performance.now() - o.t0; if (t < 5000) return end(); shut = 1; draw(t); S().breath?.(); setTimeout(() => { shut = 0; end(); stage.style.transition = 'none'; stage.getBoundingClientRect(); requestAnimationFrame(() => { stage.style.transition = ''; }); }, 150); };
     } },
-    // 台詞自己往下寫
     write: { ok: () => $('current-text')?.textContent.trim() && !$('choices-container').classList.contains('active'), go(o) {
       const box = $('current-text'), hold = $('text-container'), from = last, L = [() => `妳停在這裡，已經 ${Math.round((Date.now() - from) / 1000)} 秒了。`, () => touch.matches ? '手指沒有動。' : '滑鼠沒有動。', () => '眼睛有在動。', () => '……不用急。', () => '我可以等很久。'], made = []; o.undo.push(() => made.forEach(p => p.remove()));
       const line = async i => { if (live !== o || i >= L.length) return; const p = document.createElement('p'), s = L[i](); p.className = 'still-line'; box.append(p); made.push(p); for (let n = 1; n <= s.length; n++) { if (live !== o) return; p.textContent = s.slice(0, n); hold.scrollTop = hold.scrollHeight; if (n % 2) S().key?.(); await new Promise(r => setTimeout(r, rnd(90, 210))); } o.later(rnd(2600, 4600), () => line(i + 1)); }; line(0);
       o.wake = end => { const id = setInterval(() => { const p = made.at(-1); if (!p) { clearInterval(id); end(); return; } const s = p.textContent.slice(0, -3); if (s) p.textContent = s; else { p.remove(); made.pop(); } }, 16); };
     } },
-    // 遠處
     far: { ok: () => !G.classList.contains('has-cg'), go(o) {
       let n = Number(sessionStorage.getItem('w13_far')) || 0; const now = stage?.dataset.char, who = sessionStorage.getItem('w13_far_who') || any(Object.keys(EYES).filter(k => k !== now && k !== 'akiba_mai')), small = innerWidth < 860, H = [[17, 47], [30, 38], [54, 20], [96, -8]][Math.min(n, 3)], d = document.createElement('div'), e = EYES[who]; sessionStorage.setItem('w13_far_who', who); d.className = 'still-far'; d.style.cssText = `height:${H[0] * (small ? 0.62 : 1)}vh;bottom:${small ? 44 + H[1] * 0.4 : H[1]}vh;left:${small ? 26 : [57, 55, 53, 50][Math.min(n, 3)]}%;filter:blur(${[1.6, 1.4, 1.2, 1][Math.min(n, 3)]}px)`; d.innerHTML = `<img src="assets/full/${who}_surface.webp" alt="">`; if (n > 1) for (const [u, v] of [[e[0], e[1]], [e[2], e[3]]]) d.insertAdjacentHTML('beforeend', `<i style="left:${u * 100}%;top:${v * 100}%"></i>`);
       $('scene-bg').after(d); o.undo.push(() => d.remove()); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('in'))); let seen = false; o.later(9000, () => { seen = true; sessionStorage.setItem('w13_far', String(Math.min(3, n + 1))); }); if (n > 0) o.later(3000, () => S().bare?.(n > 2 ? 2.5 : 0));
       o.wake = end => { if (!seen) return end(); d.style.transition = 'none'; d.style.opacity = 1; if (n > 2) { S().thud?.(); sessionStorage.setItem('w13_far', '0'); sessionStorage.removeItem('w13_far_who'); } setTimeout(end, n > 2 ? 420 : 170); };
     } },
-    // 選項
     keep: { ok: () => { const b = $('choices-container'); return b.classList.contains('active') && b.querySelectorAll('.choice-btn:not(.locked)').length > 1; }, go(o) {
       const list = [...$('choices-container').querySelectorAll('.choice-btn')], stayer = list.at(-1), html = stayer.innerHTML; o.list = true; list.slice(0, -1).sort(() => Math.random() - 0.5).forEach((b, i) => { o.later(i * 3200, () => { css(o, b, { transition: 'opacity 2.4s, filter 2.4s', opacity: '0', filter: 'blur(6px)' }); }); }); const at = (list.length - 1) * 3200 + 1200; o.undo.push(() => { stayer.innerHTML = html; list.forEach(b => { b.style.transition = 'none'; }); });
       o.later(at, async () => { const was = [...stayer.textContent], to = [...'留下來']; while (was.length > to.length) { if (live !== o) return; was.pop(); stayer.textContent = was.join(''); await new Promise(r => setTimeout(r, 60)); } for (let i = 0; i < to.length; i++) { if (live !== o) return; was[i] = to[i]; stayer.textContent = was.join(''); S().key?.(); await new Promise(r => setTimeout(r, 420)); } });
@@ -45,7 +41,6 @@
   addEventListener('click', e => { if (Date.now() - swallow < 600) { swallow = 0; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   let node = ''; setInterval(() => { const at = typeof gameState !== 'undefined' ? gameState.currentNode : ''; if (at !== node) { node = at; last = Date.now(); if (live && !live.front) clear(); return; } if (live) { if (!live.front && busy()) clear(); return; } if (busy()) { last = Math.max(last, Date.now() - wait + 6000); return; } if (Date.now() - last > wait) play(); }, 500);
   function play(id) { const can = Object.keys(DO).filter(k => DO[k].ok()), fresh = can.filter(k => !used.includes(k)); id = id || any(fresh.length ? fresh : can); if (!id || !DO[id].ok()) return ''; used = [...used, id].slice(-2); const w = $('idle-watcher'); w?.classList.remove('visible'); w?.classList.add('hidden'); make(o => DO[id].go(o)); return id; }
-  // 封面
   const front = $('title-screen'), sd = n => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); }, pane = o => { const c = document.createElement('canvas'), k = Math.min(2, devicePixelRatio || 1); c.className = 'still-front'; c.width = innerWidth * k; c.height = innerHeight * k; front.prepend(c); o.undo.push(() => c.remove()); const g = c.getContext('2d'); g.scale(k, k); return g; };
   const FRONT = {
     crowd(o) { const g = pane(o), W = innerWidth, H = innerHeight, tall = H > W, E = Array.from({ length: tall ? 17 : 30 }, (_, i) => { const z = 0.55 + 1.1 * sd(i + 5); return { x: tall ? sd(i) : 0.03 + 0.94 * sd(i), y: tall ? 0.42 + 0.5 * sd(i + 40) : (sd(i) < 0.46 ? 0.27 + 0.68 * sd(i + 40) : 0.56 + 0.4 * sd(i + 40)), z, at: 1200 + 15000 * (i / 30) ** 0.62, blink: 3000 + 3000 * sd(i + 70) }; }).filter(e => !(tall ? false : Math.abs(e.x - 0.5) < 0.08 && e.y < 0.95)); o.loop(t => { g.clearRect(0, 0, W, H); for (const e of E) { const k = io((t - e.at) / 1500); if (!k) continue; const x = e.x * W, y = e.y * H, w = (tall ? 7 : 9) * e.z, op = k * ((t + e.at) % e.blink < 100 ? 0.08 : 1), n = Math.atan2(my - y, mx - x); for (const d of [-1, 1]) { const X = x + d * w * 1.25; g.save(); g.beginPath(); g.moveTo(X - w, y); g.quadraticCurveTo(X, y - w * 0.66 * op, X + w, y); g.quadraticCurveTo(X, y + w * 0.6 * op, X - w, y); g.clip(); g.fillStyle = `rgba(126,96,82,${0.72 * k})`; g.fillRect(X - w, y - w, w * 2, w * 2); g.fillStyle = '#1a0604'; g.beginPath(); g.arc(X + Math.cos(n) * w * 0.4, y + Math.sin(n) * w * 0.13, w * 0.44, 0, 7); g.fill(); g.fillStyle = 'rgba(255,52,30,.95)'; g.beginPath(); g.arc(X + Math.cos(n) * w * 0.4, y + Math.sin(n) * w * 0.13, w * 0.12, 0, 7); g.fill(); g.restore(); } } }); let m = null; o.later(5000, () => { m = S().hold?.('murmur', 0.5); }); o.undo.push(() => m?.stop(200)); },
@@ -56,7 +51,6 @@
   let shownFront = []; function cover(id) { clear(); const left = Object.keys(FRONT).filter(k => !shownFront.includes(k)); id = id || any(left.length ? left : Object.keys(FRONT)); shownFront = [...shownFront, id].slice(-3); make(o => { o.front = true; FRONT[id](o); }); return id; }
   window.W13Still = { cover, uncover() { if (live?.front) clear(); }, covers: Object.keys(FRONT), play, wake, list: Object.keys(DO), get on() { return !!live; } };
 
-  // 有些話，手不聽
   const SLIP = { p4_linen: [0, 1, true], p4_3: [1, 0, false], end_rinbaku_2: [0, 1, false] }, tried = {}; let sliding = false;
   const press = (b, on) => b.classList.toggle('slip-on', on);
   async function slip(want, other, through) {
