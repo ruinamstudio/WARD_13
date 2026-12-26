@@ -462,7 +462,7 @@ function preloadScene(nodeId) {
     else if (id !== 'akiba_mai') preloadImage(portraitSrc(id, mood));
 }
 function preloadAround(nodeId, node, id) {
-    [node.next, ...(node.choices || []).map(c => c.next)].filter(Boolean).forEach(preloadScene);
+    [node.next, ...(node.choices || []).map(c => c.next)].filter(Boolean).forEach(preloadScene); window.W13Ready?.ahead(nodeId);
     if (id && id !== 'akiba_mai' && id !== 'akiba_mai_lost') { preloadImage(portraitSrc(id, 'corrupted')); window.W13Face?.warm(id); }
 }
 function portraitSrc(id, mood) { return `assets/portraits/${id}_${mood}.webp`; }
@@ -2256,6 +2256,7 @@ function trapChoices(nodeId, done) {
 }
 function faceScare(who, kind = '', now) {
     if (!gameplayScreen.classList.contains('active') || document.querySelector('.face-scare, .interlude')) return 0;
+    if (window.W13Pace && !W13Pace.gore()) return window.W13Scares.hit(who === 'akiba_mai_lost' ? 'akiba_mai' : who);
     return window.W13Face.run(who === 'akiba_mai_lost' ? 'akiba_mai' : who, kind, gameplayScreen, now);
 }
 function flashWrong(nodeId, delay) {

@@ -9,9 +9,11 @@
     const history = Array.isArray(save.history) ? save.history : [], last = history[history.length - 1] || {};
     return { read, has, chapter, history, last, ends, loads: g.loads || 0, fails: Number(localStorage.getItem('ward13_fails') || 0), picks: history.filter(h => h.pick).map(h => h.pick), stay: localStorage.getItem('ward13_stay') };
   }
+  // 換了語言，就只剩那個語言說過的話
+  const TONGUE = window.W13_LANG || 'zh', fits = t => { t = String(t); const kana = /[\u3040-\u30fa]/.test(t), han = /[\u3400-\u9fff]/.test(t), hangul = /[\uac00-\ud7a3]/.test(t); return TONGUE === 'ko' ? hangul : TONGUE === 'ja' ? kana : TONGUE === 'en' ? !(kana || han || hangul) : !(kana || hangul) && (han || !/[a-z]{3}/i.test(t)); };
   let drawn = null;
   function opinions(s) {
-    if (drawn) return drawn; const mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]), kept = get('ward13_said', []), all = Array.isArray(kept) ? kept : [], hurt = mix(all.filter(x => x.h).map(x => x.t)), rest = mix([...new Set([...all.filter(x => !x.h).map(x => x.t), ...s.picks])].filter(t => !hurt.includes(t))), first = hurt.slice(0, Math.random() < 0.7 ? 1 : 2);
+    if (drawn) return drawn; const mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]), kept = get('ward13_said', []), all = Array.isArray(kept) ? kept : [], hurt = mix(all.filter(x => x.h && fits(x.t)).map(x => x.t)), rest = mix([...new Set([...all.filter(x => !x.h).map(x => x.t), ...s.picks])].filter(t => fits(t) && !hurt.includes(t))), first = hurt.slice(0, Math.random() < 0.7 ? 1 : 2);
     drawn = mix([...first.map(t => ({ t, h: 1 })), ...rest.slice(0, 4 - first.length).map(t => ({ t }))]); return drawn;
   }
   const NEWS = [
@@ -40,7 +42,7 @@
     const chart = window.W13_CHART || {}, seen = [], add = id => { if (chart[id] && !seen.includes(id)) seen.push(id); };
     s.history.forEach(h => add(h.node)); ORDER().filter(id => s.read.has(id)).forEach(add); if (!s.has('p1_5') || !seen.length) return '';
     const show = seen.slice(-14).reverse();
-    return `<section class="echo-records"><h2>護理紀錄　秋葉蒔</h2><p class="echo-sub">共 ${seen.length} 筆。最新一筆剛剛寫入。</p><ol>${show.map(id => { const pick = [...s.history].reverse().find(h => h.node === id && h.pick)?.pick; return `<li><p>${esc(s.ends.length >= 3 && window.W13_SLIP?.[id] || chart[id]).replace(/\[\[(.*?)\]\]/g, '<s>$1</s>')}</p>${pick ? `<p class="echo-said">病患自述：<span class="echo-hand">${esc(pick)}</span></p>` : ''}</li>`; }).join('')}</ol><p class="echo-sign">紀錄者　${s.ends.includes('end_rinbaku_good_mother') ? '<b>秋葉蒔</b>' : s.chapter >= 5 ? '（擦掉了）' : '夜班'}</p></section>`;
+    return `<section class="echo-records"><h2>護理紀錄　秋葉蒔</h2><p class="echo-sub">共 ${seen.length} 筆。最新一筆剛剛寫入。</p><ol>${show.map(id => { const pick = [...s.history].reverse().find(h => h.node === id && h.pick && fits(h.pick))?.pick; return `<li><p>${esc(s.ends.length >= 3 && window.W13_SLIP?.[id] || chart[id]).replace(/\[\[(.*?)\]\]/g, '<s>$1</s>')}</p>${pick ? `<p class="echo-said">病患自述：<span class="echo-hand">${esc(pick)}</span></p>` : ''}</li>`; }).join('')}</ol><p class="echo-sign">紀錄者　${s.ends.includes('end_rinbaku_good_mother') ? '<b>秋葉蒔</b>' : s.chapter >= 5 ? '（擦掉了）' : '夜班'}</p></section>`;
   }
   function rewrite(root, s) {
     if (s.chapter < 3) return; const table = [[3, /病患/g, '秋葉蒔', 5], [4, /本院/g, '這裡', 3], [5, /醫師/g, '她們', 4], [6, /請/g, '求求妳', 5], [6, /病患/g, '我', 2], [6, /本院/g, '我的房間', 1]]; let k = 0;

@@ -30,13 +30,24 @@
   const here = () => { const id = document.getElementById('character-stage')?.dataset.char; return CAST[id] && id !== 'rinbaku' ? id : 'akiba_mai'; };
   const cut = () => S()?.cut();
   const soon = who => { window.W13Face?.need?.(who); window.W13Face?.warm?.(who); };
-  function strike(who, { quiet = 0, ms = 380, black = 620 } = {}) {
+  let due = 0; function encore(who) { const next = Math.random() < 0.6 ? who : any(Object.keys(EYES)); soon(next); clearTimeout(due); const from = Date.now(), at = from + rnd(3500, 9500); due = setTimeout(function go() { due = 0; if (Date.now() - from > 20000 || !G().classList.contains('active')) return; if (busy || document.hidden || !logOverlay.classList.contains('hidden') || document.querySelector('.sc,.interlude,.face-scare,.word-scare,.ping')) { due = setTimeout(go, 700); return; } busy = true; strike(next, { ms: rnd(420, 640), black: 300, again: false, force: true }); }, at - from); }
+  const WAYS = ['front', 'left', 'right', 'below', 'above', 'hers', 'hers']; let way = '';
+  function enter(el, c, set) {
+    if (calm.matches || document.documentElement.classList.contains('soft-flash')) return; const im = document.getElementById('character-portrait-img'), st = document.getElementById('character-stage'), out = !im || !st || st.classList.contains('hidden') || st.classList.contains('behind-cg') || !EYES[st.dataset.char]; let k = set; if (!k) do k = any(WAYS); while (k === way || (k === 'hers' && out)); way = k; if (k === 'front') return;
+    const go = (F, ms, easing = 'cubic-bezier(.3,0,.2,1)') => c.animate(F, { duration: ms, easing, fill: 'both' });
+    if (k === 'left' || k === 'right') { const d = k === 'left' ? -1 : 1; go([{ transform: `translateX(${d * 105}%) rotate(${d * 24}deg)` }, { transform: `translateX(${d * -7}%) rotate(${d * -7}deg)`, offset: 0.55 }, { transform: 'none' }], 150); }
+    else if (k === 'below') go([{ transform: 'translateY(105%) scale(1.3)' }, { transform: 'translateY(-6%) scale(1.12)', offset: 0.6 }, { transform: 'none' }], 150);
+    else if (k === 'above') go([{ transform: 'translateY(-105%) rotate(180deg)' }, { transform: 'translateY(9%) rotate(186deg)', offset: 0.55 }, { transform: 'rotate(180deg)' }], 170);
+    else { const r = im.getBoundingClientRect(), e = EYES[st.dataset.char], x = r.left + r.width * (e[0] + e[2]) / 2 - innerWidth / 2, y = r.top + r.height * (e[1] + e[3]) / 2 - innerHeight / 2, s = Math.max(0.12, r.width * 0.34 / Math.max(innerWidth, innerHeight)); el.style.background = 'none'; const m = 'radial-gradient(circle at 50% 50%,#000 38%,#0000 62%)'; c.style.maskImage = c.style.webkitMaskImage = m; im.style.visibility = 'hidden'; undo.push(() => { im.style.visibility = ''; }); go([{ transform: `translate(${x}px,${y}px) scale(${s})` }, { transform: `translate(${x * 0.8}px,${y * 0.8}px) scale(${s * 1.25})`, offset: 0.35 }, { transform: 'none' }], 175, 'cubic-bezier(.7,0,.9,.4)'); later(140, () => { el.style.background = ''; c.style.maskImage = c.style.webkitMaskImage = ''; }); }
+  }
+  function strike(who, { quiet = 0, ms = 380, black = 620, again = true, from: set = '', force = false } = {}) {
+    if (!force && window.W13Pace?.leap && !W13Pace.leap()) { cut(); S()?.dip?.(1500, 0.02); layer('sc-near sc-block'); end(rnd(320, 900)); return; }
     quiet = quiet && rnd(0.25, 1) * quiet; cut(); if (quiet) S()?.dip?.(quiet + ms + black, 0.02);
     later(quiet, () => {
       const el = layer('sc-near sc-block'), f = window.W13Face.live(el, who), my = token; let t1 = 0; el.style.opacity = 0;
-      const go = () => {
-        if (my !== token || t1) return; t1 = now(); el.style.opacity = 1; const draw = () => { const q = now() - t1; f.put({ zoom: 0.72 + 0.7 * Math.min(1, q / 55) + q / 2200, shake: calm.matches ? 0 : Math.exp(-q / 260) + 0.12, turn: calm.matches ? 0 : 0.12 * Math.exp(-q / 180) }, 900 + q); }; draw(); every(17, draw);
-        S()?.scream(); navigator.vibrate?.([90, 40, 220]); later(ms, () => { cut(); S()?.clack?.(); document.querySelectorAll('.sc').forEach(x => { if (x !== el) x.remove(); }); window.W13Tint?.after(f.c); f.c.remove(); end(black); });
+      const born = now(), go = () => {
+        if (my !== token || t1) return; if (!f.ok) { if (now() - born < 2600) { later(120, go); return; } t1 = 1; el.remove(); end(200); return; } t1 = now(); el.style.opacity = 1; enter(el, f.c, set); const draw = () => { const q = now() - t1; f.put({ zoom: 0.72 + 0.7 * Math.min(1, q / 55) + q / 2200, shake: calm.matches ? 0 : Math.exp(-q / 260) + 0.12, turn: calm.matches ? 0 : 0.12 * Math.exp(-q / 180) }, f.plain ? q : 900 + q); }; draw(); every(17, draw);
+        S()?.scream(); navigator.vibrate?.([90, 40, 220]); later(Math.max(ms, f.least || 0), () => { cut(); S()?.clack?.(); document.querySelectorAll('.sc').forEach(x => { if (x !== el) x.remove(); }); if (!f.plain && window.W13Pace?.trace?.()) window.W13Tint?.after(f.c); f.c.remove(); if (again === 'sure' || (again && Math.random() < 0.3 && window.W13Pace?.twice?.())) encore(who); end(black); });
       };
       Promise.resolve(f.ready).then(go, go); later(700, go);
     });
@@ -291,7 +302,13 @@ dents() {
     },
     selfie() {
       const el = layer('sc-selfie', '<b>3</b>'); ['2', '1'].forEach((c, i) => later(900 * (i + 1), () => { el.innerHTML = `<b>${c}</b>`; S()?.key(); })); S()?.key();
-      later(2700, () => { S()?.shutter(); el.innerHTML = `<figure><img class="back" src="${face('akiba_mai')}" alt=""><img src="${portraitSrc('yura', 'face')}" alt=""><figcaption>跟前輩♡　${clock()}</figcaption></figure>`; }); later(5600, () => { el.querySelector('.back').classList.add('near'); }); later(8000, () => S()?.breath()); later(9700, () => { S()?.shutter?.(); S()?.sting?.(); navigator.vibrate?.([60, 30, 160]); el.className = 'sc sc-near'; el.innerHTML = `<img class="h-near" src="${portraitSrc('yura', 'scare')}" alt="">`; }); new Image().src = portraitSrc('yura', 'scare'); later(10250, () => { cut(); S()?.clack?.(); el.replaceChildren(); }); end(10800);
+      const pics = [face('akiba_mai'), portraitSrc('yura', 'face'), portraitSrc('yura', 'scare')].map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => { }); }); later(2700, async () => { const my = token; await Promise.race([Promise.all(pics), new Promise(r => setTimeout(r, 2500))]); if (my !== token) return; S()?.shutter(); el.innerHTML = `<figure><img class="back" src="${face('akiba_mai')}" alt=""><img src="${portraitSrc('yura', 'face')}" alt=""><figcaption>跟前輩♡　${clock()}</figcaption></figure>`; }); later(5600, () => { el.querySelector('.back')?.classList.add('near'); }); later(8000, () => S()?.breath()); later(9700, () => { S()?.shutter?.(); S()?.sting?.(); navigator.vibrate?.([60, 30, 160]); el.className = 'sc sc-near'; el.innerHTML = `<img class="h-near" src="${portraitSrc('yura', 'scare')}" alt="">`; }); new Image().src = portraitSrc('yura', 'scare'); later(10250, () => { cut(); S()?.clack?.(); el.replaceChildren(); }); end(10800);
+    },
+    dim3(who = here()) {
+      rate(1); const el = layer('sc-near sc-block'), H = innerHeight, W = innerWidth, she = window.W13Hers.whole(el, who, false), im = she.im; el.style.background = 'none'; im.style.opacity = 0; im.style.filter = 'brightness(.42) contrast(1.25)'; cut(); S()?.dip?.(5200, 0.02); soon(who);
+      const shade = b => { el.style.background = b ? '#000' : 'none'; }, x = W * any([0.42, 0.5, 0.58]), STEP = [[0.5, 0.88], [1.15, 1.36], [2.7, 2.86]].map(a => a.map(v => v * H)); let t = 0;
+      STEP.forEach(([h, foot], i) => { later(t, () => { shade(1); im.style.opacity = 0; S()?.clack?.(0.5); }); t += rnd(260, 420); later(t, () => { she.put(h, x, foot); im.style.opacity = 1; el.style.background = 'radial-gradient(circle at 50% 45%,#0b0a0c 0,#000 75%)'; S()?.thud?.(); }); t += i === 2 ? rnd(420, 900) : rnd(340, 520); later(t, () => { im.style.opacity = 0; shade(0); }); t += i === 2 ? 0 : rnd(700, 1900); });
+      later(t, () => { el.remove(); strike(who, { ms: 620, black: 420, force: true, from: 'front' }); });
     },
     record() {
       const el = layer('sc-record', '<i>●</i><ul></ul>'), ul = el.querySelector('ul'), rows = () => [`時間　${clock()}`, `這一幕停留　${Math.round((Date.now() - sceneAt) / 1000)} 秒`, `手的移動　${moves} 次`, `讀過的段落　${(getRead?.().size) || 0}`, `重來　${getGrudge().loads} 次`, touch.matches ? '姿勢　低頭，單手' : '姿勢　前傾', '呼吸　比剛才淺'];
@@ -363,11 +380,11 @@ dents() {
   const recent = () => { try { return JSON.parse(localStorage.getItem('ward13_scares') || '[]'); } catch { return []; } };
   function room() { const box = ['nameplate', 'text-container'].map(id => document.getElementById(id)?.getBoundingClientRect()).filter(r => r?.height).map(r => r.top); return { side: innerWidth >= 860 || innerWidth > innerHeight, right: document.querySelector('.story-column')?.getBoundingClientRect().right || 0, top: Math.min(innerHeight, ...box) }; }
   const CALM = new Set(['smile', 'captcha', 'call', 'hair', 'sale', 'tee', 'sold', 'maggots', 'stitch', 'consent', 'search', 'unsent', 'voicemail', 'encore', 'joke', 'five', 'flee', 'counter', 'picture', 'hers', 'truth', 'grab', 'closer', 'lens', 'sway', 'rewrite']);
-  function lunge(id) { if (CALM.has(id) || Math.random() > 0.2) return; const who = here(); soon(who); later(rnd(500, 3600), () => { if (document.querySelector('.sc-near')) return; strike(who, { ms: rnd(300, 560), black: rnd(260, 620) }); }); }
-  function run(id, args = []) { if (!SC[id]) return; if (calm.matches && MOVES.has(id)) id = 'dark', args = []; stop(); busy = true; was = id; if (CREEP.includes(id)) soon(here()); document.getElementById('interface-haunt')?.classList.remove('visible'); localStorage.setItem('ward13_scares', JSON.stringify([...recent(), id].slice(-12))); mark(id); pace(id); lunge(id); SC[id](...args); window.W13Tint?.play(id); }
+  function run(id, args = []) { if (!SC[id]) return; if (calm.matches && MOVES.has(id)) id = 'dark', args = []; stop(); busy = true; was = id; if (CREEP.includes(id)) soon(here()); document.getElementById('interface-haunt')?.classList.remove('visible'); localStorage.setItem('ward13_scares', JSON.stringify([...recent(), id].slice(-12))); mark(id); pace(id); SC[id](...args); window.W13Tint?.play(id); }
   const blocked = () => !G().classList.contains('active') || document.hidden || !logOverlay.classList.contains('hidden') || document.querySelector('.interlude, .face-scare, .word-scare, .sc, .ping');
-  function whenStill(nodeId, fn, least = 1300) { const from = Date.now(), r = Math.random(), need = r < 0.35 ? rnd(60, 260) : r < 0.75 ? rnd(500, 1700) : rnd(1800, 3000); let quiet = 0; every(150, off => { if (gameState.currentNode !== nodeId) { off(); return; } quiet = isTyping || blocked() ? 0 : quiet + 150; if (Date.now() - from > least && quiet >= need) { off(); fn(); } }); }
-  function surprise(nodeId) { if (Math.random() < 0.16) { const who = here(); soon(who); whenStill(nodeId, () => { stop(); busy = true; mark('o:lunge'); strike(who, { ms: rnd(320, 620), black: rnd(260, 520) }); }, rnd(700, 6000)); return; } const used = recent(), mine = (HERS[$('character-stage')?.dataset.char] || []).filter(id => !used.includes(id)); if (Math.random() < 0.45) { gross(nodeId); return; } if (mine.length && Math.random() < 0.65) { whenStill(nodeId, () => run(any(mine)), rnd(2500, 8000)); return; } const pool = [...POOL, ...(PICTURES.some(p => p.at === '*') ? ['picture'] : [])].filter(id => !used.includes(id)); whenStill(nodeId, () => run(any(pool.length ? pool : POOL)), rnd(900, 7000)); }
+  function whenStill(nodeId, fn, least = 1300) { const from = Date.now(), r = Math.random(), need = r < 0.35 ? rnd(60, 260) : r < 0.75 ? rnd(500, 1700) : rnd(1800, 3000); let quiet = 0; every(150, off => { if (gameState.currentNode !== nodeId) { off(); return; } quiet = isTyping || blocked() || (window.W13Ready && Date.now() - from < 20000 && !W13Ready.ok(here())) ? 0 : quiet + 150; if (Date.now() - from > least && quiet >= need) { off(); fn(); } }); }
+  function hit(who, o = {}) { stop(); busy = true; mark('o:lunge'); strike(who, { ms: rnd(420, 720), black: rnd(260, 520), force: true, ...o }); return 1300; }
+  function surprise(nodeId) { const used = recent(), mine = (HERS[$('character-stage')?.dataset.char] || []).filter(id => !used.includes(id)); if (Math.random() < 0.45) { gross(nodeId); return; } if (mine.length && Math.random() < 0.65) { whenStill(nodeId, () => run(any(mine)), rnd(2500, 8000)); return; } const pool = [...POOL, ...(PICTURES.some(p => p.at === '*') ? ['picture'] : [])].filter(id => !used.includes(id)); whenStill(nodeId, () => run(any(pool.length ? pool : POOL)), rnd(900, 7000)); }
   const GROSS = ['fall', 'roll', 'lick', 'under', 'gash', 'torn', 'dents', 'sewn', 'cluster', 'gag', 'truth', 'eggs', 'bug', 'teeth', 'hair', 'stitch'];
   function gross(nodeId) { const used = recent(), list = GROSS.filter(id => !used.includes(id)); whenStill(nodeId, () => run(any(list.length ? list : GROSS)), rnd(2500, 8000)); }
   let owe = '';
@@ -418,14 +435,14 @@ dents() {
   let lastSubtle = [];
   function subtle() {
     if (busy || skipMode) return;
-    const phase = G().dataset.phase, odds = { 'phase-1': isArchivePolluted() ? 0.05 : 0.02, 'phase-2': 0.07, 'phase-3': 0.05, 'phase-4': 0.09 }[phase] ?? 0.07;
+    if (document.querySelector('.sc,.face-scare,.word-scare,.interlude') || Date.now() - (window.W13Pace?.lately?.() || 0) < 9000) return; const phase = G().dataset.phase, odds = { 'phase-1': isArchivePolluted() ? 0.05 : 0.02, 'phase-2': 0.07, 'phase-3': 0.05, 'phase-4': 0.09 }[phase] ?? 0.07;
     if (Math.random() > odds * (0.5 + 0.12 * (window.W13Pace?.week?.() || 0))) return;
     later(rnd(600, 2600), () => { const ids = Object.keys(SUBTLE).filter(id => !lastSubtle.includes(id)).sort(() => Math.random() - 0.5); for (const id of ids) if (SUBTLE[id]()) { lastSubtle = [...lastSubtle, id].slice(-14); mark('s:' + id); return; } });
   }
 
   const OLD = ['lunge', 'late', 'crawl', 'stare', 'shed', 'many', 'burst', 'spill', 'snap', 'fingers', 'word', 'flood', 'ear', 'flash', 'ping', 'wall', 'roll', 'copy', 'menu', 'behind'];
   const GAMES = ['door', 'breath', 'say', 'wipe', 'sneak', 'flee', 'round', 'slit'];
-  const PLUS = { big: [], small: [] }, ASIDE = new Set(['picture', 'hers', 'cursor']), main = () => [...Object.keys(SC).filter(id => !ASIDE.has(id)), ...['lunge', 'late', 'crawl', 'stare', 'shed', 'many', 'burst', 'spill', 'snap', 'fingers', 'word', 'flood', 'wall'].map(k => 'o:' + k)];
+  const PLUS = { big: [], small: [] }, ASIDE = new Set(['picture', 'hers', 'cursor', 'dim3']), main = () => [...Object.keys(SC).filter(id => !ASIDE.has(id)), ...['lunge', 'late', 'crawl', 'stare', 'shed', 'many', 'burst', 'spill', 'snap', 'fingers', 'word', 'flood', 'wall'].map(k => 'o:' + k)];
   function add(more, big = [], small = []) { Object.assign(SC, more); PLUS.big.push(...big); PLUS.small.push(...small); }
   const ALL = [...Object.keys(SC).filter(id => id !== 'picture'), ...Object.keys(SUBTLE).map(id => 's:' + id), ...OLD.map(id => 'o:' + id), ...GAMES.map(id => 'g:' + id)];
   function seen() { try { return new Set(JSON.parse(localStorage.getItem('ward13_scared') || '[]')); } catch { return new Set(); } }
@@ -440,11 +457,11 @@ dents() {
 
   const relief = e => {
     if (!eased) return; const ago = Date.now() - eased; if (ago < 900) return; eased = 0; if ((gameState.history?.length || 0) < 3) once = 0; const w = window.W13Pace?.week?.() || 0; if (once >= (w < 3 ? 1 : w < 7 ? 2 : 3) || calm.matches || ago > 12000 || Math.random() > 0.7 || !G().classList.contains('active') || e.target.closest?.('.ui-controls,.modal,.panel') || cornerQuiet()) return;
-    once += 1; const go = () => { if (busy || !G().classList.contains('active') || cornerQuiet() || document.querySelector('.sc,.face-scare,.interlude,.timed,.word-scare')) return; busy = true; strike(here(), { ms: 240, black: 260 }); }; setTimeout(go, 170);
+    once += 1; const go = () => { if (busy || !G().classList.contains('active') || cornerQuiet() || document.querySelector('.sc,.face-scare,.interlude,.timed,.word-scare')) return; if (!window.W13Pace?.leap?.()) return; busy = true; strike(here(), { ms: 420, black: 260, force: true }); }; setTimeout(go, 170);
   };
   addEventListener('pointerdown', relief, { capture: true, passive: true }); addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') relief(e); }, true);
 
-  const COPY = ['妳要把這句話拿去給誰看？', '不要傳出去。拜託。', '（她把紙壓住了）'];
+  const COPY = ['你要把這句話拿去給誰看？', '不要傳出去。拜託。', '（她把紙壓住了）'];
   document.addEventListener('copy', e => { if (!G().classList.contains('active') || !isArchivePolluted()) return; mark('o:copy'); e.preventDefault(); e.clipboardData.setData('text/plain', any(COPY)); });
   let menus = 0;
   G().addEventListener('contextmenu', e => {
@@ -457,5 +474,5 @@ dents() {
   });
   let backs = 0;
   document.getElementById('btn-close-log')?.addEventListener('click', () => { backs += 1; const st = $('character-stage'); if (backs % 3 !== 2 || !isArchivePolluted() || st.classList.contains('hidden')) return; mark('o:behind'); const el = layer('sc-behind', `<img src="${portraitSrc(st.dataset.char, 'face')}" alt="">`); setTimeout(() => el.remove(), 1300); });
-  window.W13Scares = { kit: { now, layer, later, every, stop, end, S, rnd, any, undo: fn => undo.push(fn), hold: () => { busy = true; }, fuse, motion, at: () => [px, py], here, EYES, MOUTH, rate, strike, soon }, add, plus: PLUS, get hundred() { return main(); }, whenStill, mark, seen, all: ALL, note, scene, own: id => SCENES[id], owed, surprise, gross, subtle, stop, run, mayInterrupt, get list() { return Object.keys(SC); } };
+  window.W13Scares = { code: id => SC[id] ? String(SC[id]) : '', kit: { now, layer, later, every, stop, end, S, rnd, any, undo: fn => undo.push(fn), hold: () => { busy = true; }, fuse, motion, at: () => [px, py], here, EYES, MOUTH, rate, strike, soon, encore, get due() { return !!due; } }, hit, add, plus: PLUS, get hundred() { return main(); }, whenStill, mark, seen, all: ALL, note, scene, own: id => SCENES[id], owed, surprise, gross, subtle, stop, run, mayInterrupt, get list() { return Object.keys(SC); } };
 })();
