@@ -1,6 +1,5 @@
 (function () {
   'use strict';
-  // 慢慢搬。搬好的才准用
   const kept = new Map(), first = [], rest = []; let open = 0, started = false;
   const thin = () => { const c = navigator.connection; return !!c && (c.saveData || /2g/.test(c.effectiveType || '')); };
   const flesh = n => `arg/assets/img/flesh/${n}.webp`, real = n => `arg/assets/img/real/${n}.webp`;
@@ -16,9 +15,7 @@
   }
   function want(list, soon) { for (const src of list) { let o = kept.get(src); if (!o) kept.set(src, o = { src, state: 'wait', tries: 0 }); if (o.state === 'bad' && soon) Object.assign(o, { state: 'wait', tries: 2 }); if (o.state !== 'wait') continue; if (soon && !o.soon) { o.soon = true; first.push(o); } else if (!soon && !rest.includes(o)) rest.push(o); } pull(); }
   const has = src => kept.get(src)?.state === 'ok', done = list => list.every(has);
-  // 沒搬完，就當作什麼都沒有發生
   function ok(who) { who = plain(who); const list = WHO.includes(who) ? [...NEED, ...must(who)] : NEED; if (done(list)) return true; want(list, true); return false; }
-  // 排在後面的東西，先看它要用什麼
   const parts = new Map(), used = k => { if (parts.has(k)) return parts.get(k); const code = window.W13Scares?.code?.(k) || '', list = [...NEED, ...MORE].filter(src => { const n = src.match(/([\w-]+)\.webp$/)[1]; return code.includes(`'${n}'`) || code.includes(`/${n}.webp`); }); parts.set(k, list); return list; };
   const deck = list => want(list.flatMap(used), true), set = k => { const list = used(k); if (done(list)) return true; want(list, true); return false; };
   function ahead(id, deep = 5) {

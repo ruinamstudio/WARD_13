@@ -13,24 +13,19 @@
   const LEAP = new Set(['torch', 'peek', 'frozen', 'loading', 'zoomout', 'selfie', 'hands', 'crack', 'snow', 'fog', 'dark', 'shadow', 'swarm', 'camera', 'pixel', 'tape', 'crowd', 'sewn', 'teeth', 'closer', '@word', '@flood', '@face']);
   const fresh = (list, used) => { let real = list.filter(k => k[0] !== '@'); if (gameState.pace?.leapt) real = real.filter(k => !LEAP.has(k)); const left = real.filter(k => !used.includes(k)), seen = W13Scares.seen(), never = left.filter(k => !seen.has(k)), best = never.filter(k => LOVE.includes(k)); return any(best.length && Math.random() < 0.4 ? best : never.length ? never : left.length ? left : real); };
   const bare = () => { const st = document.getElementById('character-stage'); return !st || st.classList.contains('hidden') || st.classList.contains('behind-cg'); };
-  // 兩種額度分開算
   const LEAPS = [[8, 3], [7, 3], [7, 4], [6, 4], [6, 5], [6, 5], [5, 6], [5, 6], [5, 7], [5, 7]], ODDS = [0.15, 0.2, 0.3, 0.35, 0.45, 0.5, 0.6, 0.65, 0.7, 0.8], pad = () => gameState.pace || (gameState.pace = { since: 9, used: [] }), hold = { leap: [0, false], gore: [0, false] };
   const same = (k, fn) => { const o = hold[k]; if (o[0] && Date.now() - o[0] < 14000 && (o[1] || k === 'gore')) return o[1]; o[1] = fn(); o[0] = Date.now(); return o[1]; };
   const leap = () => same('leap', () => { const a = pad(), [gap, most] = LEAPS[week()], n = a.scene || 0; if ((a.leaps || 0) >= most || n - (a.leapt2 ?? -99) < gap) return false; a.leaps = (a.leaps || 0) + 1; a.leapt2 = n; return true; });
-  // 開場先排好
   const deal = all => { if (all.deal) return all.deal; const r = () => Math.round(Math.random() * 1e3) / 1e3, row = (list, n) => { const got = []; for (let i = 0; i < n; i++) got.push(fresh(list.filter(k => k !== 'five' || i > 2), [...(all.used || []), ...got])); return [...new Set(got)]; }; all.deal = { rolls: Array.from({ length: 90 }, () => [r(), r(), r(), r()]), big: row(BIG, 12), small: row(SMALL, 14), kill: Math.random() < ODDS[week()] ? (week() > 4 && Math.random() < 0.3 ? [r(), r()] : [r()]) : [] }; all.deal.kill = all.deal.kill.map(x => 2 + Math.floor(x * 7)); return all.deal; };
   const draw = (big, all) => { const list = deal(all)[big ? 'big' : 'small'], k = list.find(x => !all.used.includes(x) && !(all.leapt && LEAP.has(x))) || fresh(big ? BIG : SMALL, all.used); return k; };
   const soonest = all => { const d = deal(all); return [...d.big.filter(k => !all.used.includes(k)).slice(0, 3), ...d.small.filter(k => !all.used.includes(k)).slice(0, 3)]; };
-  // 另一種額度，也是開場排好
   const gore = () => same('gore', () => false);
   const kill = () => { const a = pad(), t = Date.now(); a.worst = (a.worst || 0) + 1; a.near = 0; a.worstAt = a.leapt2 = a.scene || 0; a.leaps = (a.leaps || 0) + 1; hold.leap = [t, true]; hold.gore = [t, true]; return true; };
   const doom = (id, all) => { const on = document.getElementById('character-stage'), at = deal(all).kill[all.worst || 0]; if (!at || !(id.startsWith('end_') || story[id]?.phase === 'phase-4') || FIX[id] || !CAST[on?.dataset.char] || on.classList.contains('hidden')) return false; if ((all.scene || 0) - (all.worstAt ?? -99) < 6) return false; all.near = (all.near || 0) + 1; return all.near >= at; };
   const twice = () => { const a = pad(); if (a.twice || week() < 1) return false; a.twice = 1; return true; }, lately = () => hold.leap[1] ? hold.leap[0] : 0;
-  // 一輪最多一次
   const trace = () => { const a = pad(); if (a.trace || Math.random() > 0.35) return false; a.trace = 1; return true; };
   let plan = null, timer = 0, held = false;
   const later = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); }, span = (a, b) => a + Math.random() * (b - a);
-  // 同一種來法，不連續用兩次
   const LEAD = { cold: [0.62, 0.62], drain: [0.1, 0.1], false: [0.18, 0.14], freeze: [0.1, 0.14] };
   function lead(p, only) { const all = gameState.pace || {}, list = Object.keys(LEAD).filter(k => (k === 'cold' || k !== all.lead) && (!only || only.includes(k))), sum = list.reduce((n, k) => n + LEAD[k][p.big ? 0 : 1], 0); let r = Math.random() * sum; const k = list.find(x => (r -= LEAD[x][p.big ? 0 : 1]) <= 0) || list[0] || 'cold'; all.lead = k; return k; }
 

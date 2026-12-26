@@ -9,7 +9,6 @@
     const history = Array.isArray(save.history) ? save.history : [], last = history[history.length - 1] || {};
     return { read, has, chapter, history, last, ends, loads: g.loads || 0, fails: Number(localStorage.getItem('ward13_fails') || 0), picks: history.filter(h => h.pick).map(h => h.pick), stay: localStorage.getItem('ward13_stay') };
   }
-  // 換了語言，就只剩那個語言說過的話
   const TONGUE = window.W13_LANG || 'zh', fits = t => { t = String(t); const kana = /[\u3040-\u30fa]/.test(t), han = /[\u3400-\u9fff]/.test(t), hangul = /[\uac00-\ud7a3]/.test(t); return TONGUE === 'ko' ? hangul : TONGUE === 'ja' ? kana : TONGUE === 'en' ? !(kana || han || hangul) : !(kana || hangul) && (han || !/[a-z]{3}/i.test(t)); };
   let drawn = null;
   function opinions(s) {
