@@ -6,7 +6,11 @@
   function load(name) {
     if (real[name] !== undefined || !HERE) return;
     real[name] = null;
-    fetch(new URL(`../../assets/sound/${name}.mp3`, HERE)).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ctx.decodeAudioData(b)).then(b => { real[name] = b; if (name === 'cicada_far' && bed) crowd(bed); }).catch(() => {});
+    fetch(new URL(`../../assets/sound/${name}.mp3`, HERE)).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ctx.decodeAudioData(b)).then(b => { real[name] = b; if (name === 'cicada_far' && bed) crowd(bed); if (name === 'hall' && bed) floor(bed); }).catch(() => {});
+  }
+  const edge = b => { if (b.lead === undefined) { const d = b.getChannelData(0); let i = 0; while (i < d.length && Math.abs(d[i]) < 0.004) i++; b.lead = i / b.sampleRate; } return b.lead; };
+  function floor(b) { // 走廊本來的聲音
+    if (!/^(cold|hospital)$/.test(b.name) || b.floored) return; if (!real.hall) { load('hall'); return; } b.floored = true; const s = ctx.createBufferSource(), g = ctx.createGain(), a = edge(real.hall) + 0.05; s.buffer = real.hall; s.loop = true; s.loopStart = a; s.loopEnd = Math.min(real.hall.duration, a + 29.4); g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(b.name === 'cold' ? 0.62 : 0.5, ctx.currentTime + 4); s.connect(g).connect(b.g); s.start(0, a + Math.random() * 20); b.nodes.push(s);
   }
   function crowd(b) {
     const amount = BEDS[b.name]?.bugs;
@@ -32,7 +36,7 @@
       const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 14; lim.attack.value = 0.002;
       master.connect(lim); low.connect(lim); lim.connect(ctx.destination);
     }
-    ['cicada_far', 'cicada_near', 'eggs', 'gulp', 'nail', 'wall', 'syrup', 'swarm', 'fly', 'apple', 'towel'].forEach(load);
+    ['cicada_far', 'cicada_near', 'eggs', 'gulp', 'nail', 'wall', 'syrup', 'swarm', 'fly', 'apple', 'towel', 'cry_a', 'cry_b', 'cry_c', 'cry_d', ...(typeof document !== 'undefined' && document.getElementById('gameplay-screen') ? ['pant', 'held', 'murmur', 'bare', 'tube', 'queue', 'stamp'] : [])].forEach(load);
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     return ctx;
   }
@@ -114,7 +118,7 @@
       s.connect(bp).connect(v).connect(g); s.start(); l.start(); nodes.push(s, l);
       if (c.bugs) { swarmBuffer = swarmBuffer || toBuffer(swarm(ctx.sampleRate, 5, 5)); const w = ctx.createBufferSource(), wg = ctx.createGain(); w.buffer = swarmBuffer; w.loop = true; w.playbackRate.value = name === 'dusk' ? 1 : name === 'red' ? 0.62 : 1.18; wg.gain.value = c.bugs * 2.2; w.connect(wg).connect(g); w.start(); nodes.push(w); }
       bed = { name, g, nodes };
-      crowd(bed);
+      crowd(bed); floor(bed);
     },
     hush() {
       clearInterval(beat); beat = null;
@@ -167,7 +171,12 @@
   // 錄好的聲音。還沒載入就用原本合成的
   function tape(name, vol = 1, from = 0) { if (!ready() || !real[name]) return false; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = real[name]; s.playbackRate.value = 0.96 + Math.random() * 0.08; g.gain.value = vol; s.connect(g).connect(master); s.start(0, from); return true; }
   const dry = {}; ['squelch', 'crunch', 'chew', 'tear', 'snip', 'staple', 'retch', 'breath', 'thud', 'drag'].forEach(n => { dry[n] = api[n]; });
+  // 會一直在的那種：回傳 { to, stop }
+  function hold(name, vol = 1, a = 0, b = 0, rate = 1) { if (!ready() || !real[name]) return null; const s = ctx.createBufferSource(), g = ctx.createGain(), z = edge(real[name]); s.buffer = real[name]; s.loop = true; s.loopStart = z + a; s.loopEnd = Math.min(real[name].duration, b ? z + b : real[name].duration - 0.05); s.playbackRate.value = rate; g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(vol, ctx.currentTime + 0.6); s.connect(g).connect(master); s.start(0, z + a); let off = false; return { to(v, r) { if (off) return; const t = ctx.currentTime; g.gain.setTargetAtTime(v, t, 0.5); if (r) s.playbackRate.setTargetAtTime(r, t, 0.8); }, stop(ms = 300) { if (off) return; off = true; g.gain.setTargetAtTime(0, ctx.currentTime, ms / 3000); setTimeout(() => { try { s.stop(); } catch { } }, ms * 2 + 80); } }; }
+  const oldCry = api.scream, oldPing = api.ping; let cried = '';
   Object.assign(api, {
+    hold, scream() { const l = ['a', 'b', 'c', 'd'].filter(k => k !== cried && real['cry_' + k]); if (!l.length) return oldCry(); cried = l[Math.floor(Math.random() * l.length)]; tape('cry_' + cried, 0.95); api.thud(); },
+    held(from = 0) { if (!tape('held', 1.25, from)) api.breath(); }, bare(from = 0) { if (!tape('bare', 1.0, from)) { api.step(); setTimeout(api.step, 700); } }, tube() { if (!tape('tube', 0.62)) api.hiss(2); }, queue() { if (!tape('queue', 0.8)) oldPing(); }, stamp() { if (!tape('stamp', 1.1)) { api.staple(); api.thud(); } }, murmur(sec = 4, vol = 0.9) { const h = hold('murmur', vol); if (h) setTimeout(() => h.stop(900), sec * 1000); return h; },
     squelch(w = 1) { const k = !(w >= 0) ? 1 : w < 0.65 ? 0.5 : w < 1.5 ? 1 : w < 2.5 ? 2 : 3; if (!wet('squelch', k, k > 1 ? 1.05 : 0.95)) dry.squelch(w); },
     eggs() { if (!tape('eggs', 1.5)) api.squelch(2); }, gulp() { if (!tape('gulp', 1.5)) api.squelch(1.2); }, nail(snap) { if (!tape('nail', 1.2, snap ? 0.95 : 0)) { api.scratch(); if (snap) api.crunch(); } },
     wall() { if (!tape('wall', 1.1)) api.scratch(); }, syrup() { if (!tape('syrup', 1.4)) api.squelch(3); }, swarm() { if (!tape('swarm', 1.3)) api.squelch(2); }, fly() { if (!tape('fly', 1.2)) api.flies(2); }, apple() { if (!tape('apple', 1.3)) api.chew(); }, towel() { if (!tape('towel', 1)) api.hiss(3); },

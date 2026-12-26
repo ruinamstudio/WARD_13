@@ -99,3 +99,5 @@ body .visit .v-list button{column-gap:12px}body .visit .v-list s:is(:lang(ja),:l
 
 .sp-news li{display:flex;gap:12px;overflow-wrap:anywhere}.sp-news li a{min-width:0}.sp-news time{flex:none;width:3.2em}.sp-old time{width:5.8em}.sp-news li:lang(ja){word-break:auto-phrase}@media(max-width:700px){.sp-give{margin-bottom:26px}.sp-give a{display:inline-block;margin:8px 0 4px}}
 body .visit .v-list button{display:grid;grid-template-columns:minmax(0,5.2em) minmax(0,1fr);align-items:baseline}body .visit .v-list button:lang(en){grid-template-columns:minmax(0,6.6em) minmax(0,1fr)}body .visit .v-list i{text-wrap:pretty;line-height:1.55}
+
+body .visit .v-view i{position:absolute;inset:0;background:52% 50%/cover;opacity:0;transition:opacity .12s}

@@ -24,3 +24,5 @@ h1{text-wrap:balance}
 .pair small{left:50%;right:auto;bottom:8px;translate:-50% 0;padding:2px 14px;border-radius:14px;background:#fffffff0;color:#3b3350;white-space:nowrap}[data-play="3"] .pair small{background:#0d0a0be0;color:#e8d8d2}
 .rule{text-wrap:balance}
 @media(max-width:420px){.rule:lang(zh){font-size:1rem;margin-inline:10px}}
+
+.playroom::after{content:'';position:absolute;inset:0;background:url(../assets/img/real/playroom2.webp) 60% 60%/cover;opacity:0;animation:dolls 7s linear 9s forwards}@keyframes dolls{to{opacity:1}}

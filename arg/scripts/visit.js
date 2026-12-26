@@ -114,13 +114,13 @@
 
   function corridor() {
     S().bed('cold'); goal('走到走廊盡頭');
-    const el = put($(`<div class="v-hall"><div class="v-view" style="background-image:url(${real('corridor')})"></div><div class="v-dark"></div><p class="v-line" aria-live="polite">走廊盡頭站著一個人。她背對著您。</p><button class="v-btn v-go" type="button">往前走</button></div>`));
+    const el = put($(`<div class="v-hall"><div class="v-view" style="background-image:url(${real('corridor2')})"><i style="background-image:url(${real('corridor3')})"></i></div><div class="v-dark"></div><p class="v-line" aria-live="polite">走廊盡頭站著一個人。她背對著您。</p><button class="v-btn v-go" type="button">往前走</button></div>`));
     const view = el.querySelector('.v-view'), dark = el.querySelector('.v-dark'), line = el.querySelector('.v-line'), go = el.querySelector('.v-go');
     const L = ['有人在牆上貼了紙條。字很小，看不清楚。', '每一扇門的門把，都朝裡面。', '她沒有動。是走廊變短了。', '紙條上寫著：真華美啊。', '不要叫她的名字。她會回頭。']; let i = 0;
     const aim = e => { const r = el.getBoundingClientRect(); dark.style.setProperty('--x', `${e.clientX - r.left}px`); dark.style.setProperty('--y', `${e.clientY - r.top}px`); };
     el.addEventListener('pointermove', aim); el.addEventListener('pointerdown', aim);
     go.onclick = () => {
-      if (i < L.length) { S().step(); setTimeout(() => S().step(), 260); line.textContent = L[i]; i++; view.style.transform = `scale(${1 + i * i * 0.17})`; dark.style.setProperty('--r', `${Math.max(90, 260 - i * 34)}px`);
+      if (i < L.length) { S().step(); setTimeout(() => S().step(), 260); line.textContent = L[i]; i++; if (i === 3) { S().cut(); view.firstChild.style.opacity = 1; } view.style.transform = `scale(${1 + i * i * 0.17})`; dark.style.setProperty('--r', `${Math.max(90, 260 - i * 34)}px`);
         for (let k = 0; k < i * 3; k++) el.append(note(i)); S().heartbeat(1500 - i * 190);
         if (i === L.length) call(); return; }
     };
