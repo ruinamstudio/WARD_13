@@ -375,3 +375,5 @@ select { -webkit-appearance: none; appearance: none; } .setting-item select, #se
 @media (prefers-reduced-motion: reduce) { .scene-cg img[data-key][data-key] { animation: none; filter: var(--rot, none); } .scene-cg::after { animation: none !important; } }
 
 .character-portrait-img.not-yet { visibility: hidden !important; }
+
+@media (max-width: 859px) { .seat { padding-bottom: 20px; } .log-tabs { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), #0004); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), #0004); padding-right: 26px; } }

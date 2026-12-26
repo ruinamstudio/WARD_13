@@ -761,6 +761,11 @@ function init() {
             });
         }
         document.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab') { keepFocus(event); return; }
+            if (event.key === 'Escape' && ![...document.querySelectorAll('[role="dialog"][aria-modal="true"], .interlude')].some(n => n.getClientRects().length) && gameplayScreen.classList.contains('hidden')) {
+                const close = charsScreen?.classList.contains('active') ? charsScreen.querySelector('#roster-detail:not(.hidden) .face-close') || btnBackChars : galleryScreen?.classList.contains('active') ? btnBackGallery : settingsScreen?.classList.contains('active') ? btnBackSettings : null;
+                if (close) { event.preventDefault(); close.click(); return; }
+            }
             if (event.key === 'Escape' && quickSaveOverlay && !quickSaveOverlay.classList.contains('hidden')) {
                 hideQuickSaveOverlay();
                 return;
@@ -872,6 +877,7 @@ function init() {
         if (btnFullscreen) btnFullscreen.addEventListener('click', toggleFullscreen);
 
         if (btnSaveSettings) btnSaveSettings.addEventListener('click', () => {
+            if (getSaveSlots()[activeSaveSlot] && !confirm('這一格已經有存檔了。要蓋過去嗎？')) return;
             manualSave();
         });
         if (btnLoadSlot) btnLoadSlot.addEventListener('click', () => loadManualSlot(activeSaveSlot));
@@ -992,6 +998,7 @@ function clearSave() {
         document.getElementById('lost-line')?.remove();
         if (btnLoad) btnLoad.style.display = 'none';
         alert('所有存檔已刪除。');
+        location.replace(`${location.pathname}?story=1`);
     }
 }
 
@@ -1366,6 +1373,11 @@ function updateQuickSaveControl() {
     if (btnSave && !btnSave.classList.contains('active')) btnSave.textContent = '存檔';
 }
 
+function keepFocus(e) {
+    const box = [...document.querySelectorAll('[role="dialog"][aria-modal="true"], .quick-save-overlay:not(.hidden), .log-overlay:not(.hidden), .roster-detail:not(.hidden)')].filter(b => b.offsetParent !== null || getComputedStyle(b).position === 'fixed').at(-1); if (!box) return;
+    const list = [...box.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(n => !n.disabled && n.getClientRects().length); if (!list.length) { e.preventDefault(); return; }
+    const at = list.indexOf(document.activeElement); if (at < 0 || (e.shiftKey ? at === 0 : at === list.length - 1)) { e.preventDefault(); (e.shiftKey ? list.at(-1) : list[0]).focus(); }
+}
 function showQuickSaveOverlay() {
     if (!quickSaveOverlay || !quickSaveGrid) return;
     const slots = getSaveSlots();
@@ -1378,6 +1390,7 @@ function showQuickSaveOverlay() {
         button.classList.toggle('filled', !!data);
         button.innerHTML = `<span>${getSlotLabel(i)}</span><small>${data ? `${slotPlace(data)} ${formatSlotTime(data.timestamp)}` : '空的'}</small>`;
         button.addEventListener('click', () => {
+            if (data && !confirm('這一格已經有存檔了。要蓋過去嗎？')) return;
             manualSave(i);
             hideQuickSaveOverlay();
         });
@@ -1394,22 +1407,29 @@ function hideQuickSaveOverlay() {
 }
 
 
+// 一次只留一頁。後按的算數
+let screenTurn = 0;
+function onlyScreen(show) {
+    [titleScreen, settingsScreen, galleryScreen, charsScreen, gameplayScreen].forEach(s => { if (s && s !== show) { s.classList.remove('active'); s.classList.add('hidden'); } });
+    show.classList.remove('hidden');
+    show.classList.add('active');
+}
 function showScreen(show, hide) {
+    const turn = ++screenTurn;
     hide.classList.remove('active');
     setTimeout(() => {
         hide.classList.add('hidden');
-        show.classList.remove('hidden');
-        show.classList.add('active');
+        if (turn !== screenTurn) return;
+        onlyScreen(show);
         if (show === settingsScreen) playSpeedSample();
     }, 220);
 }
 
 function showGameplay(callback) {
+    const turn = ++screenTurn;
     titleScreen.classList.remove('active');
     setTimeout(() => {
-        titleScreen.classList.add('hidden');
-        gameplayScreen.classList.remove('hidden');
-        gameplayScreen.classList.add('active');
+        if (turn === screenTurn) onlyScreen(gameplayScreen);
         if (callback) callback();
     }, 500);
 }
@@ -1426,14 +1446,14 @@ function showTitleScreen() {
     clearTimeout(idleWatcherTimer);
     gameplayScreen.classList.remove('active');
     logOverlay.classList.add('hidden');
+    const turn = ++screenTurn;
     setTimeout(() => {
+        if (turn !== screenTurn) return;
         const currentFilter = document.body.style.filter;
         document.body.className = '';
         document.body.style.filter = currentFilter;
-        gameplayScreen.classList.add('hidden');
         updateSupportDoor();
-        titleScreen.classList.remove('hidden');
-        titleScreen.classList.add('active');
+        onlyScreen(titleScreen);
         updateIdentityDisplay();
         if (btnLoad && localStorage.getItem('ward13_save')) {
             btnLoad.style.display = '';
@@ -2292,6 +2312,8 @@ const CUES = {
     end_ekuro_2: ['ekuro'], end_ekuro_4: ['gurgle'], end_ekuro_5: ['needle'], end_mahiru_4: ['bulb'], end_mahiru_5: ['peel'], end_sai_2: ['gurgle'], end_sai_3: ['zap'], end_yoi_3: ['ring'], end_yoi_4: ['yoi'], end_rinbaku_4: ['gurgle']
 };
 
+// 轉了方向、字變大了，也要停在最後一句
+if (textContainer && window.ResizeObserver) { let tall = 0; new ResizeObserver(() => { const h = textContainer.clientHeight, w = textContainer.clientWidth, now = h * 1e4 + w; if (now === tall) return; tall = now; if (gameplayScreen.classList.contains('active') && beatNodes.length) requestAnimationFrame(() => { textContainer.scrollTop = textContainer.scrollHeight; }); }).observe(textContainer); }
 gameplayScreen?.addEventListener('scroll', () => { if (gameplayScreen.scrollTop || gameplayScreen.scrollLeft) gameplayScreen.scrollTo(0, 0); });
 function updatePhase(phase) {
     const currentFilter = document.body.style.filter;

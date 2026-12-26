@@ -787,7 +787,7 @@ window.WARD13_ARG_CONTENT = {
     en: {
       global: {
         workLabel: "WARD_13 ARCHIVE",
-        institution: "Shiokai Medical Corporation　Daiba Rinkai Memorial Hospital",
+        institution: "Shiokai Medical Corporation, Daiba Rinkai Memorial Hospital",
         region: "Daiba District, Tokyo Waterfront Subcenter",
         fictionNotice: "This website is part of the fictional work WARD_13. It is not connected to any real hospital, healthcare worker, patient, or event.",
         language: "Language",
