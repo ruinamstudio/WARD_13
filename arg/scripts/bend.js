@@ -20,7 +20,7 @@
     swap: (m, one, L) => (a, b) => { const e = (c, p, q) => ((a - c[0]) / p) ** 2 + ((b - c[1]) / q) ** 2 < 1; return e(L, 0.42, 0.25) ? [m[0] + a - L[0], m[1] + b - L[1]] : e(m, 0.42, 0.25) ? [L[0] + a - m[0], L[1] + b - m[1]] : [a, b]; },
     turned: (m, one, L, R) => (a, b) => { for (const [c, p, q] of [[L, 0.36, 0.2], ...(one ? [] : [[R, 0.36, 0.2]]), [m, 0.36, 0.2]]) if (((a - c[0]) / p) ** 2 + ((b - c[1]) / q) ** 2 < 1) return [2 * c[0] - a, 2 * c[1] - b]; return [a, b]; }
   };
-  // 檔案壞掉的樣子：馬賽克、雜訊、亂碼。先從眼睛開始讀不出來
+  // 讀不出來的檔案
   const GARBLE = String.fromCharCode(0x8b41,0x87c4,0x7e3a,0x7e67,0x8373,0x90a8,0x9a55,0x8700,0x87b3,0x9ae3,0x8b96,0x96b1,0x875f,0x5025,0x9b2e,0x964b,0x7aed,0x8822,0x7e5d,0x52b1,0x9a3e,0x95a8,0x8c41,0x6e98,0xff66,0x7e7b,0xfffd,0x25a1); const no = (a, b = 0) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
   function broken(c, g, im, O, D, mouth) {
     const low = document.createElement('canvas'), q = low.getContext('2d'), src = document.createElement('canvas'), sg = src.getContext('2d'); src.width = src.height = N; sg.drawImage(im, 0, 0); let last = -1;
@@ -34,7 +34,7 @@
         const f = 0.8 + 0.4 * no(x * 3 + beat, y); g.fillStyle = `rgb(${d[i] * f | 0},${d[i + 1] * f | 0},${d[i + 2] * f | 0})`; g.fillRect(X, Y, Z, Z);
         if (m > 0.8) { g.fillStyle = m > 0.93 ? '#0b0d0c' : `rgba(${d[i] >> 1},${(d[i + 1] >> 1) + 40},${d[i + 2] >> 1},.9)`; g.fillRect(X, Y, Z, Z); g.fillStyle = '#c9e6cf'; g.font = `${Z - 3}px monospace`; g.fillText(GARBLE[no(x + beat * (no(x, y) > 0.7), y + 3) * GARBLE.length | 0], X + 1, Y + Z - 4); }
       }
-      // 橫的撕開
+      // 橫線
       for (let t = 0; t < 7; t++) { if (no(t, 5) > k) continue; const y = no(t, beat >> 2) * N | 0, h = 4 + no(t, 77) * 26 | 0, dx = (no(t, (beat >> 1) + 30) - 0.5) * 150 * k; g.drawImage(c, 0, y, N, h, dx, y, N, h); }
       const eyeY = (O[1] - 0.045) * N | 0, H = 0.1 * N | 0; if (k > 0.6) { g.fillStyle = '#070908'; g.fillRect((O[0] - D * 0.86) * N, eyeY, D * 1.72 * N, H); g.fillStyle = '#bfe3c6'; g.font = `${H * 0.4 | 0}px monospace`; for (let l = 0; l < 2; l++) { let line = ''; for (let i = 0; i < 15; i++) line += GARBLE[no(i + (no(i, l) > 0.6 ? beat : 0), l * 5 + 1) * GARBLE.length | 0]; g.fillText(line, (O[0] - D * 0.82) * N, eyeY + H * (0.42 + l * 0.44), D * 1.64 * N); } }
       g.globalAlpha = 0.16 * k; g.fillStyle = '#000'; for (let y = beat % 3; y < N; y += 3) g.fillRect(0, y, N, 1); g.globalAlpha = 0.2 * k; for (let i = 0; i < 900; i++) { g.fillStyle = no(i, beat) > 0.5 ? '#dfe' : '#010'; g.fillRect(no(i, beat + 1) * N | 0, no(i, beat + 2) * N | 0, 5, 1); } g.globalAlpha = 1; return c;
@@ -52,7 +52,7 @@
         bend(k, j = 0) { for (let y = 0, n = 0; y < N; y++) { const w = j ? Math.sin(y * 0.09 + j) * 1.6 : 0; for (let x = 0; x < N; x++, n++) { let u = x + X[n] * k + w | 0, v = y + Y[n] * k | 0; u = u < 0 ? 0 : u > M ? M : u; v = v < 0 ? 0 : v > M ? M : v; out[n] = d[v * N + u]; } } g.putImageData(im, 0, 0); return c; } }); if (kind === 'broken') { const e = document.createElement('canvas'); e.width = e.height = N; e.getContext('2d').drawImage(c, 0, 0); o.bend = broken(c, g, e, O, D, [P[4], P[5]]); } done(o);
     }; i.src = `assets/full/${who}_calm.webp`; }); return o;
   }
-  // 一開始還是好好的。看著看著，就不是了
+  // 慢慢變
   function draw(x, W, H, o, { zoom = 1.12, dx = 0, dy = 0, turn = 0, ghost = 0, dim = 1, age = 900, still = false }) {
     const k = still ? 1 : io((age - 60) / 460) * (1 + 0.1 * Math.sin(Math.max(0, age - 520) / 38) * Math.exp(-Math.max(0, age - 520) / 500)) + Math.max(0, age - 520) / 5200, c = o.bend(k, age / 90), z = Math.min(W * 0.4, H * 0.42) * zoom / o.D, cover = Math.max(z, W * 0.56 / Math.min(o.O[0], 1 - o.O[0]), H * 0.56 / Math.min(o.O[1] + 0.06, 0.94 - o.O[1])), put = (a, al) => { x.save(); x.globalAlpha = al; x.translate(W / 2 + dx + a, H * 0.46 + dy); x.rotate(turn - o.t * 0.55); x.drawImage(c, -o.O[0] * cover, -o.O[1] * cover, cover, cover); x.restore(); };
     x.imageSmoothingEnabled = true; put(0, dim); if (ghost > 3) { x.globalCompositeOperation = 'screen'; put(ghost, 0.3); x.globalCompositeOperation = 'source-over'; }
