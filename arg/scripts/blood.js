@@ -80,7 +80,7 @@ c+=vec3(.35,.16,.14)*pow(1.-z,3.)*.35;float al=1.-smoothstep(.965,1.005,sqrt(r2)
     return L;
   }
 
-  const IRIS = { akiba_mai: [0.62, 0.4, 0.12], mizore: [0.36, 0.56, 0.76], yura: [0.72, 0.52, 0.14], roro: [0.5, 0.54, 0.54], zetsu: [0.62, 0.13, 0.12], ekuro: [0.38, 0.5, 0.22], mahiru: [0.7, 0.36, 0.1], sai: [0.24, 0.42, 0.72], yoi: [0.48, 0.34, 0.66], hina: [0.68, 0.3, 0.26], rinbaku: [0.44, 0.29, 0.24] };
+  const IRIS = { akiba_mai: [0.72, 0.14, 0.24], mizore: [0.36, 0.56, 0.76], yura: [0.78, 0.58, 0.14], roro: [0.5, 0.54, 0.54], zetsu: [0.62, 0.13, 0.12], ekuro: [0.38, 0.5, 0.22], mahiru: [0.7, 0.36, 0.1], sai: [0.24, 0.42, 0.72], yoi: [0.48, 0.34, 0.66], hina: [0.78, 0.2, 0.22], rinbaku: [0.46, 0.28, 0.2] };
   const mul = (a, b) => { const o = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) o.push(a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j]); return o; };
   const turn = (x, y, z, t) => { const l = Math.hypot(x, y, z) || 1, c = Math.cos(t), s = Math.sin(t), k = 1 - c; x /= l; y /= l; z /= l; return [c + x * x * k, x * y * k - z * s, x * z * k + y * s, y * x * k + z * s, c + y * y * k, y * z * k - x * s, z * x * k - y * s, z * y * k + x * s, c + z * z * k]; };
   function ball(size, who, o = {}) {
