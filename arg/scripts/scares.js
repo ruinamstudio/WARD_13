@@ -85,7 +85,7 @@
     frozen() {
       cut(); const el = layer('sc-frozen sc-block'); let n = 0;
       const ask = ['這個網頁沒有回應', '她沒有回應', '她三天沒有回應了', '你有聽見她在敲嗎？'];
-      const box = () => { const d = document.createElement('div'); d.className = 'dead-box'; d.style.cssText = `--x:${n * 22}px;--y:${n * 26}px`; d.innerHTML = `<h3>${ask[n]}</h3><p>${n ? '' : '你可以等它恢復，或是離開。'}</p><button type="button">等待</button><button type="button">${n < 2 ? '離開' : '離不開'}</button>`; el.appendChild(d); d.querySelectorAll('button').forEach(b => { b.onclick = () => { n += 1; if (n < ask.length) { S()?.step(); box(); if (n === 3) { S()?.knock(); end(3600); } } }; }); };
+      const box = () => { const d = document.createElement('div'); d.className = 'dead-box'; d.style.cssText = `--x:${n * 22}px;--y:${n * 26}px`; d.innerHTML = `<h3>${ask[n]}</h3><p>${n ? '' : '你可以等它恢復，或是離開。'}</p><button type="button">等待</button><button type="button">${n < 2 ? '離開' : '離不開'}</button>`; el.appendChild(d); d.querySelectorAll('button').forEach(b => { b.onclick = () => { n += 1; if (n < ask.length) { S()?.tap(); box(); if (n === 3) { S()?.knock(); end(3600); } } }; }); };
       later(1600, box); later(12000, stop);
     },
     rewrite(line = '她沒有說過這句話') {
@@ -142,7 +142,7 @@
     },
     sold(word = '已售出') {
       const box = document.getElementById('choices-container');
-      const on = e => { const b = e.target.closest('.choice-btn'); if (!b || b.dataset.was) return; b.dataset.was = b.innerHTML; b.textContent = word; S()?.step(); };
+      const on = e => { const b = e.target.closest('.choice-btn'); if (!b || b.dataset.was) return; b.dataset.was = b.innerHTML; b.textContent = word; S()?.tap(); };
       const off = e => { const b = e.target.closest('.choice-btn'); if (b?.dataset.was && !b.contains(e.relatedTarget)) { b.innerHTML = b.dataset.was; delete b.dataset.was; } };
       box.addEventListener('pointerover', on); box.addEventListener('pointerout', off); undo.push(() => { box.removeEventListener('pointerover', on); box.removeEventListener('pointerout', off); }); end(60000);
     },
@@ -160,7 +160,7 @@
     cursor() {
       if (touch.matches) return SC.hands();
       const el = layer('sc-cursor', '<svg viewBox="0 0 20 28"><path d="M1 1v21l5-5 4 9 4-2-4-8h7z"/></svg>'), c = el.firstChild; let x = innerWidth + 10, y = innerHeight * 0.3, t = 0; const exit = document.getElementById('btn-menu'), was = exit?.textContent; undo.push(() => { if (exit) exit.textContent = was; });
-      every(16, off => { t += 16; const r = exit?.getBoundingClientRect(); let gx = px + 26, gy = py + 20, k = 0.035; if (t < 4200 && r) { gx = r.left + r.width / 2; gy = r.top + r.height / 2; k = 0.03; } x += (gx - x) * k; y += (gy - y) * k; c.style.transform = `translate(${x}px,${y}px)`; if (t > 3700 && t < 3716 && exit) { exit.textContent = '不行'; S()?.step(); } if (t > 14000) { off(); stop(); } });
+      every(16, off => { t += 16; const r = exit?.getBoundingClientRect(); let gx = px + 26, gy = py + 20, k = 0.035; if (t < 4200 && r) { gx = r.left + r.width / 2; gy = r.top + r.height / 2; k = 0.03; } x += (gx - x) * k; y += (gy - y) * k; c.style.transform = `translate(${x}px,${y}px)`; if (t > 3700 && t < 3716 && exit) { exit.textContent = '不行'; S()?.tap(); } if (t > 14000) { off(); stop(); } });
     },
     captcha() {
       const el = layer('sc-captcha sc-block', `<div><h3>請選出所有<b>有害</b>的圖片</h3><div class="cap-grid">${Array.from({ length: 9 }, (_, i) => `<button type="button" aria-label="圖片 ${i + 1}"><img src="${portraitSrc('akiba_mai', i === 4 ? 'wrong' : 'face')}" style="object-position:${20 + i % 3 * 30}% ${8 + (i / 3 | 0) * 14}%" alt=""></button>`).join('')}</div><button type="button" class="cap-go">驗證</button></div>`);
@@ -172,7 +172,7 @@
       const [cur, x] = { ja: ['¥', 5], en: ['¥', 5], ko: ['₩', 50] }[document.documentElement.lang] || ['NT$', 1], el = layer('sc-sale sc-block', `<div><img src="${portraitSrc('akiba_mai', 'face')}" alt=""><section><h3>秋葉蒔</h3><p>二十三歲。二手，身體髒了，外觀良好。</p><p class="cost">${cur} <b>${(99999 * x).toLocaleString()}</b></p><p class="tag">清倉拍賣</p><button type="button">加入購物車</button></section></div>`), b = el.querySelector('b'), tag = el.querySelector('.tag'); let v = 99999;
       const words = ['最後一件', '買一送一', '免運費', '不能退貨', '還是沒有人買']; let k = 0; every(1150, () => { tag.textContent = words[Math.min(k++, 4)]; });
       every(90, off => { v = Math.floor(v * 0.9); b.textContent = (v * x).toLocaleString(); if (v % 3 === 0) S()?.key(); if (!v) { off(); later(1700, () => { cut(); el.innerHTML = '<p class="big">身體髒了，清倉拍賣也賣不出去。</p>'; end(3400); }); } });
-      el.querySelector('button').onclick = e => { e.target.textContent = '你也不要嗎？'; S()?.step(); };
+      el.querySelector('button').onclick = e => { e.target.textContent = '你也不要嗎？'; S()?.tap(); };
     },
     unsent() {
       cut(); const el = layer('sc-unsent sc-block', '<div><p class="to">給：媽媽<br><small>大二・沒有送出的草稿</small></p><div class="sent"></div><p class="box"><span></span></p></div>'), box = el.querySelector('.box span');
@@ -189,7 +189,7 @@
     },
     torch() {
       const x = any([0.12, 0.86]), y = rnd(0.25, 0.55), el = layer('sc-torch', '<i></i>'), dark = el.lastChild, z = Math.min(innerHeight * 0.66, innerWidth * 0.8), f = window.W13Face.live(null, here(), 'sc-lit', 520, z, z); f.c.style.cssText = `width:${z}px;height:${z}px;left:${x * innerWidth - z / 2}px;top:${y * innerHeight - z * 0.45}px`; el.prepend(f.c); cut(); let hit = 0;
-      every(33, off => { f.put({ zoom: 0.96, dim: 0.9 }); dark.style.background = `radial-gradient(circle ${innerWidth < 860 ? 92 : 135}px at ${px}px ${py}px,#0000 0,#000b 70%,#000 100%)`; if (Math.hypot(px - x * innerWidth, py - y * innerHeight) < 130) hit += 1; if (hit > 16) { off(); f.c.remove(); S()?.step(); later(1700, () => S()?.breath()); end(3600); } }); end(17000);
+      every(33, off => { f.put({ zoom: 0.96, dim: 0.9 }); dark.style.background = `radial-gradient(circle ${innerWidth < 860 ? 92 : 135}px at ${px}px ${py}px,#0000 0,#000b 70%,#000 100%)`; if (Math.hypot(px - x * innerWidth, py - y * innerHeight) < 130) hit += 1; if (hit > 16) { off(); f.c.remove(); S()?.tap(); later(1700, () => S()?.breath()); end(3600); } }); end(17000);
     },
     snow() {
       const el = layer('sc-snow', `<img src="assets/full/${here()}_near.webp" alt=""><canvas width="240" height="135"></canvas>`), c = el.querySelector('canvas'), g = c.getContext('2d'); every(50, () => { const im = g.createImageData(240, 135); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 178; } g.putImageData(im, 0, 0); }); S()?.hiss?.(6); later(300, () => el.classList.add('in')); end(6400);
@@ -238,15 +238,15 @@
           if (my !== token) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt; ph += dt * (T < 8.6 ? 0.36 + T * 0.075 : 1.35);
           const c = T >= 10.6 ? 1 : 0.5 - 0.5 * Math.cos(ph * 2 * Math.PI), e = c * c * (3 - 2 * c), k = Math.min(N - 1, Math.round(e * (N - 1)));
           box.style.backgroundPosition = `${(k % 5) * 25}% ${Math.floor(k / 5) * 100 / 3}%`; if (!calm.matches) box.style.transform = `scale(${1.04 + T * 0.02})`;
-          if (e > 0.93 && was <= 0.93) { S()?.squelch(1.1); S()?.step(); } if (e < 0.75 && was >= 0.75) S()?.squelch(0.5); was = e;
+          if (e > 0.93 && was <= 0.93) { S()?.squelch(0.9); S()?.bunk?.(0.5 + 0.3 * Math.min(1, T / 9)); } if (e > 0.5 && was <= 0.5) S()?.eye?.(0.3); if (e < 0.75 && was >= 0.75) S()?.squelch(0.5); was = e;
           const H = innerHeight, R = box.getBoundingClientRect(), wide = Math.min(1, Math.max(0, (T - 4.4) / 1.4)), mid = (R.top + R.height * 0.27) / H + wide * 0.12, open = T < 0.8 ? 0 : T < 2.2 ? (T - 0.8) / 1.4 * 0.1 : T < 11.2 ? 0.1 + wide * 0.62 : Math.max(0, 0.72 - (T - 11.2) * 1.8);
           top.style.height = `${(mid - open + 0.1) * 100}%`; low.style.height = `${(1.1 - mid - open) * 100}%`;
-          if (T > 12.2) { cut(); el.className = 'sc sc-tee'; el.innerHTML = `<p class="word-last">${WORD_SCARES.end_roro_2}</p>`; later(1500, () => { owe = ''; stop(); if (autoPlay) setTimeout(advanceStory, 900); }); return; } requestAnimationFrame(loop);
+          if (T > 12.8) { cut(); el.className = 'sc sc-tee'; el.innerHTML = `<p class="word-last">${WORD_SCARES.end_roro_2}</p>`; later(1500, () => { owe = ''; stop(); if (autoPlay) setTimeout(advanceStory, 900); }); return; } requestAnimationFrame(loop);
         }; requestAnimationFrame(loop);
       }).catch(() => { owe = ''; stop(); });
     },
     gash() { const x = Math.max(innerWidth * 0.24, Math.min(innerWidth * 0.76, px)), el = layer('sc-gash', `<i style="background-image:url(${flesh('fat')})"></i><i style="background-image:url(${flesh('guts')})"></i>`), [fat, gut] = el.children, L = window.W13Blood.liquid(el), wide = Math.min(innerWidth * 0.3, 250), shape = (w, seed) => { const L = [], R = []; for (let i = 0; i <= 22; i++) { const u = i / 22, s = Math.sin(u * Math.PI) ** 0.8, j = Math.sin(i * 3.1 + seed) * 5 + Math.sin(i * 7.7) * 3; L.push(`${x - w * s + j * s}px ${u * 104 - 2}%`); R.unshift(`${x + w * s + j * s * 0.8}px ${u * 104 - 2}%`); } return `polygon(${[...L, ...R].join(',')})`; }; let w = 0, t = 0; const set = () => { fat.style.clipPath = shape(w, 1); gut.style.clipPath = shape(Math.max(0, w - 20 - w * 0.06), 4); const pts = shape(w, 1).slice(8, -1).split(',').map(s => s.split(' ').map(parseFloat)), H = innerHeight / 100; L.begin(); for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, d] = pts[i]; if (Math.abs(a - c) < 90) L.line(a, b * H, c, d * H, 5 + 3 * Math.sin(i * 2.3), 0.8, L.d); } if (w > 60 && Math.random() < 0.16) { const [a, b] = any(pts); if (b > 4 && b < 84) L.drip(a, b * H, rnd(2.4, 5.4), rnd(60, 420)); } L.draw(); }; set(); (S()?.split || S()?.tear)?.(); navigator.vibrate?.([30, 40, 120]); const t0 = now(), one = () => { t += 1; const goal = t < 24 ? 5 : t < 130 ? wide * (0.94 + 0.06 * Math.sin(t / 7)) : 0; w += (goal - w) * (t < 24 ? 0.2 : t < 130 ? 0.09 : 0.2); if (t === 26 || t === 44) S()?.squelch(3); if (t === 62) window.W13Rot?.brood(el, { from: () => [x + rnd(-0.6, 0.6) * w, innerHeight * rnd(0.12, 0.88)], n: 110, ms: 1500 }); if (t === 70) S()?.breath(); if (t === 131) S()?.squelch(2); }; every(33, () => { const n = Math.min(12, Math.floor((now() - t0) / 33) - t); for (let i = 0; i < n; i++) one(); if (n > 0) set(); }); end(5400); },
-    truth() { const id = $('character-stage')?.dataset.char; if (!window.W13Real?.TRUTH[id]) { stop(); return; } layer('sc-truth'); W13Real.truth(id, 140); later(330, () => { W13Real.truth(id, 1500); S()?.[{ roro: 'hiss', yoi: 'step', ekuro: 'breath', mahiru: 'sting', sai: 'snip', yura: 'squelch' }[id] || 'scratch']?.(); }); end(2500); },
+    truth() { const id = $('character-stage')?.dataset.char; if (!window.W13Real?.TRUTH[id]) { stop(); return; } layer('sc-truth'); W13Real.truth(id, 140); later(330, () => { W13Real.truth(id, 1500); S()?.[{ roro: 'hiss', yoi: 'tap', ekuro: 'breath', mahiru: 'sting', sai: 'snip', yura: 'squelch' }[id] || 'scratch']?.(); }); end(2500); },
 dents() {
       const el = layer('sc-ball sc-dents'), base = $('current-text').getBoundingClientRect(), box = window.W13Gross.loose(K, el, 'tooth', []);
       for (let i = 0; i < 17; i++) later(200 + i * 190, () => { const b = document.createElement('img'), z = rnd(32, 54); b.src = flesh(any(['tooth', 'tooth', 'tooth2'])); b.style.width = `${z * 2.3}px`; box.add({ b, z, half: z * 1.15, x: rnd(base.left + z, Math.min(innerWidth - z, base.right)), y: -60, vx: rnd(-2, 2), vy: rnd(2, 6), a: rnd(0, 360), va: rnd(-9, 9), free: true }); });
@@ -284,7 +284,7 @@ dents() {
     },
     tuck() {
       const el = layer('sc-tuck', '<p></p>'), p = el.firstChild, things = [...document.querySelectorAll('.ui-controls button')].reverse(); const said = ['這個太重了，我幫你拿。', '這個也不用。', '乖，手放開。', '你什麼都不用做喔。', '都我來就好。'];
-      undo.push(() => things.forEach(b => { b.style.visibility = ''; })); things.forEach((b, i) => later(900 + i * 900, () => { b.style.visibility = 'hidden'; p.textContent = said[Math.min(said.length - 1, Math.floor(i * 0.75))]; S()?.step(); })); later(900 + things.length * 900, () => el.classList.add('dark')); end(4200 + things.length * 900);
+      undo.push(() => things.forEach(b => { b.style.visibility = ''; })); things.forEach((b, i) => later(900 + i * 900, () => { b.style.visibility = 'hidden'; p.textContent = said[Math.min(said.length - 1, Math.floor(i * 0.75))]; S()?.tap(); })); later(900 + things.length * 900, () => el.classList.add('dark')); end(4200 + things.length * 900);
     },
     joke() {
       const [a, b] = any([['蒔蒔！為什麼病房的門，裡面沒有把手？', '因為沒有人要出來啊！'], ['蒔蒔！什麼東西越洗越髒？', '妳啊！'], ['蒔蒔！世界上最好笑的事是什麼？', '妳講過啦，警察都笑了！']]); const el = layer('sc-joke', `<p>${a}</p>`), p = el.firstChild; later(3000, () => { p.textContent = b; S()?.snip(); }); later(4300, () => { p.textContent = ''; every(150, () => { if (p.textContent.length < 150) { p.textContent += '哈'; if (p.textContent.length % 4 === 0) S()?.snip(); } }); }); later(10500, () => { cut(); el.innerHTML = '<p>……蒔蒔怎麼不笑？</p>'; }); end(13000);
@@ -322,7 +322,7 @@ dents() {
     },
     again() {
       const ps = [...document.querySelectorAll('#current-text p')], p = ps[ps.length - 1]; if (!p || p.textContent.length < 8) return stop(); const added = []; undo.push(() => added.forEach(n => n.remove()));
-      const forms = [x => x, x => x.replace(/我/g, '她'), x => x.replace(/她/g, '妳').replace(/我/g, '妳'), () => '你已經讀過這一段了。']; forms.forEach((f, i) => later(900 + i * 1500, () => { const n = document.createElement('p'); n.className = 'now'; n.textContent = f(p.textContent); p.parentNode.appendChild(n); added.push(n); const box = document.getElementById('text-container'); box.scrollTop = box.scrollHeight; S()?.step(); })); end(9500);
+      const forms = [x => x, x => x.replace(/我/g, '她'), x => x.replace(/她/g, '妳').replace(/我/g, '妳'), () => '你已經讀過這一段了。']; forms.forEach((f, i) => later(900 + i * 1500, () => { const n = document.createElement('p'); n.className = 'now'; n.textContent = f(p.textContent); p.parentNode.appendChild(n); added.push(n); const box = document.getElementById('text-container'); box.scrollTop = box.scrollHeight; S()?.tap(); })); end(9500);
     },
     same(word = '都一樣') { const list = [...document.querySelectorAll('#choices-container .choice-btn')]; if (!list.length) return stop(); const was = list.map(b => b.innerHTML); undo.push(() => list.forEach((b, i) => { b.innerHTML = was[i]; })); list.forEach((b, i) => later(300 + i * 380, () => { b.textContent = word; S()?.key(); })); end(4200); },
     smile() {

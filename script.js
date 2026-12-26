@@ -2145,7 +2145,7 @@ function thoughtFlood(nodeId, set = THOUGHTS[nodeId]) {
         line.style.cssText = `left:${Math.random() * 100}%;translate:-50% 0;top:${Math.random() * 98 - 3}%;font-size:${size}px;--rot:${Math.random() * 16 - 8}deg`;
         el.appendChild(line);
         if (n % 9 === 0) sound?.breath();
-        else if (n % 4 === 0) sound?.step();
+        else if (n % 4 === 0) sound?.tap();
         n += 1;
         if (n < total) setTimeout(add, Math.max(16, 620 * 0.86 ** n));
         else setTimeout(() => {

@@ -61,7 +61,7 @@
       const b = e.target.closest('button'); if (!b) return;
       if ('me' in b.dataset) return askRelation();
       if (b.disabled) return;
-      b.disabled = true; S().breath(); b.innerHTML = `<s>${b.dataset.n}</s><i>${WORDS[b.dataset.n][ended()[KEYS[b.dataset.n]] ? 1 : 0]}</i>`; S().step();
+      b.disabled = true; S().breath(); b.innerHTML = `<s>${b.dataset.n}</s><i>${WORDS[b.dataset.n][ended()[KEYS[b.dataset.n]] ? 1 : 0]}</i>`; S().tap();
       if (el.querySelectorAll('button:disabled').length === 4) root.classList.add('v-behind');
     };
   }
@@ -103,7 +103,7 @@
     const scratch = (x, y, n = 1) => { cut += n; g.globalAlpha = 0.9; g.strokeStyle = '#2a0c08'; g.lineWidth = 3; g.beginPath(); g.moveTo(prev?.[0] ?? x - 40, prev?.[1] ?? y - 26); g.lineTo(x, y); g.stroke(); prev = [x, y]; if (cut % 5 < n) S().scratch(); k13.style.opacity = Math.min(1, cut / 34); if (cut >= 34 && !k13.dataset.f) { k13.dataset.f = 13; open13 = Date.now(); rep.textContent = '底下還有一個按鈕。'; goal('按下十三樓'); S().thud(); } };
     el.onclick = e => {
       const b = e.target.closest('button'); if (!b) return; if (b === k13) { if (k13.dataset.f) { if (Date.now() - open13 > 450) arrive(); } else { prev = null; scratch(60 + Math.random() * 190, 40 + Math.random() * 160, 12); } return; }
-      if (ready) return; const n = +b.dataset.f; on[n] = !on[n]; lamp[n].classList.toggle('on', on[n]); S().step(); rep.textContent = on[12] && on[14] ? '兩個一起亮著。電梯不知道要去哪裡。' : on[n] ? `${n} 樓的人說，沒有這個病患。` : '……';
+      if (ready) return; const n = +b.dataset.f; on[n] = !on[n]; lamp[n].classList.toggle('on', on[n]); S().tap(); rep.textContent = on[12] && on[14] ? '兩個一起亮著。電梯不知道要去哪裡。' : on[n] ? `${n} 樓的人說，沒有這個病患。` : '……';
       if (on[12] && on[14]) { ready = true; setTimeout(() => { if (!alive) return; S().nail(); k13 = $('<button type="button" class="v-13" aria-label="被刮過的鐵片">13</button>'); plate.before(k13); rep.textContent = '中間那塊鐵片上，全都是指甲的刮痕。'; goal('把它刮開'); let down = false; const at = e2 => { const r = k13.getBoundingClientRect(); return [(e2.clientX - r.left) / r.width * 290, (e2.clientY - r.top) / r.height * 230]; }; k13.style.opacity = 0; k13.addEventListener('pointerdown', () => { down = true; prev = null; }); k13.addEventListener('pointermove', e2 => { if (down && !k13.dataset.f) scratch(...at(e2)); }); addEventListener('pointerup', () => { down = false; }); }, 800); }
     };
   }

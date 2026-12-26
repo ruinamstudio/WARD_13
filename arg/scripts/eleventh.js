@@ -25,7 +25,7 @@
     if (busy || load()) { done(); return; } busy = true; S()?.hush?.(); const s = stage('night'); await s.pause(400); s.el.classList.add('in'); await s.pause(1500); await s.all(T.ask);
     s.ta.hidden = false; s.ta.focus({ preventScroll: true }); s.ta.oninput = () => { s.ta.value = s.ta.value.replace(/\n/g, ''); if (Math.random() < 0.4) S()?.scratch(); };
     const text = await new Promise(r => { [['交給她', () => r(s.ta.value.trim())], ['空著', () => r('')]].forEach(([t, f]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = t; b.onclick = f; s.pick.appendChild(b); }); s.leaf.onsubmit = e => { e.preventDefault(); r(s.ta.value.trim()); }; s.ta.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); r(s.ta.value.trim()); } }; });
-    save({ text, day: day() }); s.pick.innerHTML = ''; s.ta.readOnly = true; s.ta.blur(); s.p.textContent = ''; s.leaf.classList.add('fold'); S()?.step?.(); await s.pause(1700); await s.all(T.fold); s.el.classList.remove('in'); setTimeout(() => { s.el.remove(); busy = false; done(); dress(); }, 1300);
+    save({ text, day: day() }); s.pick.innerHTML = ''; s.ta.readOnly = true; s.ta.blur(); s.p.textContent = ''; s.leaf.classList.add('fold'); S()?.tap?.(); await s.pause(1700); await s.all(T.fold); s.el.classList.remove('in'); setTimeout(() => { s.el.remove(); busy = false; done(); dress(); }, 1300);
   }
   async function morning(again) {
     const o = load(); if (busy || !o) return; busy = true; const s = stage('dawn'); s.leaf.classList.add('fold'); await s.pause(300); s.el.classList.add('in'); window.W13Voices?.morning?.(); await s.pause(1500); await s.all(T.wake);
