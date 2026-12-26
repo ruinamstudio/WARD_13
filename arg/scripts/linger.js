@@ -4,14 +4,14 @@
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CALL = ['mizore', 'yura', 'roro', 'zetsu', 'ekuro', 'mahiru', 'sai', 'yoi', 'hina'], L10N_KANA = 'わたしはここにいる';
   let timers = [], undo = [], on = false;
-  const later = (s, fn) => timers.push(setTimeout(fn, s * 1000));
+  let off = 0; const later = (s, fn) => timers.push(setTimeout(fn, (s + off) * 1000));
   const swap = (el, text) => { if (!el) return; const old = el.textContent; el.textContent = text; undo.push(() => { if (el.textContent === text) el.textContent = old; }); };
   const add = (host, cls, html = '') => { const d = document.createElement('div'); d.className = cls; d.setAttribute('aria-hidden', 'true'); d.innerHTML = html; host.appendChild(d); undo.push(() => d.remove()); return d; };
   const shown = el => el && el.classList.contains('active') && !el.classList.contains('hidden');
   const MENU = ['不要走', '她在後面', '不要看', '門鎖著', '看她'];
   function onTitle() {
     if (document.documentElement.dataset.hers || title.hasAttribute('data-dawn')) return;
-    const foot = $('global-patient-count'), sub = title.querySelector('.subtitle'), name = title.querySelector('.game-title');
+    off = 0; const first = 17 + Math.random() * 9; later(first, () => { on = true; window.W13Still?.cover(); }); later(first + 27, () => window.W13Still?.uncover()); off = first - 8; const foot = $('global-patient-count'), sub = title.querySelector('.subtitle'), name = title.querySelector('.game-title');
     later(40, () => { on = true; if (foot?.textContent) swap(foot, foot.textContent.replace('12', '13')); });
     later(48, () => { const base = sub.textContent; undo.push(() => { sub.textContent = base; }); for (let i = 1; i <= 26; i++) later(i * 1.1, () => { sub.textContent = base + '虫'.repeat(i); }); });
     later(59, () => swap($('credits-easter-egg'), '秋葉蒔 正在輸入……'));
@@ -32,7 +32,7 @@
     later(56, () => { S()?.ping?.(); add(phone, 'linger-last', '<p>後面</p>'); });
   }
   function onWarn() { const n = warn.querySelector('.patient-note'); if (!n) return; later(25, () => { on = true; const old = n.innerHTML; undo.push(() => { n.innerHTML = old; }); n.innerHTML = 'Patient insists that someone is reading this.<br>This symptom has been documented.<br>You may stop pretending.'; }); }
-  function clear() { timers.forEach(clearTimeout); timers = []; undo.reverse().forEach(f => f()); undo = []; on = false; }
+  function clear() { off = 0; window.W13Still?.uncover(); timers.forEach(clearTimeout); timers = []; undo.reverse().forEach(f => f()); undo = []; on = false; }
   function start() { clear(); if (document.hidden) return; if (shown(title)) onTitle(); else if (shown(phone)) onPhone(); else if (shown(warn)) onWarn(); }
   let x = 0, y = 0, last = 0;
   const wake = () => { const now = Date.now(); if (!on && now - last < 400) return; last = now; start(); };
