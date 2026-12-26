@@ -126,7 +126,7 @@
     b.forEach((x, i) => { x.onpointerdown = x.onclick = e => { e.preventDefault(); look(i); }; }); b[2].classList.add('on'); keys(el, { 1: d => d && look(0), 2: d => d && look(1), 3: d => d && look(2) }); later(1700, spawn); b[0].focus({ preventScroll: true });
     every(83, () => {
       t += 83; if (t % 996 === 0) clock += 1; snow = Math.max(0, snow - 1); if (Math.random() < 0.012) lost = 5; lost = Math.max(0, lost - 1);
-      if (at >= 0 && !over) { go += 83 / ((4300 - n * 420) * ease()) * 5; const k = Math.min(4, Math.floor(go)); if (k !== last) { last = k; S()?.step(); if (k > 2) beat(330); else beat(620); } if (go >= 5) { over = true; beat(0); snow = 0; S()?.cut(); later(260, () => { snow = -99; line.textContent = '「找到了。」'; S()?.snip(); }); later(1700, lose); } }
+      if (at >= 0 && !over) { go += 83 / ((4300 - n * 420) * ease()) * 5; const k = Math.min(4, Math.floor(go)); if (k !== last) { last = k; S()?.step(); if (k > 2) beat(330); else beat(620); } if (go >= 5) { over = true; beat(0); snow = 0; S()?.cut(); later(260, () => { snow = -99; line.textContent = '「找到了。」'; S()?.clack(); }); later(1700, lose); } }
       const roll = t % 5200 < 1700 ? (t % 5200) / 1700 * H : -1;
       if (snow === -99 || snow < -1) { snow = -99; tmp.width = W; tmp.height = H; if (eye) { const q = W * 1.25; tg.drawImage(eye, W / 2 - q / 2 + rnd(-3, 3), -q * 0.42 + rnd(-3, 3), q, q * eye.height / eye.width); } const hold = { c: document.createElement('canvas') }; hold.c.width = W; hold.c.height = H; hold.c.getContext('2d').drawImage(tmp, 0, 0); paint(G, I, hold, W, H, null, 60, -1); }
       else if (over && at >= 0) { G.fillStyle = '#000'; G.fillRect(0, 0, W, H); } else paint(G, I, snow > 2 ? null : rooms[view]?.[0], W, H, null, snow ? 230 : 34, roll);

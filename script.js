@@ -2259,7 +2259,7 @@ function flashWrong(nodeId, delay) {
             if (gameState.currentNode !== nodeId) return;
             img.src = wrong.src;
             window.W13Scares?.mark('o:flash');
-            window.W13Sound?.scratch();
+            window.W13Sound?.glitch?.();
             setTimeout(() => { if (img.src === wrong.src) img.src = usual; }, 240);
         }).catch(() => {});
     }, delay);

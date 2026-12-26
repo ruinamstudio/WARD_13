@@ -100,7 +100,7 @@
     const el = put($(`<div class="v-lift"><div class="v-panel" style="background-image:url(${real('panel')})"><button type="button" data-f="14" aria-label="14 樓"></button><i class="v-lamp a on"></i><canvas class="v-plate" width="290" height="230" aria-hidden="true"></canvas><button type="button" data-f="12" aria-label="12 樓"></button><i class="v-lamp b"></i></div><p class="v-reply" aria-live="polite">十四樓的燈亮著。</p></div>`));
     const rep = el.querySelector('.v-reply'), lamp = { 14: el.querySelector('.a'), 12: el.querySelector('.b') }, plate = el.querySelector('.v-plate'), g = plate.getContext('2d'), on = { 12: false, 14: false }; let ready = false, done = false, cut = 0, prev = null, k13 = null, open13 = 0; lamp[14].classList.remove('on');
     const arrive = async () => { if (done) return; done = true; el.style.pointerEvents = 'none'; k13.classList.add('lit'); S().cut(); await wait(900); grant(['floor_13_omitted']); if (alive) ride(); };
-    const scratch = (x, y, n = 1) => { cut += n; g.globalAlpha = 0.9; g.strokeStyle = '#2a0c08'; g.lineWidth = 3; g.beginPath(); g.moveTo(prev?.[0] ?? x - 40, prev?.[1] ?? y - 26); g.lineTo(x, y); g.stroke(); prev = [x, y]; if (cut % 5 < n) S().scratch(); k13.style.opacity = Math.min(1, cut / 34); if (cut >= 34 && !k13.dataset.f) { k13.dataset.f = 13; open13 = Date.now(); rep.textContent = '底下還有一個按鈕。'; goal('按下十三樓'); S().thud(); } };
+    const scratch = (x, y, n = 1) => { cut += n; g.globalAlpha = 0.9; g.strokeStyle = '#2a0c08'; g.lineWidth = 3; g.beginPath(); g.moveTo(prev?.[0] ?? x - 40, prev?.[1] ?? y - 26); g.lineTo(x, y); g.stroke(); prev = [x, y]; if (cut % 5 < n) (S().squeak || S().scratch)(0.5); k13.style.opacity = Math.min(1, cut / 34); if (cut >= 34 && !k13.dataset.f) { k13.dataset.f = 13; open13 = Date.now(); rep.textContent = '底下還有一個按鈕。'; goal('按下十三樓'); S().thud(); } };
     el.onclick = e => {
       const b = e.target.closest('button'); if (!b) return; if (b === k13) { if (k13.dataset.f) { if (Date.now() - open13 > 450) arrive(); } else { prev = null; scratch(60 + Math.random() * 190, 40 + Math.random() * 160, 12); } return; }
       if (ready) return; const n = +b.dataset.f; on[n] = !on[n]; lamp[n].classList.toggle('on', on[n]); S().tap(); rep.textContent = on[12] && on[14] ? '兩個一起亮著。電梯不知道要去哪裡。' : on[n] ? `${n} 樓的人說，沒有這個病患。` : '……';
@@ -108,7 +108,7 @@
     };
   }
   async function ride() {
-    goal(''); const el = put($(`<div class="v-ride" style="background-image:url(${real('lift')})"><img alt="" src="${new URL('../assets/portraits/akiba_mai_face.webp', base).href}"><p class="v-lcd">1</p></div>`)), lcd = el.querySelector('.v-lcd'); S().hiss?.(5);
+    goal(''); const el = put($(`<div class="v-ride" style="background-image:url(${real('lift')})"><img alt="" src="${new URL('../assets/portraits/akiba_mai_face.webp', base).href}"><p class="v-lcd">1</p></div>`)), lcd = el.querySelector('.v-lcd'); S().ride?.(4.4);
     for (const n of ['4', '7', '9', '11', '12']) { await wait(430); if (!alive) return; lcd.textContent = n; S().key?.(); } el.classList.add('dark'); S().cut(); await wait(700); if (!alive) return; el.classList.remove('dark'); el.classList.add('back'); lcd.textContent = '12'; (S().gasp || S().breath)(); await wait(1500); if (!alive) return; el.classList.add('dark'); S().lift(0.6); await wait(420); el.classList.remove('dark', 'back'); lcd.textContent = '13'; await wait(1100); if (alive) corridor();
   }
 
@@ -148,7 +148,7 @@
   async function turned() {
     const el = put($('<div class="v-wall"></div>')); await wait(1800); if (!alive) return; S().step();
     const p = $('<p class="v-line v-mid">走廊盡頭沒有人。</p>'); el.append(p); await wait(2600); if (!alive) return; S().step(); setTimeout(() => S().step(), 380);
-    p.textContent = '她剛剛從您身後走過去了。'; await wait(2600); if (!alive) return; S().scratch();
+    p.textContent = '她剛剛從您身後走過去了。'; await wait(2600); if (!alive) return; S().wall();
     el.append($('<div class="v-end"><p>門上貼著一張紙。</p><p>「第十一張，還沒有寫。」</p><a class="v-btn" href="../index.html?story=1">回去</a></div>'));
   }
 

@@ -52,7 +52,7 @@
     S()?.hush?.(); let beat = 0; const music = (ms = 420) => timers.push(setInterval(() => { const f = TUNE[beat++ % TUNE.length]; if (f && !document.hidden) S()?.note?.(f / 2, 2.4, 0.07, 0); }, ms));
     (async () => {
       if (!opt.late) {
-      act.innerHTML = '<p class="cc-title">謝幕</p>'; await hold(3800); if (!live()) return; act.innerHTML = ''; box.classList.add('open'); S()?.hiss?.(2.4); await wait(calm ? 100 : 2300); if (!live()) return; music();
+      act.innerHTML = '<p class="cc-title">謝幕</p>'; await hold(3800); if (!live()) return; act.innerHTML = ''; box.classList.add('open'); S()?.rub?.(1.8, 1); setTimeout(() => S()?.rub?.(1.6, 1), 700); setTimeout(() => S()?.rub?.(1.2, 1), 1500); await wait(calm ? 100 : 2300); if (!live()) return; music();
       for (let i = 0; i < CASTING.length; i++) {
         const [id, name, part] = CASTING[i], card = el('div', 'cc-card', `<div class="cc-face"><img src="${img(id)}" alt=""><img class="under" src="${img('akiba_mai')}" alt=""></div><div class="cc-name"><p>${part}</p><h2>${name}</h2><div class="cc-by"></div></div>`); act.replaceChildren(card);
         await hold(Math.max(2200, 3200 - i * 140)); if (!live()) return; card.classList.add('off'); S()?.scratch?.(); sign(card.querySelector('.cc-by'), i); await hold(Math.max(3000, 4600 - i * 220)); if (!live()) return;

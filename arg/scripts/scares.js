@@ -17,13 +17,27 @@
   const later = (ms, fn) => { const my = token; timers.push(setTimeout(() => { if (my === token) fn(); }, ms * tempo)); };
   const every = (ms, fn) => { const my = token, id = setInterval(() => { if (my !== token) { clearInterval(id); return; } fn(() => clearInterval(id)); }, ms); undo.push(() => clearInterval(id)); };
   function layer(cls, html = '') { const el = document.createElement('div'); el.className = `sc ${cls}`; if (!cls.includes('sc-block')) el.setAttribute('aria-hidden', 'true'); el.innerHTML = html; el.addEventListener('click', e => { if (cls.includes('sc-block')) e.stopPropagation(); }); G().appendChild(el); return el; }
-  function stop() { token++; busy = false; tempo = 1; timers.forEach(clearTimeout); timers = []; undo.splice(0).forEach(fn => { try { fn(); } catch { } }); document.querySelectorAll('.sc').forEach(el => el.remove()); }
+  let was = ''; const CREEP = ['veins', 'mold', 'bleed', 'sink', 'roll', 'lick', 'drop', 'peel', 'stitch', 'price', 'days', 'record', 'maggots', 'eggs', 'lens', 'gag', 'sort', 'tuck', 'numb', 'dents', 'blink', 'cluster']; let eased = 0, once = false;
+  function stop() { token++; if (CREEP.includes(was)) eased = Date.now(); was = ''; busy = false; tempo = 1; timers.forEach(clearTimeout); timers = []; undo.splice(0).forEach(fn => { try { fn(); } catch { } }); document.querySelectorAll('.sc').forEach(el => el.remove()); }
   const end = ms => later(ms, stop);
   const world = () => [document.getElementById('scene-bg'), document.getElementById('gameplay-stage'), document.querySelector('.ui-controls')].filter(Boolean);
   function move(frames, opt) { world().forEach(el => { const a = el.animate(frames, { fill: 'forwards', ...opt }); undo.push(() => a.cancel()); }); }
   const face = who => portraitSrc(who, 'wrong');
   const here = () => { const id = document.getElementById('character-stage')?.dataset.char; return CAST[id] && id !== 'rinbaku' ? id : 'akiba_mai'; };
   const cut = () => S()?.cut();
+  // 先完全沒有聲音，再來
+  const soon = who => { window.W13Face?.need?.(who); window.W13Face?.warm?.(who); };
+  function strike(who, { quiet = 0, ms = 380, black = 620 } = {}) {
+    cut(); if (quiet) S()?.dip?.(quiet + ms + black, 0.02);
+    later(quiet, () => {
+      const el = layer('sc-near sc-block'), f = window.W13Face.live(el, who), my = token; let t1 = 0; el.style.opacity = 0;
+      const go = () => {
+        if (my !== token || t1) return; t1 = now(); el.style.opacity = 1; const draw = () => { const q = now() - t1; f.put({ zoom: 0.72 + 0.7 * Math.min(1, q / 55) + q / 2200, shake: calm.matches ? 0 : Math.exp(-q / 260) + 0.12, turn: calm.matches ? 0 : 0.12 * Math.exp(-q / 180) }, 900 + q); }; draw(); every(17, draw);
+        S()?.scream(); navigator.vibrate?.([90, 40, 220]); later(ms, () => { cut(); S()?.clack?.(); document.querySelectorAll('.sc').forEach(x => { if (x !== el) x.remove(); }); f.c.remove(); end(black); });
+      };
+      Promise.resolve(f.ready).then(go, go); later(700, go);
+    });
+  }
   const MOUTH = { akiba_mai: [0.499, 0.253, -7], mizore: [0.503, 0.249, -8], yura: [0.499, 0.24, 5], roro: [0.505, 0.248, -5], zetsu: [0.505, 0.247, -5], ekuro: [0.512, 0.248, -12], mahiru: [0.497, 0.24, 15], sai: [0.514, 0.245, -15], yoi: [0.47, 0.234, 22], hina: [0.535, 0.243, 0], rinbaku: [0.505, 0.245, -7] };
   const EYES = { akiba_mai: [0.467, 0.213, 0.523, 0.196], mizore: [0.47, 0.212, 0.527, 0.194], yura: [0.476, 0.187, 0.535, 0.187], roro: [0.464, 0.206, 0.532, 0.192], zetsu: [0.467, 0.206, 0.532, 0.198], ekuro: [0.464, 0.216, 0.529, 0.191], mahiru: [0.48, 0.188, 0.535, 0.214], sai: [0.475, 0.215, 0.527, 0.187], yoi: [0.474, 0.178, 0.516, 0.222], hina: [0.511, 0.201, 0.56, 0.201], rinbaku: [0.466, 0.21, 0.529, 0.195] }, flesh = n => `arg/assets/img/flesh/${n}.webp`;
   function fuse(kind) { const im = document.getElementById('character-portrait-img'), st = document.getElementById('character-stage'), id = st?.dataset.char; if (!im || !EYES[id] || st.classList.contains('hidden') || im.src.includes('_corrupted') || $('character-stage')?.classList.contains('behind-cg')) return null; const p = document.createElement('img'), was = im.src; p.className = 'character-portrait-img fused'; p.alt = ''; p.src = portraitSrc(id, 'corrupted'); im.after(p); const sync = () => { im.style.transition = p.style.transition; im.style.opacity = p.isConnected ? 1 - Number(p.style.opacity || 1) : ''; }, eye = new MutationObserver(sync); eye.observe(p, { attributes: true, attributeFilter: ['style'] }); const drop = p.remove.bind(p); p.remove = () => { eye.disconnect(); drop(); im.style.transition = im.style.opacity = ''; }; const id2 = setInterval(() => { if (!p.isConnected) { clearInterval(id2); return; } if (im.src === was) return; p.remove(); clearInterval(id2); }, 120); undo.push(() => p.remove()); return p; }
@@ -41,7 +55,7 @@
   const SC = {
     picture(pic = any(PICTURES)) {
       if (!pic) return stop(); const src = `assets/scares/${pic.file}`, img = new Image(); img.src = src;
-      img.decode().then(() => { if (pic.how === 'stay') { const el = layer('sc-photo stay', `<img src="${src}" alt="">`); later(60, () => el.classList.add('in')); end(8000); } else if (pic.how === 'tile') { const el = layer('sc-photo tile'); el.style.backgroundImage = `url(${src})`; S()?.crunch(); end(1600); } else { layer('sc-photo', `<img src="${src}" alt="">`); S()?.thud(); end(420); } }).catch(stop);
+      img.decode().then(() => { if (pic.how === 'stay') { const el = layer('sc-photo stay', `<img src="${src}" alt="">`); later(60, () => el.classList.add('in')); end(8000); } else if (pic.how === 'tile') { const el = layer('sc-photo tile'); el.style.backgroundImage = `url(${src})`; S()?.clack(); S()?.thud(); end(1600); } else { layer('sc-photo', `<img src="${src}" alt="">`); S()?.thud(); end(420); } }).catch(stop);
     },
     blink() {
       const el = layer('sc-lids', '<i></i><i></i>'), img = document.getElementById('character-portrait-img');
@@ -53,7 +67,7 @@
       const el = layer('sc-ball sc-hands'), L = window.W13Blood.liquid(el), FING = [[-30, -8, -0.85, 30, 9], [-17, -40, -0.2, 46, 8.6], [-1, -46, 0, 52, 9], [15, -42, 0.17, 47, 8.4], [28, -30, 0.42, 36, 7.4]], n = 9; let at = 0, off = 0;
       const print = (x, y, s, rot) => { const c = Math.cos(rot), q = Math.sin(rot), P = (a, b, r, h, z = 1) => L.put(x + (a * c - b * q) * s, y + (a * q + b * c) * s, r * s, h, z, true); for (let i = 0; i < 26; i++) { const a = i / 26 * 6.28, w = 0.8 + 0.2 * Math.sin(a * 3 + s * 9); P(Math.cos(a) * 25 * w, 24 + Math.sin(a) * 25 * w, rnd(5, 10), rnd(0.3, 0.62)); } for (let i = 0; i < 9; i++) P(rnd(-17, 17), rnd(8, 40), rnd(3, 7), rnd(0.2, 0.45)); for (const [a, b, r, len, w] of FING) for (let k = 0; k < 3; k++) { const u = [0.2, 0.55, 0.93][k] * len, fx = a + Math.sin(r) * u, fy = b * 0.45 - Math.cos(r) * u; for (let m = 0; m < 4; m++) P(fx + rnd(-3, 3), fy + rnd(-6, 6), w * rnd(0.6, k === 2 ? 1.05 : 0.8), rnd(0.35, k === 2 ? 0.8 : 0.55)); } for (let i = 0; i < 4; i++) { const a = rnd(-24, 24); L.drip(x + (a * c - 44 * q) * s, y + (a * q + 44 * c) * s, rnd(1.8, 3.6) * Math.sqrt(s), rnd(40, 260), Math.floor(rnd(4, 60))); } };
       for (let i = 0; i < n; i++) { at += 900 * 0.74 ** i + 90; later(at, () => { const near = i / (n - 1); print(px + (1 - near) * rnd(-0.5, 0.5) * innerWidth, py + (1 - near) * rnd(-0.5, 0.5) * innerHeight, (0.95 + near * 0.75) * Math.min(1.3, Math.max(0.8, innerWidth / 1100)), rnd(-0.5, 0.5)); S()?.thud(); if (i > 4) S()?.squelch(1); navigator.vibrate?.(30); }); }
-      every(20, () => { if (off) { L.p.globalCompositeOperation = 'copy'; L.p.drawImage(L.p.canvas, 0, 4 + off, L.W, L.H); off = Math.min(26, off + 0.7); } L.begin(); L.draw(); }); later(at + 1700, () => { S()?.drag(); el.classList.add('gone'); }); end(at + 3000);
+      every(20, () => { if (off) { L.p.globalCompositeOperation = 'copy'; L.p.drawImage(L.p.canvas, 0, 4 + off, L.W, L.H); off = Math.min(26, off + 0.7); } L.begin(); L.draw(); }); soon(here()); later(at + 1700, () => { S()?.squeak(); el.classList.add('gone'); }); later(at + 2900, () => strike(here(), { quiet: 500 }));
     },
     bug(kind = 'cicada') {
       const el = layer('sc-bugs'); let killed = 0; const list = [];
@@ -85,8 +99,9 @@
     frozen() {
       cut(); const el = layer('sc-frozen sc-block'); let n = 0;
       const ask = ['這個網頁沒有回應', '她沒有回應', '她三天沒有回應了', '你有聽見她在敲嗎？'];
-      const box = () => { const d = document.createElement('div'); d.className = 'dead-box'; d.style.cssText = `--x:${n * 22}px;--y:${n * 26}px`; d.innerHTML = `<h3>${ask[n]}</h3><p>${n ? '' : '你可以等它恢復，或是離開。'}</p><button type="button">等待</button><button type="button">${n < 2 ? '離開' : '離不開'}</button>`; el.appendChild(d); d.querySelectorAll('button').forEach(b => { b.onclick = () => { n += 1; if (n < ask.length) { S()?.tap(); box(); if (n === 3) { S()?.knock(); end(3600); } } }; }); };
-      later(1600, box); later(12000, stop);
+      const box = () => { const d = document.createElement('div'); d.className = 'dead-box'; d.style.cssText = `--x:${n * 22}px;--y:${n * 26}px`; d.innerHTML = `<h3>${ask[n]}</h3><p>${n ? '' : '你可以等它恢復，或是離開。'}</p><button type="button">等待</button><button type="button">${n < 2 ? '離開' : '離不開'}</button>`; el.appendChild(d); d.querySelectorAll('button').forEach(b => { b.onclick = () => { n += 1; if (n < ask.length) { S()?.tap(); box(); if (n === 3) { knocks(); } } }; }); };
+      let on = false; const knocks = () => { if (on) return; on = true; S()?.knock(); [1700, 2080, 2400, 2660].forEach((ms, i) => later(ms, () => { S()?.thud(); el.animate([{ transform: `translate(${i % 2 ? 5 : -5}px,${3 + i * 2}px)` }, { transform: 'none' }], 110); })); later(3000, () => { el.replaceChildren(); el.style.background = '#000'; strike(here(), { quiet: 750 }); }); }; soon(here());
+      later(1600, box); later(11000, knocks);
     },
     rewrite(line = '她沒有說過這句話') {
       const ps = [...document.querySelectorAll('#current-text p')], p = ps[ps.length - 1]; if (!p) return stop();
@@ -97,7 +112,7 @@
     dark() {
       cut(); const el = layer('sc-dark sc-block', '<p></p>'), p = el.firstChild;
       ['', '靠近一點。', '你看得到自己的臉嗎？', '後面那個呢？'].forEach((t, i) => later(i * 2300, () => { p.textContent = t; }));
-      later(9000, () => S()?.thud()); end(9500);
+      soon('akiba_mai'); later(8600, () => { p.textContent = ''; strike('akiba_mai', { quiet: 700 }); });
     },
     shadow() {
       const el = layer('sc-shadow', `<img src="${face('akiba_mai')}" alt="">`), img = el.firstChild; img.src = 'assets/full/akiba_mai_surface.webp'; window.W13Face.warm('akiba_mai'); let size = 0.1, t = 0; moved = Date.now();
@@ -108,7 +123,7 @@
       while (words.nextNode() && n < 170) { const node = words.currentNode; for (let i = 0; i < node.data.length && n < 170; i++) { if (!node.data[i].trim()) continue; range.setStart(node, i); range.setEnd(node, i + 1); const r = range.getBoundingClientRect(); if (!r.width || r.bottom < 0) continue; n++; const c = document.createElement('b'); c.textContent = node.data[i]; c.style.cssText = `left:${r.left}px;top:${r.top}px;font-size:${r.width}px`; el.appendChild(c); c.animate([{ transform: 'none' }, { transform: `translate(${rnd(-30, 30)}px,${innerHeight - r.top - rnd(16, 70)}px) rotate(${rnd(-200, 200)}deg)` }], { duration: rnd(500, 1000), delay: rnd(300, 2600), easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }); } }
       const text = document.getElementById('current-text'), ui = document.querySelector('.ui-controls'); text.style.visibility = 'hidden'; undo.push(() => { text.style.visibility = ''; });
       const a = ui?.animate([{ transform: 'none' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(5deg)' }, { transform: 'rotate(7deg)' }], { duration: 900, delay: 2800, fill: 'forwards' }); undo.push(() => a?.cancel()); if (ui) ui.style.transformOrigin = '0 0';
-      for (let i = 0; i < 5; i++) later(700 + i * 480, () => S()?.crunch()); end(6200);
+      for (let i = 0; i < 5; i++) later(700 + i * 480, () => S()?.tooth(0.6 + i * 0.1)); end(6200);
     },
     pull() {
       const el = layer('sc-under', `<img src="${face('akiba_mai')}" alt=""><p>下面還有人。</p>`);
@@ -123,7 +138,7 @@
     },
     hair() {
       const el = layer('sc-hair', ''), h = window.W13Gross.hair(K, el, room());
-      later(5600, () => S()?.breath()); later(9400, () => { h.up(); S()?.drag(); }); end(10300);
+      later(5600, () => S()?.breath()); later(9400, () => { h.up(); S()?.rub(1.4, 1); }); end(10300);
     },
     hug() { const el = layer('sc-hug', '<i></i><p>乖。</p>'); S()?.heartbeat(700); later(60, () => el.classList.add('in')); later(5200, () => S()?.heartbeat(1700)); later(8200, () => el.classList.remove('in')); later(8300, () => S()?.heartbeat(0)); end(9400); },
     sink() {
@@ -148,13 +163,13 @@
     },
     peek() {
       const side = Math.random() < 0.5 ? 'left' : 'right', el = layer(`sc-peek ${side}`), out = Math.min(innerHeight * 0.11, innerWidth * 0.2); window.W13Hers.whole(el, here()).put(innerHeight * (innerWidth < innerHeight ? 0.86 : 1.12), side === 'left' ? -out : innerWidth + out, innerHeight * (innerWidth < innerHeight ? 1.03 : 1.14)); later(80, () => el.classList.add('in'));
-      let gone = false; const back = () => { if (gone) return; gone = true; el.classList.remove('in'); el.classList.add('quick'); later(500, () => S()?.step()); end(1500); };
+      new Image().src = portraitSrc(here(), 'scare'); let gone = false; const back = () => { if (gone) return; gone = true; el.classList.remove('in'); el.classList.add('quick'); later(500, () => S()?.step()); later(1100, () => S()?.dip?.(2600, 0.02)); later(rnd(1900, 2700), () => { const o = layer(`sc-peek ${side === 'left' ? 'right' : 'left'}`), m = document.createElement('img'); m.alt = ''; m.src = portraitSrc(here(), 'scare'); m.style.cssText = `height:${innerHeight * 2.1}px;left:${(side === 'left' ? 0.62 : 0.38) * 100}%;top:50%`; o.append(m); o.classList.add('in', 'lunge'); S()?.sting?.(); navigator.vibrate?.([60, 30, 160]); later(300, () => { cut(); S()?.clack?.(); o.remove(); end(300); }); }); };
       every(150, () => { const x = px / innerWidth; if (Date.now() - moved < 200 && (side === 'left' ? x < 0.24 : x > 0.76)) back(); }); later(14000, back);
     },
     crack() {
       const el = layer('sc-crack', '<svg></svg>'), svg = el.firstChild; const cx = px, cy = py;
-      [0, 1500, 2050].forEach((at, k) => later(at, () => { let d = ''; const rays = 7 + k * 5; for (let i = 0; i < rays; i++) { let a = i / rays * 6.283 + rnd(-0.3, 0.3), x = cx, y = cy, seg = 3 + k * 2; d += `M${x} ${y}`; while (seg--) { a += rnd(-0.35, 0.35); const l = rnd(30, 90) * (1 + k * 0.7); x += Math.cos(a) * l; y += Math.sin(a) * l; d += `L${x} ${y}`; if (Math.random() < 0.4) d += `l${rnd(-40, 40)} ${rnd(-40, 40)}M${x} ${y}`; } } svg.insertAdjacentHTML('beforeend', `<path d="${d}"/>`); S()?.crunch(); S()?.thud(); navigator.vibrate?.(70); el.animate([{ transform: 'translate(7px,-5px)' }, { transform: 'none' }], 120); }));
-      end(24000);
+      [0, 1500, 2050].forEach((at, k) => later(at, () => { let d = ''; const rays = 7 + k * 5; for (let i = 0; i < rays; i++) { let a = i / rays * 6.283 + rnd(-0.3, 0.3), x = cx, y = cy, seg = 3 + k * 2; d += `M${x} ${y}`; while (seg--) { a += rnd(-0.35, 0.35); const l = rnd(30, 90) * (1 + k * 0.7); x += Math.cos(a) * l; y += Math.sin(a) * l; d += `L${x} ${y}`; if (Math.random() < 0.4) d += `l${rnd(-40, 40)} ${rnd(-40, 40)}M${x} ${y}`; } } svg.insertAdjacentHTML('beforeend', `<path d="${d}"/>`); S()?.shard(); S()?.thud(); navigator.vibrate?.(70); el.animate([{ transform: 'translate(7px,-5px)' }, { transform: 'none' }], 120); }));
+      soon(here()); const late = rnd(6500, 12000); later(late - 700, () => S()?.dip?.(2600, 0.02)); later(late, () => { S()?.shard(); S()?.thud(); strike(here(), { ms: 420 }); });
     },
     knock() { cut(); later(900, () => { S()?.knock(); navigator.vibrate?.([60, 550, 60, 550, 60]); }); later(3900, () => { S()?.knock(); }); later(6900, () => S()?.breath()); end(9000); },
     cursor() {
@@ -189,12 +204,12 @@
     },
     torch() {
       const x = any([0.12, 0.86]), y = rnd(0.25, 0.55), el = layer('sc-torch', '<i></i>'), dark = el.lastChild, z = Math.min(innerHeight * 0.66, innerWidth * 0.8), f = window.W13Face.live(null, here(), 'sc-lit', 520, z, z); f.c.style.cssText = `width:${z}px;height:${z}px;left:${x * innerWidth - z / 2}px;top:${y * innerHeight - z * 0.45}px`; el.prepend(f.c); cut(); let hit = 0;
-      every(33, off => { f.put({ zoom: 0.96, dim: 0.9 }); dark.style.background = `radial-gradient(circle ${innerWidth < 860 ? 92 : 135}px at ${px}px ${py}px,#0000 0,#000b 70%,#000 100%)`; if (Math.hypot(px - x * innerWidth, py - y * innerHeight) < 130) hit += 1; if (hit > 16) { off(); f.c.remove(); S()?.tap(); later(1700, () => S()?.breath()); end(3600); } }); end(17000);
+      every(33, off => { f.put({ zoom: 0.96, dim: 0.9 }); dark.style.background = `radial-gradient(circle ${innerWidth < 860 ? 92 : 135}px at ${px}px ${py}px,#0000 0,#000b 70%,#000 100%)`; if (Math.hypot(px - x * innerWidth, py - y * innerHeight) < 130) hit += 1; if (hit > 16) { off(); f.c.remove(); S()?.tap(); later(1700, () => S()?.breath()); later(2900, () => { dark.style.background = '#000'; S()?.clack?.(0.7); strike(here(), { quiet: 850 }); }); } }); later(16500, () => { if (hit <= 16) { dark.style.background = '#000'; S()?.clack?.(0.7); strike(here(), { quiet: 1100 }); } }); soon(here());
     },
     snow() {
-      const el = layer('sc-snow', `<img src="assets/full/${here()}_near.webp" alt=""><canvas width="240" height="135"></canvas>`), c = el.querySelector('canvas'), g = c.getContext('2d'); every(50, () => { const im = g.createImageData(240, 135); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 178; } g.putImageData(im, 0, 0); }); S()?.hiss?.(6); later(300, () => el.classList.add('in')); end(6400);
+      const el = layer('sc-snow', `<img src="assets/full/${here()}_near.webp" alt=""><canvas width="240" height="135"></canvas>`), c = el.querySelector('canvas'), g = c.getContext('2d'); every(50, () => { const im = g.createImageData(240, 135); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 178; } g.putImageData(im, 0, 0); }); S()?.hiss?.(4.9); soon(here()); later(300, () => el.classList.add('in')); later(5500, () => strike(here(), { ms: 260 }));
     },
-    loading() { cut(); const el = layer('sc-loading sc-block', '<div><i></i><p>載入中 0%</p></div>'), p = el.querySelector('p'); let v = 0; every(90, () => { if (v < 99) { v = Math.min(99, v + Math.ceil(Math.random() * 5)); p.textContent = `載入中 ${v}%`; } }); later(6200, () => { p.textContent = '載入中 98%'; }); later(7000, () => { p.textContent = '載入中 97%'; }); later(7900, () => S()?.knock()); end(9000); },
+    loading() { cut(); const el = layer('sc-loading sc-block', '<div><i></i><p>載入中 0%</p></div>'), p = el.querySelector('p'); let v = 0; every(90, () => { if (v < 99) { v = Math.min(99, v + Math.ceil(Math.random() * 5)); p.textContent = `載入中 ${v}%`; } }); later(6200, () => { p.textContent = '載入中 98%'; }); later(7000, () => { p.textContent = '載入中 97%'; }); later(7900, () => S()?.knock()); soon(here()); later(9900, () => S()?.dip?.(3200, 0.02)); later(10500, () => { v = 100; p.textContent = `載入中 ${v}%`; }); later(10780, () => strike(here())); },
     torn() { const p = fuse('torn'); if (!p) { stop(); return; } p.style.opacity = 0; [[0, 90], [240, 60], [420, 700]].forEach(([t, d], i) => { later(t, () => { p.style.opacity = 1; S()?.[i === 2 ? 'tear' : 'squelch'](2); }); later(t + d, () => { p.style.opacity = 0; }); }); end(1300); },
     fall() {
       const im = $('character-portrait-img'), st = $('character-stage'), id = st?.dataset.char, at = EYES[id]; if (!im || !at || st.classList.contains('hidden') || st.classList.contains('behind-cg') || im.src.includes('_corrupted')) { stop(); return; } const r = im.getBoundingClientRect(), z = Math.max(r.width * 0.036, 17), el = layer('sc-ball sc-dents sc-eyes'), pit = document.createElement('canvas'), c = pit.getContext('2d'); pit.width = innerWidth; pit.height = innerHeight; pit.className = 'goo'; S()?.tear(); S()?.squelch(3);
@@ -257,7 +272,7 @@ dents() {
     feet() {
       const el = layer('sc-feet'), n = 11, sx = -40, sy = rnd(0.2, 0.8) * innerHeight, a = Math.atan2(py - sy, px - sx); for (let i = 0; i < n; i++) later(i * 620, () => { const u = (i + 1) / n, s = i % 2 ? 1 : -1, x = sx + (px - sx) * u - Math.sin(a) * 26 * s, y = sy + (py - sy) * u + Math.cos(a) * 26 * s; el.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 50 100" style="left:${x}px;top:${y}px;transform:rotate(${a * 57.3 + 90}deg) scaleX(${s})"><path d="M26 34C42 36 40 58 34 70C38 88 30 98 21 96C10 94 12 80 15 70C6 52 10 34 26 34"/><circle cx="14" cy="26" r="5"/><circle cx="22" cy="20" r="5"/><circle cx="31" cy="19" r="5.500"/><circle cx="41" cy="22" r="7"/></svg>`); S()?.squelch(0.4); }); later(n * 620 + 900, () => S()?.breath()); end(n * 620 + 3200);
     },
-    zoomout() { const el = layer('sc-room', `<div class="mon"></div><img src="${face('akiba_mai')}" alt="">`); cut(); const st = $('gameplay-stage'), sb = st.getBoundingClientRect(); st.style.clipPath = `inset(${-sb.top}px ${sb.right - innerWidth}px ${sb.bottom - innerHeight + innerHeight * 0.06}px ${-sb.left}px)`; undo.push(() => { st.style.clipPath = ''; }); world().forEach(w => { const a = w.animate([{ transform: 'none' }, { transform: 'scale(.42) translateY(-22%)' }], { duration: 5200, easing: 'ease-in-out', fill: 'forwards' }); undo.push(() => a.cancel()); }); later(100, () => el.classList.add('in')); later(6600, () => S()?.step()); end(8000); },
+    zoomout() { const el = layer('sc-room', `<div class="mon"></div><img src="${face('akiba_mai')}" alt="">`); cut(); const st = $('gameplay-stage'), sb = st.getBoundingClientRect(); st.style.clipPath = `inset(${-sb.top}px ${sb.right - innerWidth}px ${sb.bottom - innerHeight + innerHeight * 0.06}px ${-sb.left}px)`; undo.push(() => { st.style.clipPath = ''; }); world().forEach(w => { const a = w.animate([{ transform: 'none' }, { transform: 'scale(.42) translateY(-22%)' }], { duration: 5200, easing: 'ease-in-out', fill: 'forwards' }); undo.push(() => a.cancel()); }); later(100, () => el.classList.add('in')); soon('akiba_mai'); [6400, 7050, 7550, 7900].forEach(ms => later(ms, () => S()?.step())); later(8300, () => { el.style.zIndex = 45; el.style.background = '#000'; el.replaceChildren(); S()?.clack?.(); strike('akiba_mai', { quiet: 900 }); }); },
     days() { cut(); const el = layer('sc-dark', '<p>第 1 天</p>'), p = el.firstChild; let n = 1; every(60, off => { n = Math.ceil(n * 1.045); p.textContent = `第 ${n} 天`; S()?.key(); if (n > 1190) { off(); p.textContent = '今天'; end(2600); } }); },
     slide() { const img = $('character-portrait-img'); if ($('character-stage').classList.contains('hidden')) return SC.knock(); const a = img.animate([{ transform: 'none' }, { transform: 'translateY(105vh) rotate(6deg)' }], { duration: 6500, easing: 'cubic-bezier(.7,0,.9,.6)', fill: 'forwards' }); undo.push(() => a.cancel()); later(6700, () => { S()?.thud(); navigator.vibrate?.(140); }); later(8600, () => S()?.drag()); end(11000); },
     teeth() { stop(); },
@@ -272,7 +287,7 @@ dents() {
     },
     selfie() {
       const el = layer('sc-selfie', '<b>3</b>'); ['2', '1'].forEach((c, i) => later(900 * (i + 1), () => { el.innerHTML = `<b>${c}</b>`; S()?.key(); })); S()?.key();
-      later(2700, () => { S()?.snip(); el.innerHTML = `<figure><img class="back" src="${face('akiba_mai')}" alt=""><img src="${portraitSrc('yura', 'face')}" alt=""><figcaption>跟前輩♡　${clock()}</figcaption></figure>`; }); later(5600, () => { el.querySelector('.back').classList.add('near'); }); later(8400, () => S()?.breath()); end(9600);
+      later(2700, () => { S()?.shutter(); el.innerHTML = `<figure><img class="back" src="${face('akiba_mai')}" alt=""><img src="${portraitSrc('yura', 'face')}" alt=""><figcaption>跟前輩♡　${clock()}</figcaption></figure>`; }); later(5600, () => { el.querySelector('.back').classList.add('near'); }); later(8000, () => S()?.breath()); later(9700, () => { S()?.shutter?.(); S()?.sting?.(); navigator.vibrate?.([60, 30, 160]); el.className = 'sc sc-near'; el.innerHTML = `<img class="h-near" src="${portraitSrc('yura', 'scare')}" alt="">`; }); new Image().src = portraitSrc('yura', 'scare'); later(10250, () => { cut(); S()?.clack?.(); el.replaceChildren(); }); end(10800);
     },
     record() {
       const el = layer('sc-record', '<i>●</i><ul></ul>'), ul = el.querySelector('ul'), rows = () => [`時間　${clock()}`, `這一幕停留　${Math.round((Date.now() - sceneAt) / 1000)} 秒`, `手的移動　${moves} 次`, `讀過的段落　${(getRead?.().size) || 0}`, `重來　${getGrudge().loads} 次`, touch.matches ? '姿勢　低頭，單手' : '姿勢　前傾', '呼吸　比剛才淺'];
@@ -287,7 +302,7 @@ dents() {
       undo.push(() => things.forEach(b => { b.style.visibility = ''; })); things.forEach((b, i) => later(900 + i * 900, () => { b.style.visibility = 'hidden'; p.textContent = said[Math.min(said.length - 1, Math.floor(i * 0.75))]; S()?.tap(); })); later(900 + things.length * 900, () => el.classList.add('dark')); end(4200 + things.length * 900);
     },
     joke() {
-      const [a, b] = any([['蒔蒔！為什麼病房的門，裡面沒有把手？', '因為沒有人要出來啊！'], ['蒔蒔！什麼東西越洗越髒？', '妳啊！'], ['蒔蒔！世界上最好笑的事是什麼？', '妳講過啦，警察都笑了！']]); const el = layer('sc-joke', `<p>${a}</p>`), p = el.firstChild; later(3000, () => { p.textContent = b; S()?.snip(); }); later(4300, () => { p.textContent = ''; every(150, () => { if (p.textContent.length < 150) { p.textContent += '哈'; if (p.textContent.length % 4 === 0) S()?.snip(); } }); }); later(10500, () => { cut(); el.innerHTML = '<p>……蒔蒔怎麼不笑？</p>'; }); end(13000);
+      const [a, b] = any([['蒔蒔！為什麼病房的門，裡面沒有把手？', '因為沒有人要出來啊！'], ['蒔蒔！什麼東西越洗越髒？', '妳啊！'], ['蒔蒔！世界上最好笑的事是什麼？', '妳講過啦，警察都笑了！']]); const el = layer('sc-joke', `<p>${a}</p>`), p = el.firstChild; later(3000, () => { p.textContent = b; S()?.clack(); }); later(4300, () => { p.textContent = ''; every(150, () => { if (p.textContent.length < 150) { p.textContent += '哈'; if (p.textContent.length % 4 === 0) S()?.tooth(0.7); } }); }); later(10500, () => { cut(); el.innerHTML = '<p>……蒔蒔怎麼不笑？</p>'; }); end(13000);
     },
     sort() {
       const el = layer('sc-sort'), list = [['character-stage', '不要'], ['scene-bg', '不要'], ['choices-container', '不要'], ['text-container', '留著觀察']].map(([id, tag]) => [document.getElementById(id), tag]).filter(([n]) => n && n.offsetParent !== null && n.getBoundingClientRect().height > 20); undo.push(() => list.forEach(([n]) => { n.style.opacity = ''; n.style.transition = ''; }));
@@ -300,7 +315,7 @@ dents() {
     },
     home() {
       cut(); const el = layer('sc-home', '<p></p>'), p = el.firstChild; later(60, () => el.classList.add('in')); [659, 784, 880, 784].forEach((f, i) => later(500 + i * 420, () => S()?.note(f, 1, 0.12))); ['「小蒔，我們回來了喔。」', '「妳看，燈都開著。湯還是熱的。」', '「伯父也在等妳。快叫人。」'].forEach((t, i) => later(1500 + i * 2300, () => { p.textContent = t; }));
-      later(8600, () => { p.textContent = ''; }); later(9500, () => { S()?.thud(); S()?.crunch(); navigator.vibrate?.(160); el.animate([{ transform: 'translateY(14px)' }, { transform: 'none' }], 130); }); later(10500, () => { p.textContent = '「……他今天只是比較累。」'; }); end(13200);
+      later(8600, () => { p.textContent = ''; }); later(9500, () => { S()?.thud(); S()?.shard(); navigator.vibrate?.(160); el.animate([{ transform: 'translateY(14px)' }, { transform: 'none' }], 130); }); later(10500, () => { p.textContent = '「……他今天只是比較累。」'; }); end(13200);
     },
     price() {
       const el = layer('sc-price'), mins = Math.max(1, Math.round(performance.now() / 60000)), put = (x, y, s) => { el.insertAdjacentHTML('beforeend', `<b style="left:${x}px;top:${y}px">${s}</b>`); S()?.key(); }; const st = $('character-stage').getBoundingClientRect(), tx = $('text-container').getBoundingClientRect();
@@ -314,11 +329,11 @@ dents() {
     counter() {
       cut(); const el = layer('sc-counter sc-block', '<div class="cam"><img src="arg/assets/img/real/desk.webp" alt=""><canvas class="who"></canvas></div><canvas class="heads"></canvas><i class="tun"></i><div class="back"></div><div class="led">目前叫號　<b>0412</b></div><section><p class="talk"></p><div class="ans"></div></section><small class="ticket">您的號碼　<b>0413</b></small>'), led = el.querySelector('.led b'), mine = el.querySelector('.ticket b'), talk = el.querySelector('.talk'), ans = el.querySelector('.ans'), heads = el.querySelector('.heads'); const air = window.W13Rot?.room(el, () => at, () => over); let at = -1, over = false;
       const Q = [['「正本咧？」', ['這就是正本', '有，在這裡']], ['「要影本啦。正本給我幹嘛。」', ['我去印', '剛剛說要正本']], ['「妳是哪裡被怎樣？大聲一點，後面聽不到。」', ['……', '（說出來）']], ['「下藥強暴，不是妳情我願的嗎？」', ['不是', '……']], ['「妳是不是在裝可憐啊？」', ['我沒有', '……']], ['「妳看起來很正常啊，為什麼要辦身障手冊？智力測驗也沒問題啊？」', ['我有診斷書', '……']], ['「沒在大醫院看半年不能申請。申請還要至少四個月。」', ['我現在就沒有錢了', '好']], ['「精神家暴難以舉證。妳父母收入算高吧？名下還有房子，不可能辦低收入戶啦。」', ['那是他們的錢', '我想離開那裡']], ['「妳為什麼要去騙人民的納稅錢？好好賺錢很難嗎？」', ['我沒有騙', '對不起']], ['「好手好腳的，憑什麼要養妳？」', ['……', '謝謝']]];
-      const next = () => { if (over) return; at += 1; if (at >= Q.length) { over = true; ans.innerHTML = ''; talk.textContent = ''; later(500, () => { el.insertAdjacentHTML('beforeend', '<strong class="stamp">退件</strong>'); air?.stamp(); S()?.stamp?.(); navigator.vibrate?.(130); }); later(2900, () => { led.textContent = '0414'; S()?.queue?.(); talk.textContent = '「別再動那些沒用的心思了。下一位。」'; }); end(6400); return; } talk.textContent = Q[at][0]; talk.classList.toggle('sd', at === 3); if (at === 2) { heads.classList.add('turn'); S()?.drag(); } if (at) air?.back(); ans.innerHTML = ''; Q[at][1].forEach(a => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a; b.onclick = () => { S()?.key(); next(); }; ans.appendChild(b); }); const my = at; later(6500, () => { if (at === my) next(); }); };
+      const next = () => { if (over) return; at += 1; if (at >= Q.length) { over = true; ans.innerHTML = ''; talk.textContent = ''; later(500, () => { el.insertAdjacentHTML('beforeend', '<strong class="stamp">退件</strong>'); air?.stamp(); S()?.stamp?.(); navigator.vibrate?.(130); }); later(2900, () => { led.textContent = '0414'; S()?.queue?.(); talk.textContent = '「別再動那些沒用的心思了。下一位。」'; }); end(6400); return; } talk.textContent = Q[at][0]; talk.classList.toggle('sd', at === 3); if (at === 2) { heads.classList.add('turn'); S()?.rub(1.3); } if (at) air?.back(); ans.innerHTML = ''; Q[at][1].forEach(a => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a; b.onclick = () => { S()?.key(); next(); }; ans.appendChild(b); }); const my = at; later(6500, () => { if (at === my) next(); }); };
       later(1900, () => { led.textContent = '0414'; S()?.queue?.(); }); later(3000, () => { talk.textContent = '「過號了，重抽。」'; }); later(4700, () => { mine.textContent = '0587'; S()?.key(); }); [0, 1, 2, 3, 4, 5].forEach(i => later(5300 + i * 170, () => { led.textContent = ['0419', '0436', '0471', '0522', '0560', '0587'][i]; S()?.key(); })); later(6700, next);
     },
     cutaway() {
-      const el = layer('sc-photo sc-cutaway', `<img src="arg/assets/img/observation/${any(['ward13-corridor-2016.webp', 'ward13-procedure-2016.webp', 'ward13-night-round-2016.webp'])}" alt="">`); cut(); S()?.hum?.(); later(1500, () => { el.querySelector('img').style.transform = 'scale(1.5)'; S()?.key(); }); end(1900);
+      const el = layer('sc-photo sc-cutaway', `<img src="arg/assets/img/observation/${any(['ward13-corridor-2016.webp', 'ward13-procedure-2016.webp', 'ward13-night-round-2016.webp'])}" alt="">`); cut(); S()?.tube?.(); later(1500, () => { el.querySelector('img').style.transform = 'scale(1.5)'; S()?.key(); }); end(1900);
     },
     again() {
       const ps = [...document.querySelectorAll('#current-text p')], p = ps[ps.length - 1]; if (!p || p.textContent.length < 8) return stop(); const added = []; undo.push(() => added.forEach(n => n.remove()));
@@ -326,7 +341,7 @@ dents() {
     },
     same(word = '都一樣') { const list = [...document.querySelectorAll('#choices-container .choice-btn')]; if (!list.length) return stop(); const was = list.map(b => b.innerHTML); undo.push(() => list.forEach((b, i) => { b.innerHTML = was[i]; })); list.forEach((b, i) => later(300 + i * 380, () => { b.textContent = word; S()?.key(); })); end(4200); },
     smile() {
-      const el = layer('sc-smile'); const put = (x, y, i, n) => later(200 + i * 46, () => { const s = document.createElement('b'); s.textContent = '笑啊'; s.style.cssText = `left:${x}%;top:${y}%`; el.appendChild(s); if (i % 5 === 0) S()?.snip(); if (i === n - 1) { later(900, () => { el.classList.add('wide'); S()?.tear(); }); later(3300, () => { el.innerHTML = '<p>露出笑容啊。</p>'; cut(); }); end(5600); } });
+      const el = layer('sc-smile'); const put = (x, y, i, n) => later(200 + i * 46, () => { const s = document.createElement('b'); s.textContent = '笑啊'; s.style.cssText = `left:${x}%;top:${y}%`; el.appendChild(s); if (i % 5 === 0) S()?.scratch(); if (i === n - 1) { later(900, () => { el.classList.add('wide'); S()?.tear(); }); later(3300, () => { el.innerHTML = '<p>露出笑容啊。</p>'; cut(); }); end(5600); } });
       const pts = [], flat = innerWidth < 860 ? 0.5 : 1; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; pts.push([30 + Math.cos(a) * 5, 28 + Math.sin(a) * 7]); } for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; pts.push([66 + Math.cos(a) * 5, 28 + Math.sin(a) * 7]); } for (let i = 0; i < 26; i++) { const u = i / 25; pts.push([12 + u * 72, (flat < 1 ? 46 : 52) + Math.sin(u * 3.1416) * 32 * flat]); } pts.forEach(([x, y], i) => put(x, y, i, pts.length));
     }
   };
@@ -343,7 +358,7 @@ dents() {
   let sceneAt = Date.now(), moves = 0; addEventListener('pointermove', () => { moves += 1; }, { passive: true });
   const recent = () => { try { return JSON.parse(localStorage.getItem('ward13_scares') || '[]'); } catch { return []; } };
   function room() { const box = ['nameplate', 'text-container'].map(id => document.getElementById(id)?.getBoundingClientRect()).filter(r => r?.height).map(r => r.top); return { side: innerWidth >= 860 || innerWidth > innerHeight, right: document.querySelector('.story-column')?.getBoundingClientRect().right || 0, top: Math.min(innerHeight, ...box) }; }
-  function run(id, args = []) { if (!SC[id]) return; if (calm.matches && MOVES.has(id)) id = 'dark', args = []; stop(); busy = true; document.getElementById('interface-haunt')?.classList.remove('visible'); localStorage.setItem('ward13_scares', JSON.stringify([...recent(), id].slice(-12))); mark(id); if (!calm.matches) pace(); SC[id](...args); }
+  function run(id, args = []) { if (!SC[id]) return; if (calm.matches && MOVES.has(id)) id = 'dark', args = []; stop(); busy = true; was = id; if (CREEP.includes(id)) soon(here()); document.getElementById('interface-haunt')?.classList.remove('visible'); localStorage.setItem('ward13_scares', JSON.stringify([...recent(), id].slice(-12))); mark(id); if (!calm.matches) pace(); SC[id](...args); }
   const blocked = () => !G().classList.contains('active') || document.hidden || !logOverlay.classList.contains('hidden') || document.querySelector('.interlude, .face-scare, .word-scare, .sc, .ping');
   function whenStill(nodeId, fn, least = 1300) { const from = Date.now(), r = Math.random(), need = r < 0.35 ? rnd(60, 260) : r < 0.75 ? rnd(500, 1700) : rnd(1800, 3000); let quiet = 0; every(150, off => { if (gameState.currentNode !== nodeId) { off(); return; } quiet = isTyping || blocked() ? 0 : quiet + 150; if (Date.now() - from > least && quiet >= need) { off(); fn(); } }); }
   function surprise(nodeId) { const used = recent(), mine = (HERS[$('character-stage')?.dataset.char] || []).filter(id => !used.includes(id)); if (Math.random() < 0.45) { gross(nodeId); return; } if (mine.length && Math.random() < 0.65) { whenStill(nodeId, () => run(any(mine)), rnd(2500, 8000)); return; } const pool = [...POOL, ...(PICTURES.some(p => p.at === '*') ? ['picture'] : [])].filter(id => !used.includes(id)); whenStill(nodeId, () => run(any(pool.length ? pool : POOL)), rnd(2500, 9000)); }
@@ -416,6 +431,13 @@ dents() {
     if (isTyping || busy || Date.now() < quietUntil || document.querySelector('.ping, .word-scare, .face-scare, .interlude')) return false;
     quietUntil = Date.now() + ({ 'phase-1': 30000, 'phase-2': 15000, 'phase-4': 40000 }[phase] || 20000); return true;
   }
+
+  // 鬆一口氣，按下一句的那一下
+  const relief = e => {
+    if (!eased) return; const ago = Date.now() - eased; if (ago < 900) return; eased = 0; if ((gameState.history?.length || 0) < 3) once = false; if (once || calm.matches || ago > 12000 || Math.random() > 0.5 || !G().classList.contains('active') || e.target.closest?.('.ui-controls,.modal,.panel') || cornerQuiet()) return;
+    once = true; const go = () => { if (busy || !G().classList.contains('active') || cornerQuiet() || document.querySelector('.sc,.face-scare,.interlude,.timed,.word-scare')) return; busy = true; strike(here(), { ms: 240, black: 260 }); }; setTimeout(go, 170);
+  };
+  addEventListener('pointerdown', relief, { capture: true, passive: true }); addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') relief(e); }, true);
 
   const COPY = ['妳要把這句話拿去給誰看？', '不要傳出去。拜託。', '（她把紙壓住了）'];
   document.addEventListener('copy', e => { if (!G().classList.contains('active') || !isArchivePolluted()) return; mark('o:copy'); e.preventDefault(); e.clipboardData.setData('text/plain', any(COPY)); });

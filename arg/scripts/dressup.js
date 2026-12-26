@@ -37,7 +37,7 @@
     let pile = document.querySelector('.pile'); if (!pile) { pile = document.createElement('div'); pile.className = 'pile'; $('stage').appendChild(pile); } pile.innerHTML = INSIDE.map(t => `<span>${t}</span>`).join(''); say('空了。現在什麼都穿得下了。'); draw(); closet();
   }
   function photo(text, cap, last, back) {
-    busy = true; clearInterval(song); const el = document.createElement('div'); el.className = 'photo'; el.innerHTML = `<figure>${doll()}<figcaption>${cap}</figcaption></figure><div></div>`; document.body.appendChild(el); S()?.snip(); localStorage.setItem('ward13_dress', String(Math.min(play, 3))); const row = el.lastChild;
+    busy = true; clearInterval(song); const el = document.createElement('div'); el.className = 'photo'; el.innerHTML = `<figure>${doll()}<figcaption>${cap}</figcaption></figure><div></div>`; document.body.appendChild(el); (S()?.shutter || S()?.snip)?.(); localStorage.setItem('ward13_dress', String(Math.min(play, 3))); const row = el.lastChild;
     if (last) setTimeout(() => location.replace('kids.html'), 13000); else { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = () => location.reload(); row.appendChild(b); if (back) row.insertAdjacentHTML('beforeend', '<a href="kids.html">回候診區</a>'); b.focus(); }
   }
   const held = () => { $('game').querySelector('header').inert = true; document.body.classList.add('held'); };

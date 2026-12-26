@@ -46,18 +46,18 @@
     const real = matchMedia('(prefers-reduced-motion: reduce)').matches, alive = () => box.isConnected, L = lines(stage, seen), calm = real; more.type = 'button'; more.textContent = '繼續'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '黑板');
     if (stage !== 'wall') KEYS.filter(k => k !== 'rinbaku' || stage !== 'open').forEach(k => {
       const b = el('button', 'bd-who', svg(MARK[k])); b.type = 'button'; b.dataset.who = k; b.append(write(k, D.name[k], 'bd-name')); if (seen.includes(k) && !['open'].includes(stage)) b.classList.add('met');
-      b.onclick = e => { e.stopPropagation(); b.querySelector('.bd-face')?.remove(); const f = el('img', 'bd-face'); f.alt = ''; f.src = portraitSrc(k, 'face'); b.append(f); S()?.scratch?.(); setTimeout(() => f.remove(), 1700); }; roll.append(b);
+      b.onclick = e => { e.stopPropagation(); b.querySelector('.bd-face')?.remove(); const f = el('img', 'bd-face'); f.alt = ''; f.src = portraitSrc(k, 'face'); b.append(f); S()?.chalk?.(); setTimeout(() => f.remove(), 1700); }; roll.append(b);
     });
     if (!['open', 'fire', 'wall'].includes(stage) && seen.length) { const g = el('div', 'bd-gifts'); seen.forEach((k, i) => { const x = el('span', 'bd-gift', svg(GIFT[k])); x.dataset.who = k; x.style.rotate = `${[-5, 4, -2][i]}deg`; g.append(x); }); roll.append(g); }
     if (stage === 'open' && !view) { const old = get().met || []; if (old.length) { const g = el('div', 'bd-gifts bd-ghost'); old.forEach(k => g.append(el('span', 'bd-gift', svg(GIFT[k])))); roll.append(g); } }
     L.forEach(l => body.append(say(l))); slab.append(roll, body); box.append(slab, tray, more); (gameplayScreen.classList.contains('active') && !view ? gameplayScreen : document.body).append(box);
     // 寫不下就寫小一點
     const fit = () => { if (!box.isConnected) return; for (const x of [1.3, 1.2, 1.1, 1, .94, .88, .82, .76, .7, .64, .58, .52, .46]) { body.style.fontSize = `${x}em`; if (slab.scrollHeight <= slab.clientHeight + 1 && body.scrollWidth <= body.clientWidth + 1) break; } }; fit(); const turned = () => { if (box.isConnected) fit(); else removeEventListener('resize', turned); }; addEventListener('resize', turned);
-    let quick = calm, ended = false; const nap = async ms => { const end = Date.now() + ms; while (!quick && alive() && Date.now() < end) await wait(40); }, rows = [...body.children], on = (e, d = 700) => { e.style.setProperty('--d', `${d}ms`); e.classList.add('on'); if (!quick) S()?.scratch?.(); };
+    let quick = calm, ended = false; const nap = async ms => { const end = Date.now() + ms; while (!quick && alive() && Date.now() < end) await wait(40); }, rows = [...body.children], on = (e, d = 700) => { e.style.setProperty('--d', `${d}ms`); e.classList.add('on'); if (!quick) S()?.chalk?.(); };
     const finish = () => { if (ended || !alive()) return; ended = true; box.classList.add('ready'); more.focus({ preventScroll: true }); };
     (async () => {
       await nap(450);
-      if (stage === 'one') { const cut = say(D.open[4], 'on'); cut.style.position = 'absolute'; cut.style.zIndex = 2; rows[0]?.before(cut); await nap(700); cut.classList.add('wiped'); S()?.hiss?.(1); await nap(900); cut.remove(); }
+      if (stage === 'one') { const cut = say(D.open[4], 'on'); cut.style.position = 'absolute'; cut.style.zIndex = 2; rows[0]?.before(cut); await nap(700); cut.classList.add('wiped'); S()?.rub?.(); await nap(900); cut.remove(); }
       if (stage === 'fire') {
         const n = innerWidth < 700 ? 27 : 40; for (let i = 0; i < n && alive(); i++) { const w = write('', D.sorry, 'bd-sorry'); w.dataset.who = KEYS[i % 8]; body.append(w); if (slab.scrollHeight > slab.clientHeight + 1) { w.remove(); break; } on(w, 160); await nap(Math.max(40, 230 - i * 9)); }
         await nap(500); box.classList.add('same'); S()?.cut?.(); await nap(1300); const f = say(['zetsu', D.fire], 'bd-big'); slab.append(f); on(f, 900); S()?.thud?.(); await nap(1100); finish(); return;
@@ -69,7 +69,7 @@
       if (stage === 'cold') await nap(900);
       for (const r of rows) { if (!alive()) return; on(r, Math.min(1500, 350 + r.textContent.length * 22)); await nap(Math.min(1300, 420 + r.textContent.length * 14)); }
       if (stage === 'red') {
-        await nap(700); box.classList.add('turn'); S()?.thud?.(); await nap(900); for (const r of rows) { if (!alive()) return; r.classList.add('wiped'); if (!quick) S()?.hiss?.(1); await nap(420); } await nap(700); rows.forEach(r => r.remove());
+        await nap(700); box.classList.add('turn'); S()?.thud?.(); await nap(900); for (const r of rows) { if (!alive()) return; r.classList.add('wiped'); if (!quick) S()?.rub?.(); await nap(420); } await nap(700); rows.forEach(r => r.remove());
         for (const t of D.nobody) { const w = say(['', t], 'bd-nobody'); body.append(w); fit(); on(w, 1300); await nap(1500); }
       }
       finish();
