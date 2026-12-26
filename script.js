@@ -534,7 +534,7 @@ function updateSceneCG(nodeId, cued) {
 }
 function inferNodeSpeaker(nodeId, node) {
     const who = whoIsHere(nodeId, node);
-    return { id: who.id, mood: who.id === 'akiba_mai' ? 'surface' : SCENE_MOODS[nodeId] || 'surface' };
+    return { id: who.id, mood: who.id === 'akiba_mai' ? 'surface' : SCENE_MOODS[nodeId.replace(/^(aside_[a-z]+)_\d$/, '$1')] || 'surface' };
 }
 function whoIsHere(nodeId, node) {
     if (node?.speaker) return { id: node.speaker, mood: 'surface' };
@@ -1769,7 +1769,7 @@ function composeNodeText(nodeId, node) {
     gameState.pendingEcho = '';
     const delayedConsequence = buildDelayedConsequence(nodeId);
     const argNote = [buildLoopNote(nodeId), buildArgLinkNote(nodeId), buildMemoryNote(nodeId)].filter(Boolean).join('\n\n');
-    return [echo ? `<span class='choice-echo'>${echo}</span>` : '', coverLines(nodeId === 'p2_1' && gameState.history.some(h => h.node === 'aside_rinbaku') ? node.text.replace(/(<span class='ask'>)[^<]*/, '$1「……我可以陪妳去嗎？」結衣輕聲問。她站得比平常遠一步。') : nodeId === 'end_zetsu_method' && getUnlockedEndings().end_zetsu ? node.text.replace(/(<span class='five'>)[^<]*/, '$1「我說我不要！！！！」') : nodeId === 'end_zetsu_method' ? node.text.replace(/(<span class='five'>)[^<]*/, (m, a) => `${a}「${'　'.repeat(5)}${'！'.repeat(4)}」`) : getUnlockedEndings().end_roro ? node.text : node.text.replace(/(<span class='hush'>)([^<]*)/g, (m, a, t) => `${a}「${'　'.repeat(Math.min(16, Math.max(8, t.length - 2)))}」`)),
+    return [echo ? `<span class='choice-echo'>${echo}</span>` : '', coverLines(nodeId === 'p2_1' && gameState.history.some(h => /^aside_rinbaku/.test(h.node)) ? node.text.replace(/(<span class='ask'>)[^<]*/, '$1「……我可以陪妳去嗎？」結衣輕聲問。她站得比平常遠一步。') : nodeId === 'end_zetsu_method' && getUnlockedEndings().end_zetsu ? node.text.replace(/(<span class='five'>)[^<]*/, '$1「我說我不要！！！！」') : nodeId === 'end_zetsu_method' ? node.text.replace(/(<span class='five'>)[^<]*/, (m, a) => `${a}「${'　'.repeat(5)}${'！'.repeat(4)}」`) : getUnlockedEndings().end_roro ? node.text : node.text.replace(/(<span class='hush'>)([^<]*)/g, (m, a, t) => `${a}「${'　'.repeat(Math.min(16, Math.max(8, t.length - 2)))}」`)),
         delayedConsequence ? `<span class='choice-echo'>${delayedConsequence}</span>` : '',
         nodeId === 'p4_linen' && !getGrudge().loads ? speakOut() : nodeId === 'p4_linen' ? `<span class='grudge'>妳換了一個選。我知道，我也換過。\n現在知道我的感受了吧？</span>` : '',
         argNote].filter(Boolean).join('\n\n');

@@ -4941,6 +4941,33 @@ The Canary`,
         mood: "surface",
         next: "p1_3",
     },
+
+    aside_mizore_2: {
+        text: `和歌把嘴角往上調了一點。
+「……這樣，有比較像嗎？」`,
+        phase: "phase-1",
+        speaker: "mizore",
+        mood: "surface",
+        next: "p1_3",
+    },
+
+    aside_mizore_3: {
+        text: `她站好了。
+後來我再回頭，她還站在那裡，連頭髮都沒有動。`,
+        phase: "phase-1",
+        speaker: "mizore",
+        mood: "surface",
+        next: "p1_3",
+    },
+
+    aside_mizore_4: {
+        text: `和歌把鞋子和襪子脫下來，整整齊齊地，放進垃圾桶。
+「這樣，就走不了了喔。」`,
+        phase: "phase-1",
+        speaker: "mizore",
+        mood: "surface",
+        next: "p1_3",
+    },
     aside_yura: {
         text: `珠希還在笑。
 她用袖子擦口紅，擦了好久，擦到嘴唇破皮。
@@ -4962,6 +4989,34 @@ The Canary`,
         mood: "surface",
         next: "p2_2",
     },
+
+    aside_yura_2: {
+        text: `珠希抿著嘴，滑著相簿，一張一張刪。
+刪到最後一張，是我們的合照。
+她把手機蓋起來，放進口袋。`,
+        phase: "phase-2",
+        speaker: "yura",
+        mood: "surface",
+        next: "p2_2",
+    },
+
+    aside_yura_3: {
+        text: `「……那珠希排第幾？」
+她真的在等我回答。`,
+        phase: "phase-2",
+        speaker: "yura",
+        mood: "surface",
+        next: "p2_2",
+    },
+
+    aside_yura_4: {
+        text: `她用兩隻手把嘴巴摀起來，眼睛還是笑得彎彎的。
+從那天起，她連走路都沒有聲音了。`,
+        phase: "phase-2",
+        speaker: "yura",
+        mood: "surface",
+        next: "p2_2",
+    },
     aside_roro: {
         text: `板子停了好久。
 〔已刪除。〕
@@ -4976,6 +5031,35 @@ The Canary`,
 紅點沒有亮。
 這是第一次，沒有人在看我。
 ……好可怕。`,
+        phase: "phase-3",
+        speaker: "roro",
+        mood: "surface",
+        next: "p3_4",
+    },
+
+    aside_roro_2: {
+        text: `〔搜尋中。〕
+〔搜尋中。〕
+〔搜尋中。〕
+紅點閃了一整晚。`,
+        phase: "phase-3",
+        speaker: "roro",
+        mood: "surface",
+        next: "p3_4",
+    },
+
+    aside_roro_3: {
+        text: `〔了解。已關閉。〕
+她的手，還是抓著自己的袖子。`,
+        phase: "phase-3",
+        speaker: "roro",
+        mood: "surface",
+        next: "p3_4",
+    },
+
+    aside_roro_4: {
+        text: `後來她再也沒有問過。
+板子上，只剩下時間。`,
         phase: "phase-3",
         speaker: "roro",
         mood: "surface",
@@ -5001,6 +5085,34 @@ The Canary`,
         mood: "surface",
         next: "p3_2",
     },
+
+    aside_zetsu_2: {
+        text: `花火比了一個讚。
+她張開嘴，裡面是黑的。`,
+        phase: "phase-3",
+        speaker: "zetsu",
+        mood: "surface",
+        next: "p3_2",
+    },
+
+    aside_zetsu_3: {
+        text: `「……可是，妳有舉手啊。」她小聲說。
+我抬頭看。我的手真的舉著。
+舉著，要打她。`,
+        phase: "phase-3",
+        speaker: "zetsu",
+        mood: "surface",
+        next: "p3_2",
+    },
+
+    aside_zetsu_4: {
+        text: `她真的喊了。喊了三次。
+走廊上的門，一扇一扇關起來。`,
+        phase: "phase-3",
+        speaker: "zetsu",
+        mood: "surface",
+        next: "p3_2",
+    },
     aside_ekuro: {
         text: `小春搖著我的手，停了一拍。
 「……那，媽媽再努力一點，好不好？」
@@ -5013,6 +5125,35 @@ The Canary`,
 
 她又開始搖了。搖得比剛才更輕，更小心。
 我最討厭她這樣。`,
+        phase: "phase-4",
+        speaker: "ekuro",
+        mood: "surface",
+        next: "p4_1",
+    },
+
+    aside_ekuro_2: {
+        text: `小春低頭看看自己，把針織衫往下拉。
+「……那，媽媽不要吃了。」`,
+        phase: "phase-4",
+        speaker: "ekuro",
+        mood: "surface",
+        next: "p4_1",
+    },
+
+    aside_ekuro_3: {
+        text: `「沒關係呀。」她把便當盒一個一個疊好。
+「吐掉以前，有吃進去過嘛。」`,
+        phase: "phase-4",
+        speaker: "ekuro",
+        mood: "surface",
+        next: "p4_1",
+    },
+
+    aside_ekuro_4: {
+        text: `她還在搖。
+搖籃曲唱錯了一個字，她從頭唱。
+又錯了。
+又從頭。`,
         phase: "phase-4",
         speaker: "ekuro",
         mood: "surface",
@@ -5032,6 +5173,33 @@ The Canary`,
 
 剩最後一盞燈的時候，她不講了。
 她只是看著我，笑著，眼淚一直掉。`,
+        phase: "phase-2",
+        speaker: "mahiru",
+        mood: "surface",
+        next: "p2_4",
+    },
+
+    aside_mahiru_2: {
+        text: `她真的閉嘴了。
+然後用兩根手指，把自己的嘴角往上推著。`,
+        phase: "phase-2",
+        speaker: "mahiru",
+        mood: "surface",
+        next: "p2_4",
+    },
+
+    aside_mahiru_3: {
+        text: `「有啊！」她答得好快。
+「想過啊。每天。」`,
+        phase: "phase-2",
+        speaker: "mahiru",
+        mood: "surface",
+        next: "p2_4",
+    },
+
+    aside_mahiru_4: {
+        text: `琥珀笑得比平常還大聲，笑到站不住，蹲下來，還在笑。
+地板上，一滴，一滴。`,
         phase: "phase-2",
         speaker: "mahiru",
         mood: "surface",
@@ -5059,6 +5227,35 @@ The Canary`,
         mood: "surface",
         next: "p4_3",
     },
+
+    aside_sai_2: {
+        text: `「好。」她說。
+她走出去，在門外站了一整晚。
+因為她找不到別的地方可以去。`,
+        phase: "phase-4",
+        speaker: "sai",
+        mood: "surface",
+        next: "p4_3",
+    },
+
+    aside_sai_3: {
+        text: `仁那想了很久。
+「小貓呀。」她說。
+「……小貓，還活著吧？」`,
+        phase: "phase-4",
+        speaker: "sai",
+        mood: "surface",
+        next: "p4_3",
+    },
+
+    aside_sai_4: {
+        text: `水聲一直沒有停。
+她回來的時候，手套戴了三層，站得遠遠的。`,
+        phase: "phase-4",
+        speaker: "sai",
+        mood: "surface",
+        next: "p4_3",
+    },
     aside_yoi: {
         text: `「好呀。」依織說。
 她永遠都說好。
@@ -5075,6 +5272,34 @@ The Canary`,
 
 我一直搖她，搖她，搖她。
 「……嗯？」她睜開一隻眼睛。「還要嗎？」`,
+        phase: "phase-2",
+        speaker: "yoi",
+        mood: "surface",
+        next: "p3_rehearsal",
+    },
+
+    aside_yoi_2: {
+        text: `「嗯～」她閉上眼睛。
+過了一下，又睜開一點點。
+「……要睡多久，才算有用呀？」`,
+        phase: "phase-2",
+        speaker: "yoi",
+        mood: "surface",
+        next: "p3_rehearsal",
+    },
+
+    aside_yoi_3: {
+        text: `依織抱著枕頭走了。
+走廊的椅子上，多了一團棉被。`,
+        phase: "phase-2",
+        speaker: "yoi",
+        mood: "surface",
+        next: "p3_rehearsal",
+    },
+
+    aside_yoi_4: {
+        text: `「依織知道喔。」她沒有睜開眼睛。
+「那天晚上，依織也醒著。」`,
         phase: "phase-2",
         speaker: "yoi",
         mood: "surface",
@@ -5099,6 +5324,34 @@ The Canary`,
         mood: "surface",
         next: "p3_3",
     },
+
+    aside_hina_2: {
+        text: `瑠璃把戒指、耳環、項鍊，一樣一樣放在桌上。
+最後她把手翻過來給我看。
+「……沒有了呢。」`,
+        phase: "phase-3",
+        speaker: "hina",
+        mood: "surface",
+        next: "p3_3",
+    },
+
+    aside_hina_3: {
+        text: `她真的開了一張帳單。
+金額那一格，寫著我的名字。`,
+        phase: "phase-3",
+        speaker: "hina",
+        mood: "surface",
+        next: "p3_3",
+    },
+
+    aside_hina_4: {
+        text: `「我知道啊。」她笑著，招手叫人來結帳。
+「所以我每一次，都付得很好看。」`,
+        phase: "phase-3",
+        speaker: "hina",
+        mood: "surface",
+        next: "p3_3",
+    },
     aside_rinbaku: {
         text: `結衣張開嘴巴，又閉起來。
 她想笑，沒有笑成功。
@@ -5112,6 +5365,34 @@ The Canary`,
 
 說得好熟練。
 跟我以前，一模一樣。`,
+        phase: "phase-1",
+        speaker: "rinbaku",
+        mood: "surface",
+        next: "p2_1",
+    },
+
+    aside_rinbaku_2: {
+        text: `結衣點點頭。「……嗯。」
+她把切好的蘋果推過來。
+「那，可憐的人切的蘋果，妳可以吃一口嗎？」`,
+        phase: "phase-1",
+        speaker: "rinbaku",
+        mood: "surface",
+        next: "p2_1",
+    },
+
+    aside_rinbaku_3: {
+        text: `「……最？」結衣看了看四周。
+「小蒔，還有誰在這裡嗎？」`,
+        phase: "phase-1",
+        speaker: "rinbaku",
+        mood: "surface",
+        next: "p2_1",
+    },
+
+    aside_rinbaku_4: {
+        text: `「……『放過』？我只是在照顧小蒔而已呀。」她說。
+她每天都這樣說。`,
         phase: "phase-1",
         speaker: "rinbaku",
         mood: "surface",

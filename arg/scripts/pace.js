@@ -62,7 +62,7 @@
 
   const once = k => { const key = 'ward13_keys', v = (localStorage.getItem(key) || '').split(','); if (v.includes(k)) return false; localStorage.setItem(key, [...v, k].filter(Boolean).join(',')); return true; };
   const kept = () => { try { return JSON.parse(localStorage.getItem('ward13_aside') || '{}'); } catch { return {}; } };
-  document.getElementById('btn-save')?.addEventListener('click', () => { if (kept().roro && !gameState.history.some(h => h.node === 'aside_roro') && once('save')) showSlip('〔已存檔。包含那句話。〕'); });
+  document.getElementById('btn-save')?.addEventListener('click', () => { if (kept().roro && !gameState.history.some(h => /^aside_roro/.test(h.node)) && once('save')) showSlip('〔已存檔。包含那句話。〕'); });
   document.getElementById('btn-auto')?.addEventListener('click', () => { if (autoPlay && getUnlockedEndings().end_yoi && once('auto')) speakFromMemory('end_yoi', '終於不用你按了呀～', 700); });
   document.getElementById('btn-menu')?.addEventListener('click', e => {
     if (!getUnlockedEndings().end_rinbaku || !once('menu')) return; e.stopImmediatePropagation(); const d = document.createElement('div'); d.className = 'ask-leave'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.innerHTML = '<div><p>要離開了嗎？</p><button type="button" class="btn">離開</button><button type="button" class="btn">那我明天再來</button></div>';
