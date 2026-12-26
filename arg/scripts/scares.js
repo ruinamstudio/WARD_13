@@ -12,7 +12,6 @@
   addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; moved = Date.now(); }, { passive: true });
   addEventListener('keydown', e => { if (document.querySelector('.sc-tee')) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (document.querySelector('.sc-block') && (e.key === ' ' || e.key === 'Enter') && !e.target.closest?.('.sc-block')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   // 每一次的快慢都不一樣。背不起來的
-  // 時間自己走自己的：可以壓得很短，到了那一下再放回原來的速度
   let tempo = 1, base = 0, from = 0; const now = () => from + (performance.now() - base) / tempo, clocks = new Set();
   const arm = o => { clearTimeout(o.id); o.id = setTimeout(() => { if (o.each) { if (o.my !== token) return; o.due = Math.max(o.due + o.each, now()); arm(o); o.fn(() => { clearTimeout(o.id); clocks.delete(o); }); } else { clocks.delete(o); if (o.my === token) o.fn(); } }, Math.max(0, (o.due - now()) * tempo)); };
   function rate(k) { from = now(); base = performance.now(); tempo = k; clocks.forEach(arm); tune(); }
@@ -20,7 +19,6 @@
   const tuned = new WeakMap(), tune = () => document.getAnimations?.().forEach(a => { const el = a.effect?.target, r = 1 / tempo; if (!el || !(el.closest?.('.sc') || world().includes(el)) || (!tuned.has(a) && a.playbackRate !== 1) || tuned.get(a) === r) return; try { a.updatePlaybackRate(r); if (!tuned.has(a) && !el.closest('.sc')) undo.push(() => a.updatePlaybackRate(1)); tuned.set(a, r); } catch { } });
   function pace(id) { const h = HURRY[id]; if (h) rate(rnd(...h)); else { const was = pace.was || 1; let k; do k = any([rnd(0.8, 0.94), rnd(0.96, 1.08), rnd(1.1, 1.24)]); while (Math.abs(k - was) < 0.07); rate(pace.was = k); } const my = token, id2 = setInterval(() => { if (my !== token) clearInterval(id2); else tune(); }, 48); requestAnimationFrame(tune); }
   const later = (ms, fn) => { const o = { due: now() + ms, fn, my: token }; clocks.add(o); arm(o); };
-  // 一秒畫很多次的照真的時間跑，其他的跟著一起變快
   const every = (ms, fn) => { const my = token; if (ms >= 60) { const o = { due: now() + ms, each: ms, fn, my }; clocks.add(o); arm(o); return; } const id = setInterval(() => { if (my !== token) { clearInterval(id); return; } fn(() => clearInterval(id)); }, ms); undo.push(() => clearInterval(id)); };
   function layer(cls, html = '') { const el = document.createElement('div'); el.className = `sc ${cls}`; if (!cls.includes('sc-block')) el.setAttribute('aria-hidden', 'true'); el.innerHTML = html; el.addEventListener('click', e => { if (cls.includes('sc-block')) e.stopPropagation(); }); G().appendChild(el); return el; }
   let was = ''; const CREEP = ['veins', 'mold', 'bleed', 'sink', 'roll', 'lick', 'drop', 'peel', 'stitch', 'price', 'days', 'record', 'maggots', 'eggs', 'lens', 'gag', 'sort', 'tuck', 'numb', 'dents', 'blink', 'cluster']; let eased = 0, once = 0;
@@ -364,7 +362,6 @@ dents() {
   let sceneAt = Date.now(), moves = 0; addEventListener('pointermove', () => { moves += 1; }, { passive: true });
   const recent = () => { try { return JSON.parse(localStorage.getItem('ward13_scares') || '[]'); } catch { return []; } };
   function room() { const box = ['nameplate', 'text-container'].map(id => document.getElementById(id)?.getBoundingClientRect()).filter(r => r?.height).map(r => r.top); return { side: innerWidth >= 860 || innerWidth > innerHeight, right: document.querySelector('.story-column')?.getBoundingClientRect().right || 0, top: Math.min(innerHeight, ...box) }; }
-  // 還沒開始就結束：鋪陳到一半，直接撲上來
   const CALM = new Set(['smile', 'captcha', 'call', 'hair', 'sale', 'tee', 'sold', 'maggots', 'stitch', 'consent', 'search', 'unsent', 'voicemail', 'encore', 'joke', 'five', 'flee', 'counter', 'picture', 'hers', 'truth', 'grab', 'closer', 'lens', 'sway', 'rewrite']);
   function lunge(id) { if (CALM.has(id) || Math.random() > 0.2) return; const who = here(); soon(who); later(rnd(500, 3600), () => { if (document.querySelector('.sc-near')) return; strike(who, { ms: rnd(300, 560), black: rnd(260, 620) }); }); }
   function run(id, args = []) { if (!SC[id]) return; if (calm.matches && MOVES.has(id)) id = 'dark', args = []; stop(); busy = true; was = id; if (CREEP.includes(id)) soon(here()); document.getElementById('interface-haunt')?.classList.remove('visible'); localStorage.setItem('ward13_scares', JSON.stringify([...recent(), id].slice(-12))); mark(id); pace(id); lunge(id); SC[id](...args); window.W13Tint?.play(id); }

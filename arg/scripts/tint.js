@@ -13,7 +13,6 @@
   }
   function grain() { if (tile) return tile; const c = document.createElement('canvas'); c.width = c.height = 200; const g = c.getContext('2d'), d = g.createImageData(200, 200); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return tile = `url(${c.toDataURL()})`; }
 
-  // 蓋在上面的：雜訊、錄影帶、夜視、燒掉的底片、壞掉的螢幕
   const HTML = { tape: '<b></b><i></i><u></u>', night: '<b></b><i></i>', grain: '<i></i>', burn: '', dead: '' };
   function over(name, ms, set) {
     const k = K(), el = k.layer(`tint t-${name}`, HTML[name]); el.style.setProperty('--grain', grain()); set?.(el);
@@ -21,7 +20,6 @@
     if (name === 'dead') { const n = innerWidth < 860 ? 9 : 17, [x] = k.at(), C = ['#f0f', '#0f6', '#0cf', '#f33', '#fff', '#22f']; for (let i = 0; i < n; i++) { const b = document.createElement('i'); b.style.cssText = `left:${x + k.rnd(-1, 1) ** 3 * innerWidth * 0.7}px;width:${k.any([1, 1, 2, 3, 7])}px;background:${k.any(C)};opacity:${k.rnd(0.35, 0.95)};animation-delay:${k.rnd(0, 0.9)}s`; el.append(b); } }
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in'))); if (ms) k.later(ms, () => { el.classList.remove('in'); k.later(soft() ? 1500 : 260, () => el.remove()); }); return el;
   }
-  // 整個畫面一起變的。一下子就好
   function world(f, ms) { defs(); const g = G(); g.style.filter = f; const off = () => { g.style.filter = ''; }; K().undo(off); K().later(ms, off); }
   const DO = {
     split(ms = 420, far = 14) {
@@ -56,7 +54,6 @@
     encore: [[900, 'split', 320, 16], [2000, 'split', 420, 24]]
   };
   const go = ([at, what, ms, more]) => K().later(at, () => (DO[what] ? DO[what](ms, more) : over(what, ms)));
-  // 突臉收掉以後，黑的地方還留著一點
   function after(c) {
     const w = K(), pick = Math.random(); if (!c?.width || pick > 0.62) return;
     const s = document.createElement('canvas'), low = pick > 0.36 ? (innerWidth < 860 ? 30 : 46) : 480; s.width = low; s.height = Math.max(8, Math.round(low * c.height / c.width)); try { s.getContext('2d').drawImage(c, 0, 0, s.width, s.height); } catch { return; }
