@@ -28,3 +28,5 @@
 @media(max-width:859px) and (orientation:portrait){#title-screen .menu-btn{min-height:44px;font-size:1.2rem;padding:5px 0;text-shadow:0 0 10px #0d0a0c,0 1px 3px #0d0a0c}#title-screen .wall-note~.wall-note{display:none}}
 @media(min-width:701px){.bd-face{left:calc(100% - 26px)}}
 @media(min-width:701px) and (max-width:980px) and (min-height:521px){.board:not(.bd-fire,.bd-wall,.bd-cold) .bd-body{grid-template-columns:minmax(0,1fr)}.board:not(.bd-fire,.bd-cold) .bd-say:nth-child(even){translate:22px 0}.board:not(.bd-fire,.bd-cold) .bd-say{max-width:calc(100% - 24px)}}
+
+@media(max-height:480px) and (orientation:landscape){#title-screen .wall-note~.wall-note~.wall-note{display:none}#title-screen .menu-btn{text-shadow:0 0 3px #0d0a0c,0 0 9px #0d0a0c,0 0 16px #0d0a0c}}

@@ -434,7 +434,7 @@ dents() {
 
   // 鬆一口氣，按下一句的那一下
   const relief = e => {
-    if (!eased) return; const ago = Date.now() - eased; if (ago < 900) return; eased = 0; if ((gameState.history?.length || 0) < 3) once = false; if (once || calm.matches || ago > 12000 || Math.random() > 0.5 || !G().classList.contains('active') || e.target.closest?.('.ui-controls,.modal,.panel') || cornerQuiet()) return;
+    if (!eased) return; const ago = Date.now() - eased; if (ago < 900) return; eased = 0; if ((gameState.history?.length || 0) < 3) once = false; if (once || calm.matches || ago > 12000 || Math.random() > 0.7 || !G().classList.contains('active') || e.target.closest?.('.ui-controls,.modal,.panel') || cornerQuiet()) return;
     once = true; const go = () => { if (busy || !G().classList.contains('active') || cornerQuiet() || document.querySelector('.sc,.face-scare,.interlude,.timed,.word-scare')) return; busy = true; strike(here(), { ms: 240, black: 260 }); }; setTimeout(go, 170);
   };
   addEventListener('pointerdown', relief, { capture: true, passive: true }); addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') relief(e); }, true);
