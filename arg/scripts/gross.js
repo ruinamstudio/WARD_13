@@ -68,7 +68,7 @@
     const add = o => {
       Object.assign(o, { vx: o.vx || 0, vy: o.vy || 0, a: o.a || 0, va: o.va || 0, sq: 0, m: eye ? 1 : any([1, -1]) }); o.r = o.z * (eye ? 0.96 : 0.62); if (o.ball) o.b = o.ball.c; const b = o.b; b.alt = ''; b.draggable = false; b.classList.add('loose');
       if (eye) o.nerve = Array.from({ length: 11 }, (_, i) => ({ x: o.x, y: o.y - i * 2, ox: o.x, oy: o.y - i * 2 }));
-      b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); grab = { o, x: e.clientX, y: e.clientY }; o.free = true; touched = tick; S()?.squelch(eye ? 1.2 : 0.6); o.sq = 0.2; try { b.setPointerCapture(e.pointerId); } catch { } });
+      b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); grab = { o, x: e.clientX, y: e.clientY }; o.free = true; touched = tick; if (eye) S()?.eye?.(); else S()?.squelch(0.6); o.sq = 0.2; try { b.setPointerCapture(e.pointerId); } catch { } });
       b.addEventListener('pointermove', e => { if (grab?.o !== o) return; const dx = e.clientX - grab.x, dy = e.clientY - grab.y; sl.smear(o.x, o.y + o.r * 0.4, o.x + dx, o.y + dy + o.r * 0.4, o.r * (eye ? 1.1 : 0.9)); o.vx = dx * 0.9; o.vy = dy * 0.9; o.x += dx; o.y += dy; o.a += dx * 0.8; grab.x = e.clientX; grab.y = e.clientY; touched = tick; });
       ['pointerup', 'pointercancel'].forEach(n => b.addEventListener(n, () => { grab = null; })); b.addEventListener('click', e => e.stopPropagation()); el.appendChild(b); B.includes(o) || B.push(o);
     };
