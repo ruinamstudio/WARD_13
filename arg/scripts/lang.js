@@ -8,6 +8,7 @@
   }
   try { const put = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { try { put.call(this, k, v); } catch { } }; } catch { }
   try { if (localStorage.getItem('ward13_soft') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('soft-flash'); } catch { }
+  if (!('W13Scares' in window) && document.documentElement) addEventListener('dragstart', e => { if (e.target?.closest?.('img,canvas,svg,picture,a:has(img)')) e.preventDefault(); }, true);
   const AC = window.AudioContext || window.webkitAudioContext;
   if (AC) {
     const made = [], Kept = new Proxy(AC, { construct(T, args) { const c = new T(...args); made.push(c); return c; } });

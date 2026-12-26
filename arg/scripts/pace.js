@@ -1,8 +1,8 @@
 (function () {
   'use strict';
   const FIX = { p3_4: 'face:roro', p4_waiting: 'face:sai', end_mizore_3: 'own', end_yura_6: 'own', end_roro_2: 'tee', end_zetsu_3: 'ear', end_ekuro_5: 'own', end_mahiru_4: 'own', end_sai_2: 'own', end_yoi_2: 'own', end_hina_3b: 'own', end_rinbaku_cage: 'own' };
-  const BIG = ['@word', '@ear', 'fall', 'roll', 'lick', 'ears', 'gash', 'torn', 'dents', 'sewn', 'cluster', 'gag', 'teeth', 'hair', 'stitch', 'eggs', 'peek', 'crack', 'knock', 'bug', 'hands', 'five', 'snow', 'split', 'smile', ...W13Scares.plus.big];
-  const SMALL = ['@flood', 'blink', 'frozen', 'rewrite', 'shadow', 'flip', 'cursor', 'erase', 'same', 'again', 'lock', 'battery', 'typing', 'loading', 'feet', 'days', 'voicemail', 'consent', 'search', 'drop', 'invert', 'call', 'dark', 'captcha', 'sale', ...W13Scares.plus.small];
+  const BIG = ['@word', '@ear', 'fall', 'roll', 'lick', 'under', 'gash', 'torn', 'dents', 'sewn', 'cluster', 'gag', 'teeth', 'hair', 'stitch', 'eggs', 'peek', 'crack', 'knock', 'bug', 'hands', 'five', 'snow', 'split', 'smile', ...W13Scares.plus.big];
+  const SMALL = ['@flood', 'blink', 'frozen', 'rewrite', 'shadow', 'flip', 'erase', 'same', 'again', 'lock', 'typing', 'loading', 'feet', 'days', 'voicemail', 'consent', 'search', 'drop', 'call', 'dark', 'captcha', 'sale', 'inhale', ...W13Scares.plus.small];
   const LOVE = ['smile', 'captcha', 'call', 'hair', 'sale'], FACE = ['torn', 'fall', 'sewn', 'truth', 'pupils', 'neck', 'closer', 'lens', 'pixel'];
   const GAME = { 'phase-1': ['p1_recoil'], 'phase-2': ['p2_vanity', 'p2_mirror_cover', 'p2_mirror_repeat', 'p2_mirror_smile', 'p2_3'], 'phase-3': ['p3_3', 'p3_rehearsal'], 'phase-4': ['p4_linen', 'p4_3', 'p4_statement'], end_rinbaku: ['end_rinbaku_cage_2', 'end_rinbaku_cage_4'] };
   const S = () => window.W13Sound, any = a => a[Math.floor(Math.random() * a.length)];
