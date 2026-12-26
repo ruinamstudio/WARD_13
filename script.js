@@ -799,10 +799,13 @@ function init() {
         const timedLabel = () => { timedButton.textContent = localStorage.getItem('ward13_timed') === '0' ? '限時小遊戲：關' : '限時小遊戲：開'; };
         timedButton.addEventListener('click', () => { localStorage.setItem('ward13_timed', localStorage.getItem('ward13_timed') === '0' ? '1' : '0'); timedLabel(); });
         timedLabel();
+        const softButton = document.createElement('button'); softButton.className = 'btn'; softButton.type = 'button';
+        const soft = () => localStorage.getItem('ward13_soft') === '1', softLabel = () => { softButton.textContent = soft() ? '減少閃爍：開' : '減少閃爍：關'; softButton.setAttribute('aria-pressed', soft()); document.documentElement.classList.toggle('soft-flash', soft() || matchMedia('(prefers-reduced-motion: reduce)').matches); };
+        softButton.addEventListener('click', () => { localStorage.setItem('ward13_soft', soft() ? '0' : '1'); softLabel(); }); softLabel();
         const streamLabel = () => { streamButton.textContent = isStreamerMode() ? '實況主模式：開' : '實況主模式：關'; document.documentElement.classList.toggle('streamer', isStreamerMode()); };
         streamButton.addEventListener('click', () => { localStorage.setItem('ward13_streamer', isStreamerMode() ? '0' : '1'); streamLabel(); });
         streamLabel();
-        document.querySelector('.setting-buttons')?.prepend(soundButton, streamButton, timedButton);
+        document.querySelector('.setting-buttons')?.prepend(soundButton, streamButton, timedButton, softButton);
         if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') btnEnter?.addEventListener('click', () => { DeviceMotionEvent.requestPermission().catch(() => { }); });
         if (btnCloseLog) btnCloseLog.addEventListener('click', toggleLog);
         if (btnSave) btnSave.addEventListener('click', showQuickSaveOverlay);

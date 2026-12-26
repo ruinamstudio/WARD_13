@@ -1699,3 +1699,9 @@ h1{text-wrap:balance}
 .department-card li a > strong { min-width: 0; overflow-wrap: anywhere; } .department-card li a:lang(en) > strong { overflow-wrap: break-word; hyphens: auto; } :is(.page, .simple-portal) :is(p, li, dd, td, h1, h2, h3):lang(ja) { overflow-wrap: anywhere; }
 @media (min-width: 761px) { html[lang="en"] .institution { font-size: clamp(1rem, 1.75vw, 1.32rem); } .header-actions { flex: none; flex-wrap: nowrap; } }
 @media (max-width: 400px) { .department-card li a:lang(en) > strong { font-size: .74rem; letter-spacing: -.01em; } }
+
+.soft-flash *,
+.soft-flash *::before,
+.soft-flash *::after {
+  animation-iteration-count: 1 !important;
+}
