@@ -101,7 +101,7 @@
     },
     shadow() {
       const el = layer('sc-shadow', `<img src="${face('akiba_mai')}" alt="">`), img = el.firstChild; img.src = 'assets/full/akiba_mai_surface.webp'; window.W13Face.warm('akiba_mai'); let size = 0.1, t = 0; moved = Date.now();
-      every(120, off => { t += 1; if (Date.now() - moved < 450) size = Math.max(0.1, size * 0.72); else size *= 1.035; img.style.setProperty('--s', size); if (size > 1.7) { off(); cut(); el.className = 'sc sc-near'; el.innerHTML = ''; const f = window.W13Face.live(el, 'akiba_mai'), t1 = now(); every(17, () => { const q = now() - t1; f.put({ zoom: 0.7 + 0.75 * Math.min(1, q / 130) + q / 2400, shake: Math.exp(-q / 300) + 0.12 }); }); S()?.scream(); navigator.vibrate?.([90, 40, 220]); later(620, () => { cut(); el.className = 'sc sc-dark'; el.innerHTML = '<p>你剛剛沒有動。</p>'; end(2600); }); } else if (t > 230) { off(); stop(); } });
+      every(120, off => { t += 1; if (Date.now() - moved < 450) size = Math.max(0.1, size * 0.72); else size *= 1.035; img.style.setProperty('--s', size); if (size > 1.7) { off(); cut(); el.className = 'sc sc-near'; el.innerHTML = ''; const f = window.W13Face.live(el, 'akiba_mai'), t1 = now(); every(17, () => { const q = now() - t1; f.put({ zoom: 0.7 + 0.75 * Math.min(1, q / 50) + q / 2400, shake: Math.exp(-q / 300) + 0.12 }); }); S()?.scream(); navigator.vibrate?.([90, 40, 220]); later(620, () => { cut(); el.className = 'sc sc-dark'; el.innerHTML = '<p>你剛剛沒有動。</p>'; end(2600); }); } else if (t > 230) { off(); stop(); } });
     },
     drop() {
       const words = document.createTreeWalker(document.getElementById('current-text'), NodeFilter.SHOW_TEXT), el = layer('sc-drop'), range = document.createRange(); let n = 0;
