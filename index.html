@@ -129,6 +129,13 @@
                         <button id="btn-load-slot" class="btn">讀取這格</button>
                         <button id="btn-delete-slot" class="btn">刪除這格</button>
                     </div>
+                    <div class="save-file">
+                        <h3>備份存檔</h3>
+                        <p class="page-note">進度只存在這個瀏覽器裡。清掉瀏覽器資料，或是換一台裝置，就會不見。先下載一份，之後可以從這裡放回來。</p>
+                        <p class="page-note">檔案裡有你取的名字和寫過的信，不要隨便傳給別人。</p>
+                        <div class="save-file-row"><button type="button" id="btn-export" class="btn">下載備份</button><button type="button" id="btn-import" class="btn">放回備份</button><input type="file" id="import-file" accept=".json,.txt,application/json,text/plain" hidden></div>
+                        <p id="save-file-note" class="page-note" role="status"></p>
+                    </div>
                 </section>
                 <div class="setting-buttons">
                     <button id="btn-fullscreen" class="btn">全螢幕</button>
@@ -222,6 +229,7 @@
     <script src="arg/scripts/voices.js?v=7"></script>
     <script src="arg/data/support.js?v=1"></script>
     <script src="script.js?v=z28b"></script>
+    <script src="arg/scripts/backup.js?v=1"></script>
     <script src="arg/scripts/family.js?v=4"></script>
     <script src="arg/scripts/flesh.js?v=z28h"></script>
     <script src="arg/scripts/real.js?v=4"></script>
@@ -248,6 +256,7 @@
     <script src="arg/data/board-map.js?v=z26f"></script>
     <script src="arg/scripts/board.js?v=2"></script>
     <script src="arg/scripts/aside.js?v=20261229a"></script>
+    <script src="arg/scripts/held.js?v=1"></script>
     <script src="arg/scripts/pace.js?v=z28e"></script>
     <script src="arg/scripts/curtain.js?v=8"></script>
     <script src="arg/scripts/proof.js?v=z28i"></script>

@@ -974,11 +974,8 @@ function toggleFullscreen() {
 function clearSave() {
     const confirmed = confirm('確定要刪除所有存檔與結局解鎖嗎？\n此操作無法復原。');
     if (confirmed) {
-        localStorage.removeItem('ward13_save');
-        localStorage.removeItem('ward13_save_slots');
-        localStorage.removeItem('ward13_endings');
-        localStorage.removeItem('ward13_active_slot');
-        ['ward13_curtain', 'ward13_cg', 'ward13_door', 'ward13_polluted', 'ward13_met', 'ward13_read', 'ward13_picks', 'ward13_visited', 'ward13_visit_said', 'ward13_grudge', 'ward13_faces', 'ward13_fails', 'ward13_scares', 'ward13_scared', 'ward13_stay', 'ward13_hers', 'ward13_dress', 'ward13_kids', 'ward13_eleventh', 'ward13_lost', 'ward13_caught', 'ward13_family', 'ward13_sausage', 'ward13_reply', 'ward13_prints', 'ward13_said', 'ward13_odd', 'ward13_pen', 'ward13_proof', 'ward13_guest', 'ward13_guest_no', 'ward13_won', 'ward13_night', 'ward13_board', 'ward13_round', 'ward13_aside', 'ward13_side', 'ward13_heard', 'ward13_sat'].forEach(k => localStorage.removeItem(k));
+        const KEEP = /^ward13_(lang|lang_pick|light|vol_.*|bed|sound|cps|autowait|soft|timed|streamer|scar)$/;
+        Object.keys(localStorage).filter(k => k.startsWith('ward13_') && !KEEP.test(k)).forEach(k => localStorage.removeItem(k));
         localStorage.setItem('ward13_scar', String(Number(localStorage.getItem('ward13_scar') || 0) + 1));
         sessionStorage.removeItem('ward13_return_from_404');
         activeSaveSlot = 1;
@@ -1296,6 +1293,8 @@ function getNodeLabel(nodeId) {
     return getSceneLocation(nodeId) || '病房';
 }
 
+const slotPlace = data => data.before ? '說出口以前' : getNodeLabel(data.state?.currentNode || '');
+
 function formatSlotTime(timestamp) {
     if (!timestamp) return '空的';
     const date = new Date(timestamp);
@@ -1350,7 +1349,7 @@ function renderSaveSlots() {
     if (saveSlotInfo) {
         const data = slots[activeSaveSlot];
         saveSlotInfo.textContent = data
-            ? `${getSlotLabel(activeSaveSlot)}　${getNodeLabel(data.state?.currentNode || '')}　${formatSlotTime(data.timestamp)}`
+            ? `${getSlotLabel(activeSaveSlot)}　${slotPlace(data)}　${formatSlotTime(data.timestamp)}`
             : `${getSlotLabel(activeSaveSlot)}　空的`;
     }
     updateQuickSaveControl();
@@ -1371,7 +1370,7 @@ function showQuickSaveOverlay() {
         button.type = 'button';
         button.className = 'save-slot-btn';
         button.classList.toggle('filled', !!data);
-        button.innerHTML = `<span>${getSlotLabel(i)}</span><small>${data ? `${getNodeLabel(data.state?.currentNode || '')} ${formatSlotTime(data.timestamp)}` : '空的'}</small>`;
+        button.innerHTML = `<span>${getSlotLabel(i)}</span><small>${data ? `${slotPlace(data)} ${formatSlotTime(data.timestamp)}` : '空的'}</small>`;
         button.addEventListener('click', () => {
             manualSave(i);
             hideQuickSaveOverlay();
@@ -1491,6 +1490,7 @@ function manualSave(slotIndex = activeSaveSlot) {
     slots[activeSaveSlot] = {
         timestamp: Date.now(),
         nodeLabel: getNodeLabel(gameState.currentNode),
+        before: [gameState.currentNode, ...gameState.history.map(h => h.node)].some(n => /^aside_/.test(n || '')) || undefined,
         state: JSON.parse(JSON.stringify(gameState))
     };
     setSaveSlots(slots);
@@ -2031,6 +2031,7 @@ function updateSkipButton() { document.getElementById('btn-skip')?.classList.tog
 function toggleSkip() {
     if (window.W13Aside?.held(gameState.currentNode)) { showSlip('這一段，不能跳過。'); return; }
     if (!hasFinishedOnce()) { showSlip('先聽她們說完一次。'); return; }
+    if (!skipMode && window.W13Held?.skip()) return;
     if (!skipMode && !sceneRead) { showSlip('這一段，你還沒有讀過。'); return; }
     skipMode = !skipMode;
     updateSkipButton();
@@ -3075,7 +3076,8 @@ function updateCharacterCards() {
                 const truth = state === 'true';
                 detail.dataset.id = id;
                 detail.style.setProperty('--char', cast.color);
-                detail.innerHTML = `<img src="${portraitSrc(id, truth ? 'corrupted' : 'surface')}" alt=""><div><h2>${(done && cast.trueName) || cast.name}</h2><p class="kana">${[cast.kana, cast.job].filter(Boolean).join('　')}</p><p>${cast.before}</p>${done ? `<p class="after">${cast.after}</p>` : ''}${done && cast.truth && getUnlockedEndings().end_rinbaku_good_mother ? `<p class="after">${cast.truth}</p>` : ''}${state === 'back' ? `<p class="seen-line">${SEEN_LINES[id]}</p>` : ''}<div class="roster-actions">${done ? `<button type="button" class="btn face-switch">${truth ? '換回平常的樣子' : '看原本的模樣'}</button>` : ''}<button type="button" class="btn face-close">蓋起來</button></div></div>`;
+                detail.innerHTML = `<img src="${portraitSrc(id, truth ? 'corrupted' : 'surface')}" alt=""><div><h2>${(done && cast.trueName) || cast.name}</h2><p class="kana">${[cast.kana, cast.job].filter(Boolean).join('　')}</p><p>${cast.before}</p>${done ? `<p class="after">${cast.after}</p>` : ''}${done && cast.truth && getUnlockedEndings().end_rinbaku_good_mother ? `<p class="after">${cast.truth}</p>` : ''}${state === 'back' ? `<p class="seen-line">${SEEN_LINES[id]}</p>` : ''}${window.W13Aside?.note(id) ? `<p class="small-note"><span>${window.W13Aside.note(id)}</span></p>` : ''}<div class="roster-actions">${done ? `<button type="button" class="btn face-switch">${truth ? '換回平常的樣子' : '看原本的模樣'}</button>` : ''}<button type="button" class="btn face-close">蓋起來</button></div></div>`;
+                detail.querySelectorAll('.small-note span').forEach(n => window.W13Scrawl?.(n, 0.2));
                 detail.querySelector('.face-close').onclick = () => { detail.classList.add('hidden'); cell.querySelector('img').src = portraitSrc(id, done ? faceNow(id) : 'face'); cell.focus(); };
                 const swap = detail.querySelector('.face-switch');
                 if (swap) swap.onclick = () => {

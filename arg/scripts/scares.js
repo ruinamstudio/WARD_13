@@ -183,9 +183,9 @@
       el.querySelector('.cap-go').onclick = fail; later(16000, () => { if (tries < 2) { tries = 1; fail(); } });
     },
     sale() {
-      const [cur, x] = { ja: ['¥', 5], en: ['¥', 5], ko: ['₩', 50] }[document.documentElement.lang] || ['NT$', 1], el = layer('sc-sale sc-block', `<div><img src="${portraitSrc('akiba_mai', 'face')}" alt=""><section><h3>秋葉蒔</h3><p>二十三歲。二手，身體髒了，外觀良好。</p><p class="cost">${cur} <b>${(99999 * x).toLocaleString()}</b></p><p class="tag">清倉拍賣</p><button type="button">加入購物車</button></section></div>`), b = el.querySelector('b'), tag = el.querySelector('.tag'); let v = 99999;
+      const [cur, x] = { ja: ['¥', 5], en: ['$', 0.032], ko: ['₩', 45], 'zh-Hans': ['¥', 0.22] }[document.documentElement.lang] || ['NT$', 1], el = layer('sc-sale sc-block', `<div><img src="${portraitSrc('akiba_mai', 'face')}" alt=""><section><h3>秋葉蒔</h3><p>二十三歲。二手，身體髒了，外觀良好。</p><p class="cost">${cur} <b>${Math.round(99999 * x).toLocaleString()}</b></p><p class="tag">清倉拍賣</p><button type="button">加入購物車</button></section></div>`), b = el.querySelector('b'), tag = el.querySelector('.tag'); let v = 99999;
       const words = ['最後一件', '買一送一', '免運費', '不能退貨', '還是沒有人買']; let k = 0; every(1150, () => { tag.textContent = words[Math.min(k++, 4)]; });
-      every(90, off => { v = Math.floor(v * 0.9); b.textContent = (v * x).toLocaleString(); if (v % 3 === 0) S()?.key(); if (!v) { off(); later(1700, () => { cut(); el.innerHTML = '<p class="big">身體髒了，清倉拍賣也賣不出去。</p>'; end(3400); }); } });
+      every(90, off => { v = Math.floor(v * 0.9); b.textContent = Math.round(v * x).toLocaleString(); if (v % 3 === 0) S()?.key(); if (!v) { off(); later(1700, () => { cut(); el.innerHTML = '<p class="big">身體髒了，清倉拍賣也賣不出去。</p>'; end(3400); }); } });
       el.querySelector('button').onclick = e => { e.target.textContent = '你也不要嗎？'; S()?.tap(); };
     },
     unsent() {
