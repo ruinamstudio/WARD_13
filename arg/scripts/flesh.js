@@ -11,8 +11,9 @@
   };
   const url = n => `${base}${n}.webp`, load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = src; });
   const preload = list => Promise.all(list.flatMap(k => [load(url(k)), load(url(k + '-out')), load(url(k + '-off'))]));
-  function skin(cv, a, b) {
+  function skin(out, a, b) {
     try {
+      const cv = document.createElement('canvas'), pen = out.getContext('2d'); cv.width = out.width; cv.height = out.height; let seen = false;
       const gl = cv.getContext('webgl', { preserveDrawingBuffer: false }); if (!gl) return null;
       const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, p = gl.createProgram();
       gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 v;varying vec2 u;void main(){u=v*vec2(1.,-1.);gl_Position=vec4(v,0.,1.);}'));
@@ -20,7 +21,7 @@
       gl.linkProgram(p); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'v'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
       [a, b].forEach((im, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(w => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); });
       const U = n => gl.getUniformLocation(p, n); gl.uniform1i(U('a'), 0); gl.uniform1i(U('b'), 1); const uc = U('c'), ud = U('d'), um = U('m'), ur = U('r');
-      return (c, d, m, r) => { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uc, ...c); gl.uniform2f(ud, ...d); gl.uniform1f(um, m); gl.uniform1f(ur, r); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+      return (c, d, m, r) => { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uc, ...c); gl.uniform2f(ud, ...d); gl.uniform1f(um, m); gl.uniform1f(ur, r); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (!seen) { const px = new Uint8Array(4); gl.readPixels(cv.width >> 1, cv.height * 0.2 | 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[0] + px[1] + px[2] < 12) return false; seen = true; } pen.drawImage(cv, 0, 0); return true; };
     } catch { return null; }
   }
   const TONE = { mizore: ['#e9eef6'], yura: ['#f3dcc8', '#e7b22c'], roro: ['#e4e6ea', '#26344e'], zetsu: ['#9a6a58', '#6e1a10'], ekuro: ['#efd6c4', '#7fae6a'], mahiru: ['#f0d0b4', '#ef7f1e'], sai: ['#dfe6ea', '#a9c6cf'], yoi: ['#e6dff0', '#8f7cc0'], hina: ['#dcd2dc', '#2b2f5e'], rinbaku: ['#f4dcd8', '#e59ab0'], akiba_mai: ['#e6d6cc', '#5a0c12'] };
@@ -32,7 +33,7 @@
   async function take(host, kind, { flip = false, say = () => { } } = {}) {
     const P = PART[kind]; let [ia, ib, ic] = await Promise.all([load(url(kind)), load(url(kind + '-out')), load(url(kind + '-off'))]); const F = window.W13Face, own = kind === 'nail' && F?.maggot ? dye(ia, ib, ic, window.W13Scares?.kit?.here?.()) : null; if (own) [ia, ib, ic] = own;
     const box = document.createElement('div'); box.className = 'flesh'; box.innerHTML = `<div class="flesh-bg" style="background-image:url(${ia.src})"></div><div class="flesh-in"${flip ? ' style="transform:scaleX(-1)"' : ''}><img class="f-a" alt="" src="${ia.src}"><canvas class="f-skin" width="720" height="720"></canvas><canvas class="f-cord" width="720" height="720"></canvas>${own ? '<canvas class="f-rot"></canvas>' : ''}<img class="f-off" alt="" src="${ic.src}"></div>`; host.appendChild(box);
-    const inn = box.querySelector('.flesh-in'), cvs = box.querySelector('.f-skin'), draw = skin(cvs, ia.canvas || ia, ib.canvas || ib), cord = box.querySelector('.f-cord').getContext('2d'), off = box.querySelector('.f-off'), flat = box.querySelector('.f-a'); if (!draw) cvs.remove(); off.style.width = `${P.size * 100}%`;
+    const inn = box.querySelector('.flesh-in'), cvs = box.querySelector('.f-skin'), cord = box.querySelector('.f-cord').getContext('2d'), off = box.querySelector('.f-off'), flat = box.querySelector('.f-a'); let draw = skin(cvs, ia.canvas || ia, ib.canvas || ib); if (draw && !draw(P.at, [0, 0], 0, P.grab)) draw = null; if (!draw) cvs.remove(); off.style.width = `${P.size * 100}%`;
     const fit = () => { const W = host.clientWidth, H = host.clientHeight, z = W < H ? Math.min(H, W * 1.42) : Math.min(W, H * 1.3); inn.style.width = `${z}px`; inn.style.left = `${(W - z) / 2}px`; inn.style.top = `${(H - z) / 2}px`; if (rot) { const k = Math.min(1, 1100 / Math.max(W, H)); rot.width = W * k; rot.height = H * k; rot.style.cssText = `left:${-(W - z) / 2}px;top:${-(H - z) / 2}px;width:${W}px;height:${H}px`; rot.k = k; rot.z = z; rot.x = (W - z) / 2; rot.y = (H - z) / 2; } }, rot = box.querySelector('.f-rot'), g2 = rot?.getContext('2d'), t0 = performance.now(), bugs = rot ? Array.from({ length: 30 }, (_, i) => ({ x: (Math.random() - .5) * .62, y: .02 + (Math.random() - .5) * 1.05, a: Math.random() * 6.3, z: .13 + Math.random() * .12, f: Math.random() * 900, vx: 0, vy: 0 })) : []; let tore = 0, opened = 0; fit(); addEventListener('resize', fit);
     let held = false, pull = [0, 0], loose = false, ripped = false, heard = 0, idle = Date.now(), from = [0, 0], alive = true, wob = 0;
     const at = e => { const r = inn.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1; return [flip ? -x : x, (e.clientY - r.top) / r.height * 2 - 1]; };
