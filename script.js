@@ -751,7 +751,7 @@ function init() {
                 if (e.target.closest('.log-overlay')) return;
 
                 if (choicesContainer.classList.contains('active')) return;
-                skipMode = false; updateSkipButton();
+                skipMode = skipAfter = false; updateSkipButton();
 
                 if (isTyping) {
                     rushText();
@@ -1415,6 +1415,7 @@ function showGameplay(callback) {
 }
 
 function showTitleScreen() {
+    skipMode = skipAfter = false; updateSkipButton();
     window.W13Scares?.stop();
     document.querySelectorAll('.face-scare, .face-ghost, .word-scare, .ping').forEach(el => el.remove());
     saveGame();
@@ -1703,7 +1704,7 @@ function buildMemoryNote(nodeId) {
 }
 
 let sceneRead = false;
-let skipMode = false;
+let skipMode = false, skipAfter = false;
 let beats = [];
 let narrativeAmbientTimer;
 let narrativeSceneVersion = 0;
@@ -1719,6 +1720,7 @@ function renderNode(nodeId) {
         return;
     }
 
+    if (skipAfter) { skipAfter = false; skipMode = getRead().has(nodeId); updateSkipButton(); }
     if (window.W13Board?.due(nodeId)) { window.W13Board.enter(nodeId, () => renderNode(nodeId)); return; }
     window.W13Day?.prepare(nodeId);
     gameState.currentNode = nodeId;
@@ -1919,7 +1921,7 @@ function finishNodePresentation(nodeId, node) {
     if (nodeId === 'white_door_ask') { skipMode = false; updateSkipButton(); setTimeout(() => { if (gameState.currentNode === nodeId) askWhoIsReal(); }, 700); return; }
     const open = window.W13Aside ? window.W13Aside.choices(nodeId, node) : node.choices;
     if (open) {
-        skipMode = false; updateSkipButton();
+        skipAfter = skipMode; skipMode = false; updateSkipButton();
         showChoices(open);
         scheduleNarrativeError(nodeId);
         return;
@@ -1929,7 +1931,7 @@ function finishNodePresentation(nodeId, node) {
     }
     if (node.adjudicate) {
         const endingKey = chooseEndingByScores();
-        skipMode = false; updateSkipButton();
+        skipAfter = skipMode; skipMode = false; updateSkipButton();
         setTimeout(() => { if (gameState.currentNode === nodeId) rollCall(endingKey); }, 900);
     } else if (node.next === null) {
         skipMode = false; updateSkipButton();
@@ -2029,12 +2031,13 @@ function setPrompt(text) {
 function scheduleAdvance() {
     clearTimeout(autoPlayInterval);
     if (skipMode) {
-        if (sceneRead) autoPlayInterval = setTimeout(advanceStory, 60);
+        if (sceneRead) autoPlayInterval = setTimeout(advanceStory, 16);
         else { skipMode = false; updateSkipButton(); }
     } else if (autoPlay) autoPlayInterval = setTimeout(advanceStory, autoWait());
 }
-function updateSkipButton() { document.getElementById('btn-skip')?.classList.toggle('active', skipMode); }
+function updateSkipButton() { document.getElementById('btn-skip')?.classList.toggle('active', skipMode || skipAfter); }
 function toggleSkip() {
+    if (skipAfter) { skipAfter = false; updateSkipButton(); return; }
     if (window.W13Aside?.held(gameState.currentNode)) { showSlip('這一段，不能跳過。'); return; }
     if (!hasFinishedOnce()) { showSlip('先聽她們說完一次。'); return; }
     if (!skipMode && window.W13Held?.skip()) return;
@@ -2251,9 +2254,9 @@ function trapChoices(nodeId, done) {
     if (trap.who) sound?.heartbeat(700);
     el.querySelector('button')?.focus({ preventScroll: true });
 }
-function faceScare(who, kind = '') {
+function faceScare(who, kind = '', now) {
     if (!gameplayScreen.classList.contains('active') || document.querySelector('.face-scare, .interlude')) return 0;
-    return window.W13Face.run(who === 'akiba_mai_lost' ? 'akiba_mai' : who, kind, gameplayScreen);
+    return window.W13Face.run(who === 'akiba_mai_lost' ? 'akiba_mai' : who, kind, gameplayScreen, now);
 }
 function flashWrong(nodeId, delay) {
     setTimeout(() => {
@@ -2533,7 +2536,7 @@ function showChoices(choices) {
                     }, 900);
                 }
             };
-            if (TRAPS[from] && !choice.odd) trapChoices(from, go); else go();
+            if (TRAPS[from] && !choice.odd && !skipAfter) trapChoices(from, go); else go();
         };
         choicesContainer.appendChild(btn);
     });
@@ -2685,7 +2688,7 @@ function returnTo(index) {
     logOverlay.classList.add('hidden');
     choicesContainer.classList.add('hidden');
     choicesContainer.classList.remove('active');
-    skipMode = false;
+    skipMode = skipAfter = false;
     updateSkipButton();
     gameState = state;
     renderNode(state.currentNode);
