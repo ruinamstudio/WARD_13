@@ -22,7 +22,7 @@
     c.remove(); document.documentElement.classList.remove('slip-hide');
   }
   async function cover(b, slow) {
-    const h = hand(`over${slow && !soft() ? ' shake' : ''}`), lay = () => { const r = b.getBoundingClientRect(), x = Math.max(r.left + r.width * 0.42, innerWidth - 230); h.style.cssText = `left:${x}px;top:${r.top + r.height / 2}px;width:${Math.max(330, (innerWidth - x) * 1.6)}px`; }; lay(); requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('in'))); S().tap?.(); navigator.vibrate?.(40);
+    const h = hand(`over${slow && !soft() ? ' shake' : ''}`), lay = () => { const r = b.getBoundingClientRect(), x = Math.max(r.left + r.width * 0.42, innerWidth - 400); h.style.cssText = `left:${x}px;top:${r.top + r.height / 2}px;width:${Math.max(330, innerWidth - x + 16)}px`; }; lay(); requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('in'))); S().tap?.(); navigator.vibrate?.(40);
     const t0 = Date.now(), most = slow ? 2100 : 1100; while (Date.now() - t0 < most && live(b)) { await zz(60); lay(); } S().rub?.(0.6); h.classList.remove('in'); setTimeout(() => h.remove(), 900);
   }
   async function refuse(b, last) {
