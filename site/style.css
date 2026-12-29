@@ -407,3 +407,4 @@ body:has(#phone-screen.active) .slip { top: auto; bottom: 132px; width: max-cont
 /* 夢醒了。 */
 html[data-gap="tight"] { --lead: 1.65; --gap: .5em; } html[data-gap="loose"] { --lead: 2.25; --gap: 1.6em; }
 .gap-sample { margin: 4px 0 22px; padding: 16px 20px 2px; background: #0d0a0c; color: #f0e6d4; font-size: clamp(1.06rem, 1.35vw, 1.25rem); line-height: var(--lead, 2); } .gap-sample p { margin: 0 0 var(--gap, .95em); }
+#title-screen:not(.active) { pointer-events: none; }
