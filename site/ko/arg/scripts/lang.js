@@ -20,7 +20,7 @@ window.W13Pic = s => { let a = 0xdeadbeef ^ 13, b = 0x41c6ce57 ^ 13; for (let i 
   const VEIL = document.currentScript?.src.replace(/lang\.js.*$/, 'veil.js');
   window.W13Veil = n => { try { const v = localStorage.getItem(`ward13_veil_${n}`); return v === '1' || v !== '0' && n < 3 && localStorage.getItem('ward13_streamer') === '1'; } catch { return false; } };
   window.W13Veil.wear = () => {
-    [1, 2, 3, 4].forEach(n => document.documentElement?.classList.toggle(`veil-${n}`, window.W13Veil(n)));
+    [1, 2, 3].forEach(n => document.documentElement?.classList.toggle(`veil-${n}`, window.W13Veil(n)));
     if (!window.W13VeilAsk && VEIL && (window.W13Veil(1) || window.W13Veil(2))) { window.W13VeilAsk = 1; const s = document.createElement('script'); s.src = VEIL; (document.head || document.documentElement).append(s); }
   };
   window.W13Veil.wear();
