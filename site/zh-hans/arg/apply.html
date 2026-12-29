@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><script>window.W13_LANG="zh-Hans";window.W13_LANG_DIR="zh-hans/"</script><script src="scripts/lang.js?v=b7140b11"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>补助申请表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e3e6e1;color:#1d2322;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}header{padding:14px 20px;background:#2f4f4b;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:#fff;padding:10px 0}
+main{max-width:760px;margin:24px auto 80px;padding:30px clamp(18px,5vw,48px) 40px;background:#fffef8}h1{margin:0;font-size:1.9rem}.no{margin:4px 0 22px;color:#57625f}fieldset{border:0;margin:0;padding:18px 0;border-top:1px solid #bcc5c0}legend{padding:0;font-weight:600;font-size:1.1rem;line-height:1.6;float:left;width:100%;margin-bottom:10px}textarea,input{clear:both;display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid #6f7c78;background:#fff;font:inherit;font-size:1.05rem;resize:vertical}input[readonly]{background:#eceee9}fieldset small{display:block;margin-top:8px;color:#a3182a;line-height:1.6;font-size:.98rem}button{width:100%;min-height:60px;margin-top:22px;border:0;background:#2f4f4b;color:#fff;font:inherit;font-size:1.2rem;cursor:var(--hand,pointer)}button:focus-visible,textarea:focus-visible{outline:3px solid #a3182a;outline-offset:2px}
+.fine{background:#fff;border:2px solid #2f4f4b;color:#2f4f4b;animation:nd 5s infinite}@keyframes nd{0%,90%,100%{transform:none}93%{transform:rotate(-1.2deg)}96%{transform:rotate(1.2deg)}}.stamp.ok{border-color:#1d6b4c;color:#1d6b4c;font-size:3rem}.stamp.fall{animation:fall .7s forwards}@keyframes fall{to{transform:translateY(60px) rotate(18deg);opacity:0}}@media(prefers-reduced-motion:reduce){.fine{animation:none}}
+.turn{display:block;margin-top:16px;padding:18px;border:3px solid #b3121d;color:#4b1015;text-align:center;font-size:1.05rem;text-decoration:none}.turn b{display:block;color:#b3121d;font-size:1.7rem}
+.stamp{display:block;width:max-content;margin:30px auto 0;padding:6px 30px;border:8px solid #b3121d;color:#b3121d;font-size:3.6rem;font-weight:700;rotate:-9deg}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+header a{white-space:nowrap}header span{text-wrap:balance}
+</style>
+</head>
+<!--
+  第八次她没有再来。
+承办人在系统上点了“结案”，理由选“问题已解决”。
+-->
+<body>
+<header><span>社会福利补助　在线申请</span><a href="index.html">回医院首页</a></header>
+<main><h1>补助申请表</h1><p class="no">案号　<span id="no">0413</span>　请逐项填写。未填写完整者不予受理。</p><form id="f"></form></main>
+<script>
+// 填的字只留在這個畫面上，不會儲存，也不會送出。
+const ASK = [
+  ['申请人', '', '秋叶莳'], ['您是哪里被怎样？', '请写清楚一点，承办人看不懂。'], ['您当时有没有说“不要”？', '有的话，请附上录音。没有的话，请说明为什么没有。'], ['为什么没有马上报案？', '“害怕”不是理由，请重新填写。'], ['您看起来很正常，为什么要申请？', '智力测验也没有问题。请重新说明。'], ['您在大医院看诊是否已满半年？', '未满半年不能申请。申请后至少需要四个月。'], ['您为什么不好好赚钱？', '本项经费来自人民的纳税钱。'],
+  ['您还有在上学，请说明您哪里受到影响。', '会笑、会吃饭者，视为未受影响。'], ['父母收入与名下房产', '您的收入与父母合并计算。父母收入偏高，且名下有房，不符低保户资格。'], ['离家原因', '精神家暴难以举证。本项不予采计。'], ['是否同时申请租房补助？', '半年内未通过属正常情形，请勿来电询问。'], ['请附上家属同意书。', '家属表示：“不要再提了。”本项视为不同意。'], ['请附上对方的说明。', '对方表示是您自愿的。请就此提出解释。'], ['请证明您现在还在痛。', '需为三个月内之证明。'], ['请把以上内容，再亲口说一次。', '上班时间，亲自到场。承办人今天请假。']
+];
+const f = document.getElementById('f'), no = document.getElementById('no'); let at = 0, round = 0;
+function add() {
+  const [q, note, fixed] = ASK[at], set = document.createElement('fieldset'), id = `q${round}_${at}`;
+  set.innerHTML = `<legend><label for="${id}">${at + 1}. ${q}</label></legend>${fixed ? `<input id="${id}" value="${fixed}" readonly>` : `<textarea id="${id}" rows="2"></textarea>`}`; f.insertBefore(set, go); at += 1;
+  if (fixed) return add(); set.scrollIntoView({ behavior: 'smooth', block: 'center' }); set.querySelector('textarea').focus({ preventScroll: true }); set.dataset.note = note;
+}
+const go = document.createElement('button'); go.type = 'submit'; go.textContent = '送出'; f.appendChild(go);
+f.onsubmit = e => {
+  e.preventDefault(); const set = [...f.querySelectorAll('fieldset')].pop(), box = set.querySelector('textarea');
+  if (!box.value.trim()) { set.querySelector('small')?.remove(); set.insertAdjacentHTML('beforeend', '<small role="alert">未填写。</small>'); box.focus(); return; }
+  set.querySelector('small')?.remove(); if (set.dataset.note) set.insertAdjacentHTML('beforeend', `<small role="alert">${set.dataset.note}</small>`); box.readOnly = true;
+  if (at < ASK.length) { go.textContent = '资料不全，请继续填写'; add(); return; }
+  go.remove(); f.insertAdjacentHTML('beforeend', `<strong class="stamp">退件</strong><p style="text-align:center;font-size:1.15rem;line-height:1.9">理由：${['看起来好好的。', '好手好脚。', '申请人疑似装可怜。'][Math.min(round, 2)]}</p><p style="text-align:center;line-height:1.9">性暴力补助（补办）<br><b>已寄出</b>　请耐心等候<br><span id="mail">信箱：0 封</span></p>`);
+  const again = document.createElement('button'); again.type = 'button'; again.textContent = '重新申请'; again.onclick = () => { round += 1; at = 0; no.textContent = String(413 + round * 174).padStart(4, '0'); f.innerHTML = ''; go.textContent = '送出'; f.appendChild(go); scrollTo(0, 0); add(); }; f.appendChild(again);
+  const fine = document.createElement('button'); fine.type = 'button'; fine.className = 'fine'; fine.textContent = '我没事'; fine.onclick = () => accept(); f.appendChild(fine);
+  if (round >= 1) { const turn = document.createElement('a'); turn.href = 'refuse.html'; turn.className = 'turn'; turn.innerHTML = '窗口里面没有人。<b>换你盖章</b>'; f.appendChild(turn); (f.lastChild).scrollIntoView({ block: 'end' }); return; }
+  fine.scrollIntoView({ block: 'end' });
+};
+// 只有這一句，不用補件
+function accept() {
+  f.innerHTML = '<strong class="stamp ok">已受理</strong><p style="text-align:center;font-size:1.15rem;line-height:2">受理时间：0.4 秒<br>申请内容：我没事<br>审查意见：内容完整，态度良好，无需补件。<br><b>本案结案。感谢您的配合。</b></p><p style="text-align:center;font-size:1.1rem;line-height:2;margin-top:34px">……原来只要这样写就好了。<br>早知道，我第一题就这样写。</p>';
+  try { const d = JSON.parse(localStorage.getItem('ward13_odd') || '{}'); if (!d.form) { d.form = Date.now(); localStorage.setItem('ward13_odd', JSON.stringify(d)); f.insertAdjacentHTML('beforeend', '<a class="turn" href="index.html#mai">她记下来了。<b>莳的信，多了一段</b></a>'); } } catch { }
+  f.insertAdjacentHTML('beforeend', '<a class="turn" href="refuse.html">窗口里面没有人。<b>换你盖章</b></a>'); f.querySelector('.stamp').scrollIntoView({ block: 'center' });
+}
+add();
+// 一直都是 0 封。
+</script>
+</body>
+</html>

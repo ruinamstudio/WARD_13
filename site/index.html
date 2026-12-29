@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8"><script>window.W13_LANG="ja";window.W13_LANG_DIR=""</script><script src="arg/scripts/lang.js?v=b7140b11"></script><link rel="icon" type="image/png" href="arg/assets/img/favicon.png">
+    <script src="arg/scripts/entry-route.js?v=b7140b11"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="WARD_13／虫單蟲虫虫虫：サイコホラー・ビジュアルノベル。作者の実体験をもとに、人物と出来事は再構成・フィクション化しています。">
+    <meta property="og:title" content="WARD_13／虫單蟲虫虫虫">
+    <meta property="og:description" content="痛みが本物なのは、そこに愛もあったから。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ward-13.ruinamstudio.workers.dev/assets/share.jpg">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0d0a0c">
+    <title>WARD_13／虫單蟲虫虫虫</title>
+    <link rel="stylesheet" href="style.css?v=b7140b11">
+    <link rel="stylesheet" href="arg/styles/scrawl.css?v=b7140b11">
+    <link rel="stylesheet" href="arg/styles/scares.css?v=b7140b11">
+    <link rel="stylesheet" href="arg/styles/curtain.css?v=b7140b11">
+    <link rel="stylesheet" href="arg/styles/board.css?v=b7140b11">
+</head>
+<body>
+    <!--
+        こんなところまで見るんだ。
+
+        いいよ。じゃあ、ゲームに書かなかった話をひとつ。
+
+        あとになって、いろんな人に聞かれた。あのとき何を考えてたのって。
+怖かった、痛かった、死にたかった。そう言ってほしいみたいだった。
+
+        本当は、これからどうやって生きていけばいいんだろうって考えてた。まるで生ける屍みたいだった。
+
+        （名簿の名前は十二人ぶん。ふたつだけ、彼女の字じゃない。コンソールから裏返せるよ。）
+
+        家にはまだ人がいる。名前を呼べば、出てくる。
+    -->
+    <div id="game-container">
+
+        <div id="phone-screen" class="screen active">
+            <div class="phone-shell" aria-label="スマホのトーク履歴">
+                <header class="phone-header">
+                    <strong id="phone-group-name">部活（11）</strong>
+<small id="phone-online-count">9人がオンライン</small>
+                </header>
+                <div id="phone-chat" class="phone-chat" role="button" tabindex="0" aria-label="タップして次のメッセージを読む"></div>
+                <div id="phone-typing" class="phone-typing hidden" aria-hidden="true"><em id="phone-typing-text"></em></div>
+                <footer class="phone-actions">
+                    <p id="phone-tap-hint" class="phone-tap-hint">画面をタップして次へ</p>
+                    <button id="btn-open-archive" class="phone-primary" disabled>添付ファイルを開く</button>
+                    <button id="btn-skip-chat" class="phone-skip">スキップ</button>
+                </footer>
+            </div>
+        </div>
+
+        <script>(function(){var b,f=function(e){var t=e.target.closest&&e.target.closest('#btn-skip-chat');if(t){b=t;t.style.opacity='.5'}};addEventListener('click',f,true);window.W13First=function(){removeEventListener('click',f,true);if(b){b.style.opacity='';b.click()}}})()</script>
+        <div id="warning-screen" class="screen hidden">
+            <div class="warning-sheet">
+                <div class="lang-row" data-lang-row hidden></div>
+                <h1 class="warning-title">WARNING:<br>PSYCHOLOGICAL HORROR</h1>
+                <p>この作品には以下の内容が含まれ、強い不快感や不安、トラウマのフラッシュバックを引き起こすおそれがあります。</p>
+                <ul class="warning-list">
+                    <li>自殺念慮・自傷行為</li>
+                    <li>同意のない性行為と性暴力についての一人称の回想</li>
+                    <li>医療の濫用、薬物依存</li>
+                    <li>強い解離、精神的な恐怖の描写</li>
+                    <li>突然の音、画面の点滅</li>
+                </ul>
+                <p>精神的に不安定な方、18歳未満の方は閲覧をお控えください。<br>プレイ中に気分が悪くなった場合は、<strong>すぐにページを閉じて</strong>専門機関にご相談ください。</p>
+                <div class="warning-actions">
+                    <button id="btn-enter" class="btn btn-solid">18歳以上で心の状態も安定しており、<br>リスクを承知のうえで進みます</button>
+                    <a id="btn-leave" class="btn" href="arg/index.html">このサイトを離れる</a>
+                </div>
+                <div class="disclaimer">
+                    <p>作者の実体験をもとに、人物と出来事は再構成・フィクション化しています。登場人物はすべて成人です。</p>
+                    <p class="verse">「烈日は墜ち、愛は灰と化す。<br>狂気に堕ちた者は、永劫、還らず。」</p>
+                    <p>痛みが本物なのは、そこに愛もあったから。</p>
+                    <p class="patient-note">Patient insists that the figures resemble "idols from Odaiba."<br>This symptom has been documented.<br>Further discussion is not recommended.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="title-screen" class="screen hidden">
+            <div class="title-block">
+                <h1 class="game-title">WARD_13</h1>
+                <p class="subtitle">虫單蟲虫虫虫</p>
+            </div>
+            <nav class="menu" aria-label="メインメニュー">
+                <button id="btn-start" class="menu-btn">はじめる</button>
+                <button id="btn-load" class="menu-btn">つづける</button>
+                <button id="btn-load-menu" class="menu-btn">ロード</button>
+                <button id="btn-chars" class="menu-btn">名簿</button>
+                <button id="btn-board" class="menu-btn">黒板</button>
+                <button id="btn-gallery" class="menu-btn">エンディング</button>
+                <button id="btn-settings" class="menu-btn">設定</button>
+            </nav>
+            <aside id="support-door-panel" class="support-door-panel hidden" aria-hidden="true">
+                <p>もっと完全な『WARD_13』が見たい？<br>じゃあ、13番目の患者になってくれませんか。</p>
+                <p>訳：パンツも買えないくらい貧乏だけど、まだ作りたい。</p>
+                <a id="support-door-link" class="support-door-link" href="arg/donate.html" target="_blank" rel="noopener noreferrer" hidden>コーヒーをおごる</a>
+                <p id="support-door-soon">支援の窓口は、まだ準備中です。お財布はしまっておいてください。</p>
+                <small>作者の創作への支援であり、公益のための寄付ではありません。</small>
+<small id="support-door-status">お財布と相談して、本当に応援したいときだけで大丈夫です。みんなが穏やかに、元気でいられますように。</small>
+            </aside>
+            <div class="title-foot">
+                <p id="reader-clearance" class="reader-clearance"></p>
+                <p><a href="PRIVACY.md" target="_blank" rel="noopener noreferrer">プライバシー</a></p>
+                <p class="contact"><span>不具合のご報告・お仕事のご相談</span> <a href="mailto:ruinamstudio@gmail.com">ruinamstudio@gmail.com</a></p>
+                <p class="artist">キービジュアル　<span lang="ko">차라랑</span>　依頼制作</p>
+                <p id="credits-easter-egg" class="credits-clickable" role="button" tabindex="0">作者　秋葉蒔</p>
+            </div>
+        </div>
+
+        <div id="settings-screen" class="screen page hidden">
+            <div class="page-inner">
+                <header class="page-head"><h1>設定</h1><button id="btn-back-settings" class="btn">戻る</button></header>
+                <div class="setting-item" hidden><label for="lang-select">言語</label><select id="lang-select" data-lang></select></div>
+                <div class="setting-item"><label for="brightness-slider">画面の明るさ</label><input type="range" id="brightness-slider" min="30" max="200" value="100" step="1"><span id="brightness-val" class="slider-val">100%</span></div>
+                <div class="setting-item"><label for="volume-bed">環境音</label><input type="range" id="volume-bed" min="0" max="100" step="1"><span id="volume-bed-val" class="slider-val"></span></div>
+                <div class="setting-item"><label for="volume-fx">恐怖演出の音</label><input type="range" id="volume-fx" min="0" max="100" step="1"><span id="volume-fx-val" class="slider-val"></span></div>
+                <div class="setting-item pace"><span id="gap-label">行間</span><div class="pace-row" role="group" aria-labelledby="gap-label"><button type="button" class="btn" data-gap="tight">せまい</button><button type="button" class="btn" data-gap="normal">ふつう</button><button type="button" class="btn" data-gap="loose">ひろい</button></div></div>
+                <div id="gap-sample" class="gap-sample" aria-hidden="true"><p>誰かが笑っていて、誰かが歌っていて、誰かが何かを焦がしている。</p><p>みんな、まだいる。</p><p>よかった。</p></div>
+                <div class="setting-item pace"><span id="pace-label">読むテンポ</span><div class="pace-row" role="group" aria-labelledby="pace-label"><button type="button" class="btn" data-pace="slow">ゆっくり</button><button type="button" class="btn" data-pace="normal">ふつう</button><button type="button" class="btn" data-pace="fast">はやい</button></div></div>
+                <p id="speed-sample" class="speed-sample" aria-hidden="true" data-text="放課後。みんな帰っちゃった……まだ、ここにいる？"></p>
+                <p class="page-note">もっと細かく変えたいときは、下のふたつのバーで。</p>
+                <div class="setting-item"><label for="typespeed-slider">文字の速さ</label><input type="range" id="typespeed-slider" min="5" max="45" value="30" step="1"><span id="typespeed-val" class="slider-val"></span></div>
+                <div class="setting-item"><label for="autospeed-slider">オート再生の間隔</label><input type="range" id="autospeed-slider" min="1.5" max="20" value="2.5" step="0.1"><span id="autospeed-val" class="slider-val"></span></div>
+                <p id="speed-note" class="page-note"></p>
+                <section class="save-manager">
+                    <h2>セーブ</h2>
+                    <div id="save-slot-grid" class="save-slot-grid" aria-label="セーブスロット"></div>
+                    <div id="save-slot-info" class="save-slot-info"></div>
+                    <div class="save-slot-actions">
+                        <button id="btn-save-settings" class="btn">ここにセーブ</button>
+                        <button id="btn-load-slot" class="btn">ここをロード</button>
+                        <button id="btn-delete-slot" class="btn">ここを削除</button>
+                    </div>
+                    <div class="save-file">
+                        <h3>セーブデータのバックアップ</h3>
+                        <p class="page-note">進行状況は、このブラウザの中にしかありません。閲覧データを消したり、別の端末に替えたりすると、なくなります。先に一つダウンロードしておけば、あとでここから戻せます。</p>
+                        <p class="page-note">ファイルには、あなたがつけた名前や書いた手紙が入っています。むやみに人に渡さないでください。</p>
+                        <div class="save-file-row"><button type="button" id="btn-export" class="btn">ダウンロード</button><button type="button" id="btn-import" class="btn">ファイルから戻す</button><input type="file" id="import-file" accept=".json,.txt,application/json,text/plain" hidden></div>
+                        <p id="save-file-note" class="page-note" role="status"></p>
+                    </div>
+                </section>
+                <div class="setting-buttons">
+                    <button id="btn-fullscreen" class="btn">全画面</button>
+                    <p class="page-note">配信者モードで黒く塗りつぶすのは、不快に感じるおそれのある文章だけです。</p>
+                    <button id="btn-clear-save" class="btn danger">すべての記録を消す</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gallery-screen" class="screen page hidden">
+            <div class="page-inner">
+                <header class="page-head"><h1>秋葉蒔を殺す十の方法　<span id="ending-progress"></span></h1><button id="btn-back-gallery" class="btn">戻る</button></header>
+                <p id="gallery-hint" class="page-note"></p>
+                <div id="gallery-grid" class="gallery-grid"></div>
+                <div id="gallery-side" class="gallery-side"></div>
+                <h2 class="cg-title">見た光景　<span id="cg-count"></span></h2>
+                <div id="cg-wall" class="cg-wall"></div>
+            </div>
+        </div>
+
+        <div id="chars-screen" class="screen page hidden">
+            <div class="page-inner">
+                <header class="page-head"><h1>部員名簿</h1><div class="head-pair"><button id="btn-chat" class="btn">トーク</button><button id="btn-back-chars" class="btn">戻る</button></div></header>
+                <p id="chars-subtitle" class="page-note"></p>
+                <div id="roster" class="roster"></div>
+                <article id="roster-detail" class="roster-detail hidden" aria-live="polite"></article>
+            </div>
+        </div>
+
+        <div id="gameplay-screen" class="screen hidden">
+            <div id="scene-bg" class="scene-bg" aria-hidden="true"></div>
+            <div id="scene-cg" class="scene-cg" aria-hidden="true"></div>
+            <div id="gameplay-stage" class="gameplay-stage solo-mode">
+                <aside id="character-stage" class="character-stage hidden">
+                    <img id="character-portrait-img" class="character-portrait-img" src="" alt="" decoding="async">
+                </aside>
+                <div class="story-column">
+                    <p class="scene-line"><span id="phase-indicator"></span><span id="scene-location"></span></p>
+                    <div id="nameplate" class="nameplate hidden" aria-live="polite">
+                        <strong id="character-name"></strong>
+                        <small id="character-role"></small>
+                    </div>
+                    <div id="text-container" class="text-container">
+                        <div id="history-log" hidden></div>
+                        <div id="current-text"></div>
+                        <span id="caret" class="caret" hidden></span>
+                    </div>
+                    <div id="choices-container" class="choices-container hidden" role="group" aria-label="選択肢"></div>
+                    <div id="advance-prompt" class="advance-prompt hidden" aria-hidden="true"><span>つづける</span></div>
+                </div>
+            </div>
+            <div id="bug-flood-container"></div>
+            <div id="idle-watcher" class="idle-watcher hidden" aria-hidden="true"><p id="idle-watcher-text"></p></div>
+            <div id="white-door-scene" class="white-door-scene hidden" aria-label="暗闇の果ての白いドア">
+                <button id="btn-white-door" class="white-door" type="button" aria-label="白いドアを開ける"><span class="white-door-knob"></span></button>
+                <p></p>
+            </div>
+            <div id="log-overlay" class="log-overlay hidden" role="dialog" aria-modal="true" aria-label="履歴">
+                <div class="log-bar">
+                    <div id="log-tabs" class="log-tabs" role="group" aria-label="絞り込み"></div>
+                    <button id="log-top" class="log-tool" type="button">上へ</button>
+                    <button id="btn-close-log" class="log-tool log-close" type="button">閉じる</button>
+                </div>
+                <div id="log-content" class="log-content" tabindex="-1"></div>
+            </div>
+            <div class="ui-controls">
+                <button id="btn-roster" class="control-btn">名簿</button>
+                <button id="btn-log" class="control-btn">履歴</button>
+                <button id="btn-game-board" class="control-btn" hidden>黒板</button>
+                <button id="btn-save" class="control-btn">セーブ</button>
+                <button id="btn-load-game" class="control-btn">ロード</button>
+                <button id="btn-auto" class="control-btn">オート</button>
+                <button id="btn-skip" class="control-btn">早送り</button>
+                <button id="btn-game-settings" class="control-btn">設定</button>
+                <button id="btn-menu" class="control-btn">終わる</button>
+            </div>
+        </div>
+        <div id="quick-save-overlay" class="quick-save-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quick-save-title">
+            <div class="quick-save-panel">
+                <div class="page-head"><h2 id="quick-save-title">どこにセーブする？</h2><button id="btn-close-quick-save" class="btn" type="button">キャンセル</button></div>
+                <p id="quick-save-note" class="page-note" hidden>まだセーブがありません。ゲーム中に「セーブ」を押すと、ここに入ります。</p>
+                <div id="quick-save-grid" class="save-slot-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="story.js?v=b7140b11"></script>
+    <script src="arg/data/chart.js?v=b7140b11"></script>
+    <script src="arg/data/scrawl-map.js?v=b7140b11"></script>
+    <script src="arg/scripts/scrawl.js?v=b7140b11"></script>
+    <script src="arg/scripts/door.js?v=b7140b11"></script>
+    <script src="narrative.js?v=b7140b11"></script>
+    <script src="arg/scripts/sound.js?v=b7140b11"></script>
+    <script src="arg/scripts/voices.js?v=b7140b11"></script>
+    <script src="arg/data/support.js?v=b7140b11"></script>
+    <script src="arg/data/chat.js?v=b7140b11"></script>
+    <script src="arg/data/speak.js?v=b7140b11"></script>
+    <script src="arg/scripts/phone.js?v=b7140b11"></script>
+    <script src="script.js?v=b7140b11"></script>
+    <script src="arg/scripts/ready.js?v=b7140b11"></script>
+    <script src="arg/scripts/backup.js?v=b7140b11"></script>
+    <script src="arg/scripts/family.js?v=b7140b11"></script>
+    <script src="arg/scripts/flesh.js?v=b7140b11"></script>
+    <script src="arg/scripts/real.js?v=b7140b11"></script>
+    <script src="arg/scripts/feel.js?v=b7140b11"></script>
+    <script src="arg/scripts/scares.js?v=b7140b11"></script>
+    <script src="arg/scripts/tint.js?v=b7140b11"></script>
+    <script src="arg/scripts/bend.js?v=b7140b11"></script>
+    <script src="arg/scripts/face.js?v=b7140b11"></script>
+    <script src="arg/data/full.js?v=b7140b11"></script>
+    <script src="arg/scripts/blood.js?v=b7140b11"></script>
+    <script src="arg/scripts/gross.js?v=b7140b11"></script>
+    <script src="arg/scripts/more.js?v=b7140b11"></script>
+    <script src="arg/scripts/hers.js?v=b7140b11"></script>
+    <script src="arg/scripts/rot.js?v=b7140b11"></script>
+    <script src="arg/scripts/timed.js?v=b7140b11"></script>
+    <script src="arg/scripts/arcade.js?v=b7140b11"></script>
+    <script src="arg/scripts/quiet.js?v=b7140b11"></script>
+    <script src="arg/scripts/stay.js?v=b7140b11"></script>
+    <script src="arg/scripts/beyond.js?v=b7140b11"></script>
+    <script src="arg/scripts/murmur.js?v=b7140b11"></script>
+    <script src="arg/scripts/linger.js?v=b7140b11"></script>
+    <script src="arg/scripts/still.js?v=b7140b11"></script>
+    <script src="arg/scripts/unsaid.js?v=b7140b11"></script>
+    <script src="arg/scripts/day.js?v=b7140b11"></script>
+    <script src="arg/data/board.js?v=b7140b11"></script>
+    <script src="arg/data/board-map.js?v=b7140b11"></script>
+    <script src="arg/scripts/board.js?v=b7140b11"></script>
+    <script src="arg/scripts/aside.js?v=b7140b11"></script>
+    <script src="arg/scripts/held.js?v=b7140b11"></script>
+    <script src="arg/scripts/pace.js?v=b7140b11"></script>
+    <script src="arg/scripts/curtain.js?v=b7140b11"></script>
+    <script src="arg/scripts/proof.js?v=b7140b11"></script>
+    <script src="arg/data/eleventh.js?v=b7140b11"></script>
+    <script src="arg/scripts/eleventh.js?v=b7140b11"></script>
+    <script src="arg/scripts/back.js?v=b7140b11"></script>
+    <script src="arg/data/arg-manifest.js?v=b7140b11"></script>
+    <script src="arg/scripts/arg-bridge.js?v=b7140b11"></script>
+</body>
+</html>

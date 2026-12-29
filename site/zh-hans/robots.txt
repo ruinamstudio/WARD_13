@@ -1,0 +1,15 @@
+User-agent: *
+Disallow: /家/
+
+# 證據不足的，不用再爬了。
+Disallow: /▒▒地方檢察署/▒▒年度/▒字第▒▒▒▒▒號
+
+# 這裡沒有家。
+# 網站上找不到，是因為沒有放上來。放上來會給人添麻煩。
+# 寫這些字的人，把它留在寫字的地方。
+#
+# （一／五　我）
+#
+# ここに家はありません。文字を書いた人は、文字を書く場所にそれを置いていきました。（一／五　嫌）
+# There is no home here. Whoever wrote these words left it in the place where words are written. (1/5  I)
+# 여기에 집은 없습니다. 이 글을 쓴 사람은, 글을 쓰는 곳에 그걸 두고 갔습니다. (1／5　싫)

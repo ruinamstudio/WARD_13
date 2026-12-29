@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><script>window.W13_LANG="ja";window.W13_LANG_DIR=""</script><script src="scripts/lang.js?v=b7140b11"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>給付金申請書</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e3e6e1;color:#1d2322;font-family:"Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo,sans-serif}header{padding:14px 20px;background:#2f4f4b;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:#fff;padding:10px 0}
+main{max-width:760px;margin:24px auto 80px;padding:30px clamp(18px,5vw,48px) 40px;background:#fffef8}h1{margin:0;font-size:1.9rem}.no{margin:4px 0 22px;color:#57625f}fieldset{border:0;margin:0;padding:18px 0;border-top:1px solid #bcc5c0}legend{padding:0;font-weight:600;font-size:1.1rem;line-height:1.6;float:left;width:100%;margin-bottom:10px}textarea,input{clear:both;display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid #6f7c78;background:#fff;font:inherit;font-size:1.05rem;resize:vertical}input[readonly]{background:#eceee9}fieldset small{display:block;margin-top:8px;color:#a3182a;line-height:1.6;font-size:.98rem}button{width:100%;min-height:60px;margin-top:22px;border:0;background:#2f4f4b;color:#fff;font:inherit;font-size:1.2rem;cursor:var(--hand,pointer)}button:focus-visible,textarea:focus-visible{outline:3px solid #a3182a;outline-offset:2px}
+.fine{background:#fff;border:2px solid #2f4f4b;color:#2f4f4b;animation:nd 5s infinite}@keyframes nd{0%,90%,100%{transform:none}93%{transform:rotate(-1.2deg)}96%{transform:rotate(1.2deg)}}.stamp.ok{border-color:#1d6b4c;color:#1d6b4c;font-size:3rem}.stamp.fall{animation:fall .7s forwards}@keyframes fall{to{transform:translateY(60px) rotate(18deg);opacity:0}}@media(prefers-reduced-motion:reduce){.fine{animation:none}}
+.turn{display:block;margin-top:16px;padding:18px;border:3px solid #b3121d;color:#4b1015;text-align:center;font-size:1.05rem;text-decoration:none}.turn b{display:block;color:#b3121d;font-size:1.7rem}
+.stamp{display:block;width:max-content;margin:30px auto 0;padding:6px 30px;border:8px solid #b3121d;color:#b3121d;font-size:3.6rem;font-weight:700;rotate:-9deg}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+header a{white-space:nowrap}header span{text-wrap:balance}
+</style>
+</head>
+<!--
+  八回目、彼女はもう来なかった。
+担当者はシステムで「終了」を押した。理由は「問題解決済み」を選んだ。
+-->
+<body>
+<header><span>福祉給付金　オンライン申請</span><a href="index.html">病院トップへ戻る</a></header>
+<main><h1>給付金申請書</h1><p class="no">受付番号　<span id="no">0413</span>　すべての項目にご記入ください。空欄がある場合は受理できません。</p><form id="f"></form></main>
+<script>
+// 填的字只留在這個畫面上，不會儲存，也不會送出。
+const ASK = [
+  ['申請者', '', '秋葉蒔'], ['どこを、どうされましたか？', 'もう少しはっきり書いてください。担当者には意味が分かりません。'], ['そのとき「嫌だ」と言いましたか？', '言った場合は録音を添付してください。言わなかった場合は、その理由をご説明ください。'], ['なぜすぐに通報しなかったのですか？', '「怖かった」は理由になりません。書き直してください。'], ['お見受けしたところ普通ですが、なぜ申請を？', '知能検査にも問題はありません。もう一度ご説明ください。'], ['大きな病院に通い始めて半年以上たっていますか？', '半年未満では申請できません。申請後、最低四か月かかります。'], ['なぜちゃんと働いて稼がないのですか？', 'この予算は皆さまの税金でまかなわれています。'],
+  ['学校には通えていますよね。どこに支障が出ているのかご説明ください。', '笑える方、食事ができる方は、支障なしとみなします。'], ['ご両親の収入と名義の不動産', 'あなたの収入はご両親と合算されます。ご両親の収入が高く、持ち家もあるため、低所得世帯には該当しません。'], ['家を出た理由', '精神的な虐待は証明が困難です。この項目は考慮しません。'], ['家賃補助もあわせて申請しますか？', '半年以内に通らないのは通常のことです。お問い合わせはご遠慮ください。'], ['ご家族の同意書を添付してください。', 'ご家族：「もうその話はやめて。」この項目は不同意とみなします。'], ['相手方の説明を添付してください。', '相手方は、あなたの意思だったと話しています。これについてご説明ください。'], ['今も痛みが続いていることを証明してください。', '三か月以内に発行されたものに限ります。'], ['以上の内容を、もう一度、ご自身の口でお話しください。', '受付時間内にご本人がお越しください。担当者は本日お休みです。']
+];
+const f = document.getElementById('f'), no = document.getElementById('no'); let at = 0, round = 0;
+function add() {
+  const [q, note, fixed] = ASK[at], set = document.createElement('fieldset'), id = `q${round}_${at}`;
+  set.innerHTML = `<legend><label for="${id}">${at + 1}. ${q}</label></legend>${fixed ? `<input id="${id}" value="${fixed}" readonly>` : `<textarea id="${id}" rows="2"></textarea>`}`; f.insertBefore(set, go); at += 1;
+  if (fixed) return add(); set.scrollIntoView({ behavior: 'smooth', block: 'center' }); set.querySelector('textarea').focus({ preventScroll: true }); set.dataset.note = note;
+}
+const go = document.createElement('button'); go.type = 'submit'; go.textContent = '送信'; f.appendChild(go);
+f.onsubmit = e => {
+  e.preventDefault(); const set = [...f.querySelectorAll('fieldset')].pop(), box = set.querySelector('textarea');
+  if (!box.value.trim()) { set.querySelector('small')?.remove(); set.insertAdjacentHTML('beforeend', '<small role="alert">未記入です。</small>'); box.focus(); return; }
+  set.querySelector('small')?.remove(); if (set.dataset.note) set.insertAdjacentHTML('beforeend', `<small role="alert">${set.dataset.note}</small>`); box.readOnly = true;
+  if (at < ASK.length) { go.textContent = '書類に不備があります。続けてご記入ください'; add(); return; }
+  go.remove(); f.insertAdjacentHTML('beforeend', `<strong class="stamp">差し戻し</strong><p style="text-align:center;font-size:1.15rem;line-height:1.9">理由：${['元気そうに見える。', '五体満足。', '同情を引こうとしている疑い。'][Math.min(round, 2)]}</p><p style="text-align:center;line-height:1.9">性暴力被害者給付金（再申請）<br><b>発送済み</b>　しばらくお待ちください<br><span id="mail">受信トレイ：0件</span></p>`);
+  const again = document.createElement('button'); again.type = 'button'; again.textContent = 'もう一度申請する'; again.onclick = () => { round += 1; at = 0; no.textContent = String(413 + round * 174).padStart(4, '0'); f.innerHTML = ''; go.textContent = '送信'; f.appendChild(go); scrollTo(0, 0); add(); }; f.appendChild(again);
+  const fine = document.createElement('button'); fine.type = 'button'; fine.className = 'fine'; fine.textContent = '大丈夫だよ'; fine.onclick = () => accept(); f.appendChild(fine);
+  if (round >= 1) { const turn = document.createElement('a'); turn.href = 'refuse.html'; turn.className = 'turn'; turn.innerHTML = '窓口の中には誰もいません。<b>今度はあなたが押す番</b>'; f.appendChild(turn); (f.lastChild).scrollIntoView({ block: 'end' }); return; }
+  fine.scrollIntoView({ block: 'end' });
+};
+// 只有這一句，不用補件
+function accept() {
+  f.innerHTML = '<strong class="stamp ok">受理済み</strong><p style="text-align:center;font-size:1.15rem;line-height:2">受理時間：0.4秒<br>申請内容：大丈夫だよ<br>審査意見：内容に不備なし。態度良好。追加書類は不要。<br><b>本件は終了しました。ご協力ありがとうございました。</b></p><p style="text-align:center;font-size:1.1rem;line-height:2;margin-top:34px">……なんだ、こう書くだけでよかったんだ。<br>もっと早く知ってたら、一問目からこう書いたのに。</p>';
+  try { const d = JSON.parse(localStorage.getItem('ward13_odd') || '{}'); if (!d.form) { d.form = Date.now(); localStorage.setItem('ward13_odd', JSON.stringify(d)); f.insertAdjacentHTML('beforeend', '<a class="turn" href="index.html#mai">彼女が書き留めました。<b>蒔の手紙がひとつ増えました</b></a>'); } } catch { }
+  f.insertAdjacentHTML('beforeend', '<a class="turn" href="refuse.html">窓口の中には誰もいません。<b>今度はあなたが押す番</b></a>'); f.querySelector('.stamp').scrollIntoView({ block: 'center' });
+}
+add();
+// 一直都是 0 封。
+</script>
+</body>
+</html>

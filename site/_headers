@@ -1,0 +1,8 @@
+/assets/*
+  X-Robots-Tag: noindex
+/*/assets/*
+  X-Robots-Tag: noindex
+/arg/assets/*
+  X-Robots-Tag: noindex
+/pass/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>window.W13_LANG="en";window.W13_LANG_DIR="en/"</script><script src="scripts/lang.js?v=b7140b11"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Assistance Application</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e3e6e1;color:#1d2322;font-family:"Helvetica Neue", Arial, "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}header{padding:14px 20px;background:#2f4f4b;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:#fff;padding:10px 0}
+main{max-width:760px;margin:24px auto 80px;padding:30px clamp(18px,5vw,48px) 40px;background:#fffef8}h1{margin:0;font-size:1.9rem}.no{margin:4px 0 22px;color:#57625f}fieldset{border:0;margin:0;padding:18px 0;border-top:1px solid #bcc5c0}legend{padding:0;font-weight:600;font-size:1.1rem;line-height:1.6;float:left;width:100%;margin-bottom:10px}textarea,input{clear:both;display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid #6f7c78;background:#fff;font:inherit;font-size:1.05rem;resize:vertical}input[readonly]{background:#eceee9}fieldset small{display:block;margin-top:8px;color:#a3182a;line-height:1.6;font-size:.98rem}button{width:100%;min-height:60px;margin-top:22px;border:0;background:#2f4f4b;color:#fff;font:inherit;font-size:1.2rem;cursor:var(--hand,pointer)}button:focus-visible,textarea:focus-visible{outline:3px solid #a3182a;outline-offset:2px}
+.fine{background:#fff;border:2px solid #2f4f4b;color:#2f4f4b;animation:nd 5s infinite}@keyframes nd{0%,90%,100%{transform:none}93%{transform:rotate(-1.2deg)}96%{transform:rotate(1.2deg)}}.stamp.ok{border-color:#1d6b4c;color:#1d6b4c;font-size:3rem}.stamp.fall{animation:fall .7s forwards}@keyframes fall{to{transform:translateY(60px) rotate(18deg);opacity:0}}@media(prefers-reduced-motion:reduce){.fine{animation:none}}
+.turn{display:block;margin-top:16px;padding:18px;border:3px solid #b3121d;color:#4b1015;text-align:center;font-size:1.05rem;text-decoration:none}.turn b{display:block;color:#b3121d;font-size:1.7rem}
+.stamp{display:block;width:max-content;margin:30px auto 0;padding:6px 30px;border:8px solid #b3121d;color:#b3121d;font-size:3.6rem;font-weight:700;rotate:-9deg}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+header a{white-space:nowrap}header span{text-wrap:balance}
+</style>
+</head>
+<!--
+  The eighth time, she didn't come back.
+The caseworker clicked “Close case.” For the reason, they picked “Issue resolved.”
+-->
+<body>
+<header><span>Social Assistance: Online Application</span><a href="index.html">Back to hospital home</a></header>
+<main><h1>Assistance Application</h1><p class="no">Case No. <span id="no">0413</span>. Please complete every field. Incomplete forms will not be accepted.</p><form id="f"></form></main>
+<script>
+// 填的字只留在這個畫面上，不會儲存，也不會送出。
+const ASK = [
+  ['Applicant', '', 'Mai Akiba'], ['Where were you touched, and how?', 'Please be clearer. The caseworker can\'t tell what you mean.'], ['Did you say “no” at the time?', 'If yes, attach a recording. If no, explain why not.'], ['Why didn\'t you report it right away?', '“I was scared” is not a reason. Please try again.'], ['You seem perfectly normal. Why are you applying?', 'Your IQ test came back fine too. Please explain again.'], ['Have you been treated at a major hospital for at least six months?', 'You can\'t apply with less than six months. Processing takes at least four months.'], ['Why don\'t you just get a proper job?', 'These funds come from taxpayers\' money.'],
+  ['You\'re still attending school. Please explain how you\'ve been affected.', 'Applicants who can smile and eat are considered unaffected.'], ['Parents\' income and property', 'Your income is counted together with your parents\'. They earn too much and own a home, so you don\'t qualify as low-income.'], ['Reason for leaving home', 'Emotional abuse is hard to prove. This item will not be considered.'], ['Are you also applying for rent assistance?', 'It\'s normal not to hear back within six months. Please do not call to ask.'], ['Please attach your family\'s consent form.', 'Your family says: “Stop bringing it up.” This will be treated as refusal.'], ['Please attach a statement from the other party.', 'The other party says you were willing. Please account for this.'], ['Please prove that you are still in pain.', 'Proof must be dated within the last three months.'], ['Now please say all of the above again, out loud, in your own words.', 'Come in person during office hours. The caseworker is out today.']
+];
+const f = document.getElementById('f'), no = document.getElementById('no'); let at = 0, round = 0;
+function add() {
+  const [q, note, fixed] = ASK[at], set = document.createElement('fieldset'), id = `q${round}_${at}`;
+  set.innerHTML = `<legend><label for="${id}">${at + 1}. ${q}</label></legend>${fixed ? `<input id="${id}" value="${fixed}" readonly>` : `<textarea id="${id}" rows="2"></textarea>`}`; f.insertBefore(set, go); at += 1;
+  if (fixed) return add(); set.scrollIntoView({ behavior: 'smooth', block: 'center' }); set.querySelector('textarea').focus({ preventScroll: true }); set.dataset.note = note;
+}
+const go = document.createElement('button'); go.type = 'submit'; go.textContent = 'Submit'; f.appendChild(go);
+f.onsubmit = e => {
+  e.preventDefault(); const set = [...f.querySelectorAll('fieldset')].pop(), box = set.querySelector('textarea');
+  if (!box.value.trim()) { set.querySelector('small')?.remove(); set.insertAdjacentHTML('beforeend', '<small role="alert">Left blank.</small>'); box.focus(); return; }
+  set.querySelector('small')?.remove(); if (set.dataset.note) set.insertAdjacentHTML('beforeend', `<small role="alert">${set.dataset.note}</small>`); box.readOnly = true;
+  if (at < ASK.length) { go.textContent = 'Incomplete. Please keep filling this in'; add(); return; }
+  go.remove(); f.insertAdjacentHTML('beforeend', `<strong class="stamp">Rejected</strong><p style="text-align:center;font-size:1.15rem;line-height:1.9">Reason: ${['Looks perfectly fine.', 'Able-bodied.', 'Applicant appears to be playing the victim.'][Math.min(round, 2)]}</p><p style="text-align:center;line-height:1.9">Sexual violence assistance (re-filed)<br><b>Mailed</b>. Please be patient<br><span id="mail">Inbox: 0</span></p>`);
+  const again = document.createElement('button'); again.type = 'button'; again.textContent = 'Apply again'; again.onclick = () => { round += 1; at = 0; no.textContent = String(413 + round * 174).padStart(4, '0'); f.innerHTML = ''; go.textContent = 'Submit'; f.appendChild(go); scrollTo(0, 0); add(); }; f.appendChild(again);
+  const fine = document.createElement('button'); fine.type = 'button'; fine.className = 'fine'; fine.textContent = 'I\'m fine'; fine.onclick = () => accept(); f.appendChild(fine);
+  if (round >= 1) { const turn = document.createElement('a'); turn.href = 'refuse.html'; turn.className = 'turn'; turn.innerHTML = 'There\'s no one inside the window.<b>Your turn to stamp</b>'; f.appendChild(turn); (f.lastChild).scrollIntoView({ block: 'end' }); return; }
+  fine.scrollIntoView({ block: 'end' });
+};
+// 只有這一句，不用補件
+function accept() {
+  f.innerHTML = '<strong class="stamp ok">Accepted</strong><p style="text-align:center;font-size:1.15rem;line-height:2">Processing time: 0.4 seconds<br>Statement: I\'m fine<br>Reviewer\'s comments: Complete. Good attitude. No further documents required.<br><b>This case is now closed. Thank you for your cooperation.</b></p><p style="text-align:center;font-size:1.1rem;line-height:2;margin-top:34px">...So all I had to do was write it like this.<br>If I\'d known, I would have written it this way from the very first question.</p>';
+  try { const d = JSON.parse(localStorage.getItem('ward13_odd') || '{}'); if (!d.form) { d.form = Date.now(); localStorage.setItem('ward13_odd', JSON.stringify(d)); f.insertAdjacentHTML('beforeend', '<a class="turn" href="index.html#mai">She wrote it down.<b>Mai\'s letter has a new part</b></a>'); } } catch { }
+  f.insertAdjacentHTML('beforeend', '<a class="turn" href="refuse.html">There\'s no one inside the window.<b>Your turn to stamp</b></a>'); f.querySelector('.stamp').scrollIntoView({ block: 'center' });
+}
+add();
+// 一直都是 0 封。
+</script>
+</body>
+</html>

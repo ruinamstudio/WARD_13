@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8"><script>window.W13_LANG="ko";window.W13_LANG_DIR="ko/"</script><script src="arg/scripts/lang.js?v=b7140b11"></script><link rel="icon" type="image/png" href="arg/assets/img/favicon.png">
+    <script src="arg/scripts/entry-route.js?v=b7140b11"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="WARD_13／虫單蟲虫虫虫: 심리 공포 비주얼 노벨. 작가의 실제 경험을 바탕으로 하되, 인물과 사건은 재구성하고 허구화했습니다.">
+    <meta property="og:title" content="WARD_13／虫單蟲虫虫虫">
+    <meta property="og:description" content="아픔이 진짜인 건, 거기 사랑도 있었기 때문이다.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ward-13.ruinamstudio.workers.dev/assets/share.jpg">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0d0a0c">
+    <title>WARD_13／虫單蟲虫虫虫</title>
+    <link rel="stylesheet" href="style.css?v=b7140b11">
+    <link rel="stylesheet" href="arg/styles/scrawl.css?v=b7140b11">
+    <link rel="stylesheet" href="arg/styles/scares.css?v=b7140b11">
+    <link rel="stylesheet" href="arg/styles/curtain.css?v=b7140b11">
+    <link rel="stylesheet" href="arg/styles/board.css?v=b7140b11">
+</head>
+<body>
+    <!--
+        이런 데까지 뒤져 보는구나.
+
+        그래. 그럼 게임에 안 쓴 얘기 하나 해 줄게.
+
+        나중에 많은 사람이 물었다. 그때 무슨 생각을 했냐고.
+무서웠다고, 아팠다고, 죽고 싶었다고 말해 주길 바라는 것 같았다.
+
+        사실은, 앞으로 어떻게 살아가야 하나, 하고 생각하고 있었다. 나는 살아 있는 시체나 다름없었다.
+
+        (명부에 적힌 이름은 열둘. 딱 두 개만 그 애 글씨가 아니다. 콘솔에서 뒤집어 볼 수 있다.)
+
+        집에는 아직 사람이 있다. 이름을 부르면 나온다.
+    -->
+    <div id="game-container">
+
+        <div id="phone-screen" class="screen active">
+            <div class="phone-shell" aria-label="휴대폰 채팅 기록">
+                <header class="phone-header">
+                    <strong id="phone-group-name">동아리 (11)</strong>
+<small id="phone-online-count">9명 접속 중</small>
+                </header>
+                <div id="phone-chat" class="phone-chat" role="button" tabindex="0" aria-label="눌러서 다음 메시지 읽기"></div>
+                <div id="phone-typing" class="phone-typing hidden" aria-hidden="true"><em id="phone-typing-text"></em></div>
+                <footer class="phone-actions">
+                    <p id="phone-tap-hint" class="phone-tap-hint">화면을 눌러 다음으로</p>
+                    <button id="btn-open-archive" class="phone-primary" disabled>첨부 파일 열기</button>
+                    <button id="btn-skip-chat" class="phone-skip">건너뛰기</button>
+                </footer>
+            </div>
+        </div>
+
+        <script>(function(){var b,f=function(e){var t=e.target.closest&&e.target.closest('#btn-skip-chat');if(t){b=t;t.style.opacity='.5'}};addEventListener('click',f,true);window.W13First=function(){removeEventListener('click',f,true);if(b){b.style.opacity='';b.click()}}})()</script>
+        <div id="warning-screen" class="screen hidden">
+            <div class="warning-sheet">
+                <div class="lang-row" data-lang-row hidden></div>
+                <h1 class="warning-title">WARNING:<br>PSYCHOLOGICAL HORROR</h1>
+                <p>이 작품에는 다음과 같은 내용이 포함되어 있으며, 극심한 불쾌감이나 불안, 트라우마 반응을 일으킬 수 있습니다.</p>
+                <ul class="warning-list">
+                    <li>자살 충동 및 자해</li>
+                    <li>동의 없는 성행위와 성폭력에 대한 1인칭 회상</li>
+                    <li>의료 남용 및 약물 의존</li>
+                    <li>강한 해리 및 정신적 공포 묘사</li>
+                    <li>갑작스러운 소리와 화면 점멸</li>
+                </ul>
+                <p>심리적으로 불안정하신 분, 만 18세 미만인 분은 이용하지 마세요.<br>플레이 중 불편함을 느끼신다면 <strong>즉시 페이지를 닫고</strong> 전문가의 도움을 받으세요.</p>
+                <div class="warning-actions">
+                    <button id="btn-enter" class="btn btn-solid">만 18세 이상이고 심리 상태가 안정적이며, <br>위험을 감수하겠습니다</button>
+                    <a id="btn-leave" class="btn" href="arg/index.html">사이트 나가기</a>
+                </div>
+                <div class="disclaimer">
+                    <p>작가의 실제 경험을 바탕으로 하되, 인물과 사건은 재구성하고 허구화했습니다. 등장인물은 모두 성인입니다.</p>
+                    <p class="verse">“작열하던 태양은 스러지고, 사랑은 재가 되니,<br>광기에 떨어진 자, 영겁토록 돌아오지 못하리라.”</p>
+                    <p>아픔이 진짜인 건, 거기 사랑도 있었기 때문이다.</p>
+                    <p class="patient-note">Patient insists that the figures resemble "idols from Odaiba."<br>This symptom has been documented.<br>Further discussion is not recommended.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="title-screen" class="screen hidden">
+            <div class="title-block">
+                <h1 class="game-title">WARD_13</h1>
+                <p class="subtitle">虫單蟲虫虫虫</p>
+            </div>
+            <nav class="menu" aria-label="메인 메뉴">
+                <button id="btn-start" class="menu-btn">시작</button>
+                <button id="btn-load" class="menu-btn">이어하기</button>
+                <button id="btn-load-menu" class="menu-btn">불러오기</button>
+                <button id="btn-chars" class="menu-btn">명부</button>
+                <button id="btn-board" class="menu-btn">칠판</button>
+                <button id="btn-gallery" class="menu-btn">엔딩</button>
+                <button id="btn-settings" class="menu-btn">설정</button>
+            </nav>
+            <aside id="support-door-panel" class="support-door-panel hidden" aria-hidden="true">
+                <p>더 완전한 《WARD_13》이 보고 싶어?<br>그럼 13번 환자가 되어 줘.</p>
+                <p>번역: 빈털터리지만 그래도 계속 만들고 싶어요.</p>
+                <a id="support-door-link" class="support-door-link" href="arg/donate.html" target="_blank" rel="noopener noreferrer" hidden>커피 한 잔 사주기</a>
+                <p id="support-door-soon">후원 창구는 아직 준비 중이에요. 지금은 돈 안 내셔도 돼요.</p>
+                <small>작가의 창작을 후원하는 것이며, 공익 기부가 아닙니다.</small>
+<small id="support-door-status">주머니 사정부터 살펴 주세요. 정말 후원하고 싶을 때만으로 충분해요. 모두 평안하고 행복하길 바랍니다.</small>
+            </aside>
+            <div class="title-foot">
+                <p id="reader-clearance" class="reader-clearance"></p>
+                <p><a href="PRIVACY.md" target="_blank" rel="noopener noreferrer">개인정보 안내</a></p>
+                <p class="contact"><span>버그 제보・협업 문의</span> <a href="mailto:ruinamstudio@gmail.com">ruinamstudio@gmail.com</a></p>
+                <p class="artist">메인 일러스트 <span lang="ko">차라랑</span>　의뢰 작업</p>
+                <p id="credits-easter-egg" class="credits-clickable" role="button" tabindex="0">만든 사람　아키바 마이</p>
+            </div>
+        </div>
+
+        <div id="settings-screen" class="screen page hidden">
+            <div class="page-inner">
+                <header class="page-head"><h1>설정</h1><button id="btn-back-settings" class="btn">돌아가기</button></header>
+                <div class="setting-item" hidden><label for="lang-select">언어</label><select id="lang-select" data-lang></select></div>
+                <div class="setting-item"><label for="brightness-slider">화면 밝기</label><input type="range" id="brightness-slider" min="30" max="200" value="100" step="1"><span id="brightness-val" class="slider-val">100%</span></div>
+                <div class="setting-item"><label for="volume-bed">배경 소리</label><input type="range" id="volume-bed" min="0" max="100" step="1"><span id="volume-bed-val" class="slider-val"></span></div>
+                <div class="setting-item"><label for="volume-fx">공포 효과음</label><input type="range" id="volume-fx" min="0" max="100" step="1"><span id="volume-fx-val" class="slider-val"></span></div>
+                <div class="setting-item pace"><span id="gap-label">줄 간격</span><div class="pace-row" role="group" aria-labelledby="gap-label"><button type="button" class="btn" data-gap="tight">좁게</button><button type="button" class="btn" data-gap="normal">보통</button><button type="button" class="btn" data-gap="loose">넓게</button></div></div>
+                <div id="gap-sample" class="gap-sample" aria-hidden="true"><p>누가 웃고, 누가 노래하고, 누가 뭔가를 태워 먹었다.</p><p>다들 아직 있다.</p><p>다행이다.</p></div>
+                <div class="setting-item pace"><span id="pace-label">읽는 속도</span><div class="pace-row" role="group" aria-labelledby="pace-label"><button type="button" class="btn" data-pace="slow">느리게</button><button type="button" class="btn" data-pace="normal">보통</button><button type="button" class="btn" data-pace="fast">빠르게</button></div></div>
+                <p id="speed-sample" class="speed-sample" aria-hidden="true" data-text="수업이 끝났다. 다들 돌아갔다…… 너, 아직 여기 있어?"></p>
+                <p class="page-note">더 세밀하게 바꾸려면 아래 두 막대를 움직이세요.</p>
+                <div class="setting-item"><label for="typespeed-slider">글자 속도</label><input type="range" id="typespeed-slider" min="5" max="45" value="30" step="1"><span id="typespeed-val" class="slider-val"></span></div>
+                <div class="setting-item"><label for="autospeed-slider">자동 진행 간격</label><input type="range" id="autospeed-slider" min="1.5" max="20" value="2.5" step="0.1"><span id="autospeed-val" class="slider-val"></span></div>
+                <p id="speed-note" class="page-note"></p>
+                <section class="save-manager">
+                    <h2>저장</h2>
+                    <div id="save-slot-grid" class="save-slot-grid" aria-label="저장 슬롯"></div>
+                    <div id="save-slot-info" class="save-slot-info"></div>
+                    <div class="save-slot-actions">
+                        <button id="btn-save-settings" class="btn">이 칸에 저장</button>
+                        <button id="btn-load-slot" class="btn">불러오기</button>
+                        <button id="btn-delete-slot" class="btn">이 칸 비우기</button>
+                    </div>
+                    <div class="save-file">
+                        <h3>저장 데이터 백업</h3>
+                        <p class="page-note">진행 상황은 이 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우거나 기기를 바꾸면 사라집니다. 미리 내려받아 두면, 나중에 여기서 되돌릴 수 있습니다.</p>
+                        <p class="page-note">파일 안에는 당신이 지은 이름과 쓴 편지가 들어 있습니다. 아무에게나 보내지 마세요.</p>
+                        <div class="save-file-row"><button type="button" id="btn-export" class="btn">백업 내려받기</button><button type="button" id="btn-import" class="btn">백업 되돌리기</button><input type="file" id="import-file" accept=".json,.txt,application/json,text/plain" hidden></div>
+                        <p id="save-file-note" class="page-note" role="status"></p>
+                    </div>
+                </section>
+                <div class="setting-buttons">
+                    <button id="btn-fullscreen" class="btn">전체 화면</button>
+                    <p class="page-note">스트리머 모드는 불쾌할 수 있는 글만 검게 가립니다.</p>
+                    <button id="btn-clear-save" class="btn danger">모든 기록 지우기</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gallery-screen" class="screen page hidden">
+            <div class="page-inner">
+                <header class="page-head"><h1>아키바 마이를 죽이는 열 가지 방법　<span id="ending-progress"></span></h1><button id="btn-back-gallery" class="btn">돌아가기</button></header>
+                <p id="gallery-hint" class="page-note"></p>
+                <div id="gallery-grid" class="gallery-grid"></div>
+                <div id="gallery-side" class="gallery-side"></div>
+                <h2 class="cg-title">본 장면　<span id="cg-count"></span></h2>
+                <div id="cg-wall" class="cg-wall"></div>
+            </div>
+        </div>
+
+        <div id="chars-screen" class="screen page hidden">
+            <div class="page-inner">
+                <header class="page-head"><h1>동아리 명부</h1><div class="head-pair"><button id="btn-chat" class="btn">단톡방</button><button id="btn-back-chars" class="btn">돌아가기</button></div></header>
+                <p id="chars-subtitle" class="page-note"></p>
+                <div id="roster" class="roster"></div>
+                <article id="roster-detail" class="roster-detail hidden" aria-live="polite"></article>
+            </div>
+        </div>
+
+        <div id="gameplay-screen" class="screen hidden">
+            <div id="scene-bg" class="scene-bg" aria-hidden="true"></div>
+            <div id="scene-cg" class="scene-cg" aria-hidden="true"></div>
+            <div id="gameplay-stage" class="gameplay-stage solo-mode">
+                <aside id="character-stage" class="character-stage hidden">
+                    <img id="character-portrait-img" class="character-portrait-img" src="" alt="" decoding="async">
+                </aside>
+                <div class="story-column">
+                    <p class="scene-line"><span id="phase-indicator"></span><span id="scene-location"></span></p>
+                    <div id="nameplate" class="nameplate hidden" aria-live="polite">
+                        <strong id="character-name"></strong>
+                        <small id="character-role"></small>
+                    </div>
+                    <div id="text-container" class="text-container">
+                        <div id="history-log" hidden></div>
+                        <div id="current-text"></div>
+                        <span id="caret" class="caret" hidden></span>
+                    </div>
+                    <div id="choices-container" class="choices-container hidden" role="group" aria-label="선택지"></div>
+                    <div id="advance-prompt" class="advance-prompt hidden" aria-hidden="true"><span>이어하기</span></div>
+                </div>
+            </div>
+            <div id="bug-flood-container"></div>
+            <div id="idle-watcher" class="idle-watcher hidden" aria-hidden="true"><p id="idle-watcher-text"></p></div>
+            <div id="white-door-scene" class="white-door-scene hidden" aria-label="어둠 끝의 하얀 문">
+                <button id="btn-white-door" class="white-door" type="button" aria-label="하얀 문을 연다"><span class="white-door-knob"></span></button>
+                <p></p>
+            </div>
+            <div id="log-overlay" class="log-overlay hidden" role="dialog" aria-modal="true" aria-label="지난 대화">
+                <div class="log-bar">
+                    <div id="log-tabs" class="log-tabs" role="group" aria-label="필터"></div>
+                    <button id="log-top" class="log-tool" type="button">맨 위로</button>
+                    <button id="btn-close-log" class="log-tool log-close" type="button">닫기</button>
+                </div>
+                <div id="log-content" class="log-content" tabindex="-1"></div>
+            </div>
+            <div class="ui-controls">
+                <button id="btn-roster" class="control-btn">명부</button>
+                <button id="btn-log" class="control-btn">지난 대화</button>
+                <button id="btn-game-board" class="control-btn" hidden>칠판</button>
+                <button id="btn-save" class="control-btn">저장</button>
+                <button id="btn-load-game" class="control-btn">불러오기</button>
+                <button id="btn-auto" class="control-btn">자동</button>
+                <button id="btn-skip" class="control-btn">빨리 감기</button>
+                <button id="btn-game-settings" class="control-btn">설정</button>
+                <button id="btn-menu" class="control-btn">나가기</button>
+            </div>
+        </div>
+        <div id="quick-save-overlay" class="quick-save-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quick-save-title">
+            <div class="quick-save-panel">
+                <div class="page-head"><h2 id="quick-save-title">어디에 저장할까?</h2><button id="btn-close-quick-save" class="btn" type="button">취소</button></div>
+                <p id="quick-save-note" class="page-note" hidden>아직 저장한 게 없습니다. 게임 중에 “저장”을 누르면 여기에 들어옵니다.</p>
+                <div id="quick-save-grid" class="save-slot-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="story.js?v=b7140b11"></script>
+    <script src="arg/data/chart.js?v=b7140b11"></script>
+    <script src="arg/data/scrawl-map.js?v=b7140b11"></script>
+    <script src="arg/scripts/scrawl.js?v=b7140b11"></script>
+    <script src="arg/scripts/door.js?v=b7140b11"></script>
+    <script src="narrative.js?v=b7140b11"></script>
+    <script src="arg/scripts/sound.js?v=b7140b11"></script>
+    <script src="arg/scripts/voices.js?v=b7140b11"></script>
+    <script src="arg/data/support.js?v=b7140b11"></script>
+    <script src="arg/data/chat.js?v=b7140b11"></script>
+    <script src="arg/data/speak.js?v=b7140b11"></script>
+    <script src="arg/scripts/phone.js?v=b7140b11"></script>
+    <script src="script.js?v=b7140b11"></script>
+    <script src="arg/scripts/ready.js?v=b7140b11"></script>
+    <script src="arg/scripts/backup.js?v=b7140b11"></script>
+    <script src="arg/scripts/family.js?v=b7140b11"></script>
+    <script src="arg/scripts/flesh.js?v=b7140b11"></script>
+    <script src="arg/scripts/real.js?v=b7140b11"></script>
+    <script src="arg/scripts/feel.js?v=b7140b11"></script>
+    <script src="arg/scripts/scares.js?v=b7140b11"></script>
+    <script src="arg/scripts/tint.js?v=b7140b11"></script>
+    <script src="arg/scripts/bend.js?v=b7140b11"></script>
+    <script src="arg/scripts/face.js?v=b7140b11"></script>
+    <script src="arg/data/full.js?v=b7140b11"></script>
+    <script src="arg/scripts/blood.js?v=b7140b11"></script>
+    <script src="arg/scripts/gross.js?v=b7140b11"></script>
+    <script src="arg/scripts/more.js?v=b7140b11"></script>
+    <script src="arg/scripts/hers.js?v=b7140b11"></script>
+    <script src="arg/scripts/rot.js?v=b7140b11"></script>
+    <script src="arg/scripts/timed.js?v=b7140b11"></script>
+    <script src="arg/scripts/arcade.js?v=b7140b11"></script>
+    <script src="arg/scripts/quiet.js?v=b7140b11"></script>
+    <script src="arg/scripts/stay.js?v=b7140b11"></script>
+    <script src="arg/scripts/beyond.js?v=b7140b11"></script>
+    <script src="arg/scripts/murmur.js?v=b7140b11"></script>
+    <script src="arg/scripts/linger.js?v=b7140b11"></script>
+    <script src="arg/scripts/still.js?v=b7140b11"></script>
+    <script src="arg/scripts/unsaid.js?v=b7140b11"></script>
+    <script src="arg/scripts/day.js?v=b7140b11"></script>
+    <script src="arg/data/board.js?v=b7140b11"></script>
+    <script src="arg/data/board-map.js?v=b7140b11"></script>
+    <script src="arg/scripts/board.js?v=b7140b11"></script>
+    <script src="arg/scripts/aside.js?v=b7140b11"></script>
+    <script src="arg/scripts/held.js?v=b7140b11"></script>
+    <script src="arg/scripts/pace.js?v=b7140b11"></script>
+    <script src="arg/scripts/curtain.js?v=b7140b11"></script>
+    <script src="arg/scripts/proof.js?v=b7140b11"></script>
+    <script src="arg/data/eleventh.js?v=b7140b11"></script>
+    <script src="arg/scripts/eleventh.js?v=b7140b11"></script>
+    <script src="arg/scripts/back.js?v=b7140b11"></script>
+    <script src="arg/data/arg-manifest.js?v=b7140b11"></script>
+    <script src="arg/scripts/arg-bridge.js?v=b7140b11"></script>
+</body>
+</html>

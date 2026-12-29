@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><script>window.W13_LANG="ko";window.W13_LANG_DIR="ko/"</script><script src="scripts/lang.js?v=b7140b11"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>지원금 신청서</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e3e6e1;color:#1d2322;font-family:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",sans-serif}header{padding:14px 20px;background:#2f4f4b;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:#fff;padding:10px 0}
+main{max-width:760px;margin:24px auto 80px;padding:30px clamp(18px,5vw,48px) 40px;background:#fffef8}h1{margin:0;font-size:1.9rem}.no{margin:4px 0 22px;color:#57625f}fieldset{border:0;margin:0;padding:18px 0;border-top:1px solid #bcc5c0}legend{padding:0;font-weight:600;font-size:1.1rem;line-height:1.6;float:left;width:100%;margin-bottom:10px}textarea,input{clear:both;display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid #6f7c78;background:#fff;font:inherit;font-size:1.05rem;resize:vertical}input[readonly]{background:#eceee9}fieldset small{display:block;margin-top:8px;color:#a3182a;line-height:1.6;font-size:.98rem}button{width:100%;min-height:60px;margin-top:22px;border:0;background:#2f4f4b;color:#fff;font:inherit;font-size:1.2rem;cursor:var(--hand,pointer)}button:focus-visible,textarea:focus-visible{outline:3px solid #a3182a;outline-offset:2px}
+.fine{background:#fff;border:2px solid #2f4f4b;color:#2f4f4b;animation:nd 5s infinite}@keyframes nd{0%,90%,100%{transform:none}93%{transform:rotate(-1.2deg)}96%{transform:rotate(1.2deg)}}.stamp.ok{border-color:#1d6b4c;color:#1d6b4c;font-size:3rem}.stamp.fall{animation:fall .7s forwards}@keyframes fall{to{transform:translateY(60px) rotate(18deg);opacity:0}}@media(prefers-reduced-motion:reduce){.fine{animation:none}}
+.turn{display:block;margin-top:16px;padding:18px;border:3px solid #b3121d;color:#4b1015;text-align:center;font-size:1.05rem;text-decoration:none}.turn b{display:block;color:#b3121d;font-size:1.7rem}
+.stamp{display:block;width:max-content;margin:30px auto 0;padding:6px 30px;border:8px solid #b3121d;color:#b3121d;font-size:3.6rem;font-weight:700;rotate:-9deg}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+header a{white-space:nowrap}header span{text-wrap:balance}
+</style>
+</head>
+<!--
+  여덟 번째에는 오지 않았다.
+담당자는 시스템에서 ‘종결’을 눌렀다. 사유는 ‘문제 해결됨’을 골랐다.
+-->
+<body>
+<header><span>사회복지 지원금　온라인 신청</span><a href="index.html">병원 홈으로</a></header>
+<main><h1>지원금 신청서</h1><p class="no">접수 번호　<span id="no">0413</span>　모든 항목을 작성해 주세요. 빈칸이 있으면 접수되지 않습니다.</p><form id="f"></form></main>
+<script>
+// 填的字只留在這個畫面上，不會儲存，也不會送出。
+const ASK = [
+  ['신청인', '', '아키바 마이'], ['어디를 어떻게 당하셨나요?', '좀 더 분명하게 써 주세요. 담당자가 이해하지 못합니다.'], ['당시 “싫다”고 말씀하셨나요?', '말했다면 녹음을 첨부해 주세요. 말하지 않았다면 이유를 설명해 주세요.'], ['왜 바로 신고하지 않으셨나요?', '‘무서웠다’는 이유가 되지 않습니다. 다시 작성해 주세요.'], ['아주 멀쩡해 보이시는데, 왜 신청하시나요?', '지능 검사에도 이상이 없습니다. 다시 설명해 주세요.'], ['대형 병원에서 진료받은 지 6개월이 넘었나요?', '6개월 미만이면 신청할 수 없습니다. 신청 후 최소 4개월이 걸립니다.'], ['왜 제대로 돈을 벌지 않으시나요?', '이 예산은 국민의 세금입니다.'],
+  ['아직 학교에 다니고 계시네요. 어디에 지장이 있는지 설명해 주세요.', '웃고 밥을 먹을 수 있으면 지장이 없는 것으로 봅니다.'], ['부모님 소득과 명의 부동산', '본인 소득은 부모님 소득과 합산됩니다. 부모님 소득이 높고 집도 있어 저소득 가구에 해당하지 않습니다.'], ['집을 나온 이유', '정서적 학대는 입증이 어렵습니다. 이 항목은 반영되지 않습니다.'], ['월세 지원도 함께 신청하시나요?', '6개월 안에 통과되지 않는 것은 정상입니다. 문의 전화는 삼가 주세요.'], ['가족 동의서를 첨부해 주세요.', '가족 의견: “그 얘기는 이제 그만해.” 이 항목은 동의하지 않은 것으로 봅니다.'], ['상대방의 진술을 첨부해 주세요.', '상대방은 당신이 원해서 한 일이라고 합니다. 이에 대해 해명해 주세요.'], ['지금도 아프다는 것을 증명해 주세요.', '3개월 이내에 발급된 증명이어야 합니다.'], ['위 내용을 직접 입으로 한 번 더 말씀해 주세요.', '업무 시간에 본인이 직접 방문해 주세요. 오늘 담당자는 휴가입니다.']
+];
+const f = document.getElementById('f'), no = document.getElementById('no'); let at = 0, round = 0;
+function add() {
+  const [q, note, fixed] = ASK[at], set = document.createElement('fieldset'), id = `q${round}_${at}`;
+  set.innerHTML = `<legend><label for="${id}">${at + 1}. ${q}</label></legend>${fixed ? `<input id="${id}" value="${fixed}" readonly>` : `<textarea id="${id}" rows="2"></textarea>`}`; f.insertBefore(set, go); at += 1;
+  if (fixed) return add(); set.scrollIntoView({ behavior: 'smooth', block: 'center' }); set.querySelector('textarea').focus({ preventScroll: true }); set.dataset.note = note;
+}
+const go = document.createElement('button'); go.type = 'submit'; go.textContent = '제출'; f.appendChild(go);
+f.onsubmit = e => {
+  e.preventDefault(); const set = [...f.querySelectorAll('fieldset')].pop(), box = set.querySelector('textarea');
+  if (!box.value.trim()) { set.querySelector('small')?.remove(); set.insertAdjacentHTML('beforeend', '<small role="alert">미작성.</small>'); box.focus(); return; }
+  set.querySelector('small')?.remove(); if (set.dataset.note) set.insertAdjacentHTML('beforeend', `<small role="alert">${set.dataset.note}</small>`); box.readOnly = true;
+  if (at < ASK.length) { go.textContent = '자료가 부족합니다. 계속 작성해 주세요'; add(); return; }
+  go.remove(); f.insertAdjacentHTML('beforeend', `<strong class="stamp">반려</strong><p style="text-align:center;font-size:1.15rem;line-height:1.9">사유: ${['멀쩡해 보임.', '사지 멀쩡함.', '불쌍한 척하는 것으로 의심됨.'][Math.min(round, 2)]}</p><p style="text-align:center;line-height:1.9">성폭력 피해 지원금 (재신청)<br><b>발송됨</b>　조금만 기다려 주세요<br><span id="mail">받은 편지함: 0통</span></p>`);
+  const again = document.createElement('button'); again.type = 'button'; again.textContent = '다시 신청하기'; again.onclick = () => { round += 1; at = 0; no.textContent = String(413 + round * 174).padStart(4, '0'); f.innerHTML = ''; go.textContent = '제출'; f.appendChild(go); scrollTo(0, 0); add(); }; f.appendChild(again);
+  const fine = document.createElement('button'); fine.type = 'button'; fine.className = 'fine'; fine.textContent = '나 괜찮아'; fine.onclick = () => accept(); f.appendChild(fine);
+  if (round >= 1) { const turn = document.createElement('a'); turn.href = 'refuse.html'; turn.className = 'turn'; turn.innerHTML = '창구 안에는 아무도 없습니다.<b>이제 당신이 찍을 차례</b>'; f.appendChild(turn); (f.lastChild).scrollIntoView({ block: 'end' }); return; }
+  fine.scrollIntoView({ block: 'end' });
+};
+// 只有這一句，不用補件
+function accept() {
+  f.innerHTML = '<strong class="stamp ok">접수 완료</strong><p style="text-align:center;font-size:1.15rem;line-height:2">처리 시간: 0.4초<br>신청 내용: 나 괜찮아<br>심사 의견: 내용 완비, 태도 양호, 추가 서류 불필요.<br><b>본 건은 종결되었습니다. 협조해 주셔서 감사합니다.</b></p><p style="text-align:center;font-size:1.1rem;line-height:2;margin-top:34px">……알고 보니 이렇게만 쓰면 되는 거였네.<br>진작 알았으면 첫 번째 문항부터 이렇게 썼을 텐데.</p>';
+  try { const d = JSON.parse(localStorage.getItem('ward13_odd') || '{}'); if (!d.form) { d.form = Date.now(); localStorage.setItem('ward13_odd', JSON.stringify(d)); f.insertAdjacentHTML('beforeend', '<a class="turn" href="index.html#mai">그 애가 적어 두었습니다.<b>마이의 편지에 한 단락이 늘었습니다</b></a>'); } } catch { }
+  f.insertAdjacentHTML('beforeend', '<a class="turn" href="refuse.html">창구 안에는 아무도 없습니다.<b>이제 당신이 찍을 차례</b></a>'); f.querySelector('.stamp').scrollIntoView({ block: 'center' });
+}
+add();
+// 一直都是 0 封。
+</script>
+</body>
+</html>

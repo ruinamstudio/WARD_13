@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ruinamstudio.github.io/WARD_13/en/"><b>▶ Check in</b></a>
+  <a href="https://ward-13.ruinamstudio.workers.dev/en/"><b>▶ Check in</b></a>
 </p>
 
 > This work draws on the author's own life. People and events have been merged and fictionalised.
@@ -19,7 +19,7 @@ A psychological horror visual novel you can play in your browser.
 
 ## Content warning
 
-This work contains family control, non-explicit accounts of sexual violence, dissociation, suicidal ideation, self-harm, psychiatric care, medication, excretion, and body horror.
+This work contains family control, first-person recollections of non-consensual sex and sexual violence, dissociation, suicidal ideation, self-harm, psychiatric care, medication, excretion, and body horror.
 
 It is recommended for readers aged 18 or over who can judge their own state of mind.
 
