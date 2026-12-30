@@ -49,7 +49,7 @@
         const $ = id => document.getElementById(id);
         const wait = ms => new Promise(r => setTimeout(r, ms));
         const S = () => window.W13Sound;
-        const s = document.createElement('script'); s.src = base + 'arg/scripts/sound.js?v=e06ffcff'; document.head.append(s); const w = document.createElement('script'); w.src = base + 'arg/scripts/scrawl.js?v=e06ffcff'; document.head.append(w); const m = document.createElement('script'); m.src = base + 'arg/data/scrawl-map.js?v=e06ffcff'; document.head.append(m); const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = base + 'arg/styles/scrawl.css?v=e06ffcff'; document.head.append(c);
+        const s = document.createElement('script'); s.src = base + 'arg/scripts/sound.js?v=d28bdd38'; document.head.append(s); const w = document.createElement('script'); w.src = base + 'arg/scripts/scrawl.js?v=d28bdd38'; document.head.append(w); const m = document.createElement('script'); m.src = base + 'arg/data/scrawl-map.js?v=d28bdd38'; document.head.append(m); const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = base + 'arg/styles/scrawl.css?v=d28bdd38'; document.head.append(c);
         const face = new Image(); face.alt = ''; face.draggable = false; face.src = base + 'assets/p/0uikq7x0i01dlw.webp';
         let store = {}; try { sessionStorage.setItem('ward13_return_from_404', '1'); store = localStorage; const a = new Set(JSON.parse(store.ward13_scared || '[]')); a.add('o:roll'); store.ward13_scared = JSON.stringify([...a]); } catch { }
         const leave = () => history.length > 1 ? history.back() : location.replace(base);
