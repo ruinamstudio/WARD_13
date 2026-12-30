@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script>window.W13_LANG="en";window.W13_LANG_DIR="en/"</script><script src="scripts/lang.js?v=a30d2f96"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta charset="utf-8"><script>window.W13_LANG="en";window.W13_LANG_DIR="en/"</script><script src="scripts/lang.js?v=8a623267"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Donations | Daiba Rinkai Memorial Hospital</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#1d2829;font-family:"Helvetica Neue", Arial, "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:1.05rem;line-height:1.85}a{color:#1f6f63}
@@ -38,14 +38,14 @@ Whoever put it there said it looks sadder that way, so more people will give.
 <section class="adm" id="bed"><div><h2>Requesting a bed and a chart</h2><p>Put up a plaque of your own, move into the bed you picked, and take home a chart with your alias on it. You can have a whole building, too.</p><p>Looking at the map, trying on a nameplate and reading the sample chart are all free.</p><ul class="look"><li><a href="beds.html">Bed List</a></li><li><a href="campus.html">Campus Map</a></li><li><a href="donors.html">Donor Wall</a></li><li><a href="director.html">Director's Office</a></li></ul></div><a href="terms.html">Check in</a></section>
 <section class="plain"><h2>This part is not the story</h2><p><strong>This supports the author's work. It is not a charitable donation. </strong>There are no receipts, and it isn't tax-deductible. This hospital does not exist.</p><p>The money goes straight to the author of WARD_13, to live on and to keep making this.</p><p id="soon">Support will go through itch.io. There's no way to pay yet. The coins above are just an animation and won't charge you.</p><p>The game is complete whether you pay or not. Nothing is held back. Please check your own finances first, and only give if you really want to. I hope you're all safe and happy.</p></section>
 </main>
-<script src="data/support.js?v=a30d2f96"></script>
-<script src="scripts/sound.js?v=a30d2f96"></script>
+<script src="data/support.js?v=8a623267"></script>
+<script src="scripts/sound.js?v=8a623267"></script>
 <script>
 const PAY = window.W13_SUPPORT || []; document.getElementById('pay').replaceWith(...PAY.map(p => { const a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = PAY.length > 1 ? `Thanks for the insurance money. I'll go see a doctor (${p.name})` : 'Thanks for the insurance money. I\'ll go see a doctor'; return a; })); document.getElementById('soon').hidden = PAY.length > 0; document.getElementById('where').hidden = PAY.length < 2;
 const SAY = ['Clunk. The box is empty, so it\'s loud.', 'Clunk. The person in the next bed stirs.', 'Clunk. Upstairs, she hears it and sits up.', 'She asks the nurse what that sound was.', 'The nurse says: someone\'s here to see you.', '(The coins are just drawings. She did hear them, though.)']; let n = 0;
 document.querySelector('.cover').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); };
 document.getElementById('box').onclick = () => { const g = document.getElementById('coins'), x = 70 + Math.random() * 160, y = 296 - Math.floor(n / 9) * 9, c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('rx', 14); c.setAttribute('ry', 6); c.setAttribute('fill', '#d8b45a'); c.setAttribute('stroke', '#8a6a22'); g.appendChild(c); c.animate([{ transform: `translate(${150 - x}px,${56 - y}px)` }, { transform: 'translate(0,0)', offset: .75 }, { transform: 'translate(0,-16px)', offset: .87 }, { transform: 'none' }], { duration: 620, easing: 'ease-in' }); setTimeout(() => { [2093, 3136, 4435].forEach((f, i) => window.W13Sound?.note(f * (1 + Math.random() * .03), .5 - i * .1, .07)); }, 450); document.getElementById('say').textContent = SAY[Math.min(n, SAY.length - 1)]; n += 1; };
 </script>
-<script src="scripts/murmur.js?v=a30d2f96"></script>
+<script src="scripts/murmur.js?v=8a623267"></script>
 </body>
 </html>
