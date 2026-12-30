@@ -407,3 +407,10 @@ body:has(#phone-screen.active) .slip { top: auto; bottom: 132px; width: max-cont
 html[data-gap="tight"] { --lead: 1.65; --gap: .5em; } html[data-gap="loose"] { --lead: 2.25; --gap: 1.6em; }
 .gap-sample { margin: 4px 0 22px; padding: 16px 20px 2px; background: #0d0a0c; color: #f0e6d4; font-size: clamp(1.06rem, 1.35vw, 1.25rem); line-height: var(--lead, 2); } .gap-sample p { margin: 0 0 var(--gap, .95em); }
 #title-screen:not(.active) { pointer-events: none; }
+/* 出院摘要之後的那支手機 */
+.interlude.mom { background: #070508; } .mom .phone-shell { position: relative; background: linear-gradient(#1a1113, #0b080a); transform: translateY(105%); transition: transform .5s cubic-bezier(.2, .8, .3, 1); } .mom.up .phone-shell { transform: none; animation: mom-buzz .5s .5s; }
+@keyframes mom-buzz { 0%, 100% { translate: 0; } 20%, 60% { translate: -5px; } 40%, 80% { translate: 5px; } }
+.mom .phone-header { justify-content: flex-start; align-items: center; gap: 12px; border-bottom: 3px solid #e7a9b8; } .mom-face { width: 42px; height: 42px; flex: none; border-radius: 50%; background: #3a4b3c; }
+.mom .chat-row { align-items: flex-end; max-width: 92%; } .mom .chat-row .mom-face { align-self: flex-start; } .mom .chat-row p { max-width: none; padding: 10px 14px; font-size: 1rem; line-height: 1.6; text-align: start; } .mom .chat-row small { flex: none; font-size: .74rem; color: #ffffffa0; white-space: nowrap; }
+.mom .chat-row p { text-wrap: balance; } .mom .chat-row p:lang(ja) { word-break: auto-phrase; } .mom .phone-typing { min-height: 32px; } .mom .phone-tap-hint { min-height: 44px; padding: 8px 16px calc(12px + var(--safe-b)); font-size: .85rem; } .mom .phone-tap-hint:empty { display: block; }
+@media (prefers-reduced-motion: reduce) { .mom .phone-shell { transition: none; animation: none !important; } }
