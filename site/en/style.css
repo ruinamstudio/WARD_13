@@ -269,7 +269,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .scene-cg img[data-key="w_ten"] { width: 66vw; height: auto; left: auto; right: 0; top: 9vh; -webkit-mask: linear-gradient(90deg, #0000, #000 14%), linear-gradient(#0000, #000 12%, #000 86%, #0000); mask: linear-gradient(90deg, #0000, #000 14%), linear-gradient(#0000, #000 12%, #000 86%, #0000); -webkit-mask-composite: source-in; mask-composite: intersect; }
 @keyframes cg-in { from { opacity: 0; } }
 #gameplay-screen.has-cg::after { background: linear-gradient(90deg, #0d0a0cf5 0, #0d0a0ce0 26%, #0d0a0ca0 40%, #0d0a0c00 60%), linear-gradient(0deg, #0d0a0c90 0, #0d0a0c00 22%); }
-#current-text, .nameplate, .control-btn, .scene-line { text-shadow: 0 0 4px #0d0a0c, 0 0 6px #0d0a0c, 0 0 14px #0d0a0c; } .control-btn { text-shadow: 0 0 2px #0d0a0c, 0 0 3px #0d0a0c, 0 0 4px #0d0a0c, 0 0 7px #0d0a0c, 0 0 7px #0d0a0c; }
+#current-text, .nameplate, .control-btn, .scene-line { text-shadow: 0 0 2px #0d0a0c, 0 0 3px #0d0a0c, 0 0 4px #0d0a0c, 0 0 7px #0d0a0c, 0 0 14px #0d0a0c; } .control-btn { text-shadow: 0 0 2px #0d0a0c, 0 0 3px #0d0a0c, 0 0 4px #0d0a0c, 0 0 7px #0d0a0c, 0 0 7px #0d0a0c; }
 @media (min-width: 3000px) and (min-height: 1500px) { html { font-size: 150%; } }
 .character-stage.behind-cg { visibility: hidden; }
 .cg-title { margin: 44px 0 14px; font-size: 1.3rem; }

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8"><script>window.W13_LANG="zh-Hans";window.W13_LANG_DIR="zh-hans/"</script><script src="scripts/lang.js?v=d28bdd38"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta charset="utf-8"><script>window.W13_LANG="zh-Hans";window.W13_LANG_DIR="zh-hans/"</script><script src="scripts/lang.js?v=fd76e9ab"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>爱心募款｜台场临海记念病院</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#1d2829;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:1.05rem;line-height:1.85}a{color:#1f6f63}
@@ -38,14 +38,14 @@ header{background:#1f6f63;color:#fff;padding:14px 20px}header a{color:#fff;text-
 <section class="adm" id="bed"><div><h2>申请病床和病历</h2><p>挂一面自己的铭牌，住进选好的床，领一份写着自己化名的病历。想要一整栋大楼也可以。</p><p>看平面图、试挂名牌、翻范本，都不用钱。</p><ul class="look"><li><a href="beds.html">住院一览</a></li><li><a href="campus.html">院区导览</a></li><li><a href="donors.html">捐赠芳名录</a></li><li><a href="director.html">院长室</a></li></ul></div><a href="terms.html">办理入院</a></section>
 <section class="plain"><h2>这一段不是剧情</h2><p><strong>这是赞助作者创作，不是公益捐款。</strong>没有收据，也不能抵税。这家医院不存在。</p><p>钱会直接给《WARD_13》的作者本人，用来生活，和继续做下去。</p><p id="soon">赞助会放在 itch.io，现在还没有办法付款。上面的投币是动画，不会扣钱。</p><p>不付钱，游戏一样完整，不会少任何东西。请先评估自己的经济状况，真的想赞助再投就好。希望大家都能平安快乐。</p></section>
 </main>
-<script src="data/support.js?v=d28bdd38"></script>
-<script src="scripts/sound.js?v=d28bdd38"></script>
+<script src="data/support.js?v=fd76e9ab"></script>
+<script src="scripts/sound.js?v=fd76e9ab"></script>
 <script>
 const PAY = window.W13_SUPPORT || []; document.getElementById('pay').replaceWith(...PAY.map(p => { const a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = PAY.length > 1 ? `谢谢健保费，我会去看医生（${p.name}）` : '谢谢健保费，我会去看医生'; return a; })); document.getElementById('soon').hidden = PAY.length > 0; document.getElementById('where').hidden = PAY.length < 2;
 const SAY = ['哐当。箱子是空的，所以声音很大。', '哐当。隔壁床的人醒了一下。', '哐当。她在楼上听见了，坐了起来。', '她问护士，那是什么声音。', '护士说，有人来看你了。', '（这些硬币是画的。不过她有听见。）']; let n = 0;
 document.querySelector('.cover').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); };
 document.getElementById('box').onclick = () => { const g = document.getElementById('coins'), x = 70 + Math.random() * 160, y = 296 - Math.floor(n / 9) * 9, c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('rx', 14); c.setAttribute('ry', 6); c.setAttribute('fill', '#d8b45a'); c.setAttribute('stroke', '#8a6a22'); g.appendChild(c); c.animate([{ transform: `translate(${150 - x}px,${56 - y}px)` }, { transform: 'translate(0,0)', offset: .75 }, { transform: 'translate(0,-16px)', offset: .87 }, { transform: 'none' }], { duration: 620, easing: 'ease-in' }); setTimeout(() => { [2093, 3136, 4435].forEach((f, i) => window.W13Sound?.note(f * (1 + Math.random() * .03), .5 - i * .1, .07)); }, 450); document.getElementById('say').textContent = SAY[Math.min(n, SAY.length - 1)]; n += 1; };
 </script>
-<script src="scripts/murmur.js?v=d28bdd38"></script>
+<script src="scripts/murmur.js?v=fd76e9ab"></script>
 </body>
 </html>
