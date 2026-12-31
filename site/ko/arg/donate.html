@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script>window.W13_LANG="ko";window.W13_LANG_DIR="ko/"</script><script src="scripts/lang.js?v=e28014e2"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta charset="utf-8"><script>window.W13_LANG="ko";window.W13_LANG_DIR="ko/"</script><script src="scripts/lang.js?v=81ba703d"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>사랑의 모금｜다이바 린카이 기념병원</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#1d2829;font-family:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",sans-serif;font-size:1.05rem;line-height:1.85}a{color:#1f6f63}
@@ -38,14 +38,14 @@ header{background:#1f6f63;color:#fff;padding:14px 20px}header a{color:#fff;text-
 <section class="adm" id="bed"><div><h2>병상과 차트 신청</h2><p>명패를 걸고, 고른 침대에 입원하고, 닉네임이 적힌 차트를 받으실 수 있습니다. 건물 한 동을 통째로 원하셔도 됩니다.</p><p>안내도 보기, 이름표 달아 보기, 견본 차트 읽기는 모두 무료입니다.</p><ul class="look"><li><a href="beds.html">병상 목록</a></li><li><a href="campus.html">건물 안내도</a></li><li><a href="donors.html">기부자 명패</a></li><li><a href="director.html">원장실</a></li></ul></div><a href="terms.html">입원 수속하기</a></section>
 <section class="plain"><h2>여기부터는 이야기가 아닙니다</h2><p><strong>작가의 창작을 후원하는 것이며, 공익 기부가 아닙니다. </strong>영수증은 없고 세액 공제도 되지 않습니다. 이 병원은 실제로 존재하지 않습니다.</p><p>돈은 《WARD_13》의 작가 본인에게 직접 전달되며, 생활하고 계속 만들어 가는 데 쓰입니다.</p><p id="soon">후원은 itch.io에서 받을 예정이며, 지금은 결제할 수 없습니다. 위의 동전은 애니메이션이며 돈이 나가지 않습니다.</p><p>돈을 내지 않아도 게임은 끝까지 즐길 수 있고, 빠지는 것도 없습니다. 주머니 사정부터 살피시고, 정말 후원하고 싶을 때만 해 주세요. 모두 평안하고 행복하길 바랍니다.</p></section>
 </main>
-<script src="data/support.js?v=e28014e2"></script>
-<script src="scripts/sound.js?v=e28014e2"></script>
+<script src="data/support.js?v=81ba703d"></script>
+<script src="scripts/sound.js?v=81ba703d"></script>
 <script>
 const PAY = window.W13_SUPPORT || []; document.getElementById('pay').replaceWith(...PAY.map(p => { const a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = PAY.length > 1 ? `건강보험료 고마워요, 병원 갈게요 (${p.name})` : '건강보험료 고마워요, 병원 갈게요'; return a; })); document.getElementById('soon').hidden = PAY.length > 0; document.getElementById('where').hidden = PAY.length < 2;
 const SAY = ['쨍그랑. 상자가 비어서 소리가 크다.', '쨍그랑. 옆 침대 사람이 잠깐 깼다.', '쨍그랑. 위층에서 그 애가 듣고 몸을 일으켰다.', '그 애가 간호사에게 무슨 소리냐고 물었다.', '간호사가 말했다. 누가 면회 왔네요.', '(이 동전은 그림입니다. 그래도 그 애는 들었어요.)']; let n = 0;
 document.querySelector('.cover').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); };
 document.getElementById('box').onclick = () => { const g = document.getElementById('coins'), x = 70 + Math.random() * 160, y = 296 - Math.floor(n / 9) * 9, c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('rx', 14); c.setAttribute('ry', 6); c.setAttribute('fill', '#d8b45a'); c.setAttribute('stroke', '#8a6a22'); g.appendChild(c); c.animate([{ transform: `translate(${150 - x}px,${56 - y}px)` }, { transform: 'translate(0,0)', offset: .75 }, { transform: 'translate(0,-16px)', offset: .87 }, { transform: 'none' }], { duration: 620, easing: 'ease-in' }); setTimeout(() => { [2093, 3136, 4435].forEach((f, i) => window.W13Sound?.note(f * (1 + Math.random() * .03), .5 - i * .1, .07)); }, 450); document.getElementById('say').textContent = SAY[Math.min(n, SAY.length - 1)]; n += 1; };
 </script>
-<script src="scripts/murmur.js?v=e28014e2"></script>
+<script src="scripts/murmur.js?v=81ba703d"></script>
 </body>
 </html>

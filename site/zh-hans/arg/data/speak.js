@@ -1,6 +1,6 @@
 // 2026/02/07　如果我也只是一團程式碼就好了。
 (window.W13Open||=(at,t)=>{const c=atob(t),b=new Uint8Array(c.length);let k=13;for(let i=0;i<b.length;i++){k=(k*73+41)&255;b[i]=c.charCodeAt(i)^k}const was=window.W13Here,s=document.createElement('script');window.W13Here=at;s.textContent=new TextDecoder().decode(b);document.head.append(s);s.remove();window.W13Here=was})(document.currentScript,`qR52ZR3cwiK3bB86StZVlg56SIrIWxxnNK822+rFgTv89DgjTiVorasZeKZfgzubVkLnze79VHSTU5gxvZzg8L5f9vNaRLFWRh1lBuM86JGLNif0uy6ZDJuGTdtDIQcJBv0bYdDXogkI253pH/tuW4eqoTErvIah
-UJff+srNP/03lPP8EavjEKlmJXk9/CjC8qkO2dMcIE6zJ6BdUGUHrXxzhYF3SpBxHPmEMbpXjHao7gUYYhK7/3KgDNVuPiQrAr4wb5aMMKqgnLPGZt8wIE7jkzRmg0bsFma1VpPGlNzbWNeFaa6qQHdZKFiZc/Zh
+UJff+8rbP/03lPP8EKv1EKlmJXk9/CjC8qkO2dMcIE6zJ6BdUGUHrXxzhYF3SpBxHPmEMbpXjHao7gUYYhK7/3KgDNVuPiQrAr4wb5aMMKqgnLPGZt8wIE7jkzRmg0bsFma1VpPGlNzbWNeFaa6qQHdZKFiZc/Zh
 4Pum15B6ejm/aGQxL1VQ7l71RG+bKU+RPtak0bB8qFHK/+U2bNrVxV/KA5OO2+RJxr1XHZ6iD6jCQ3rhD4NR9X4Pt+iLnFAG9k1st+yLlamnKLHBOwOTMiUfAk/SQr2d52MSl+A74GGu4jjfK0EkcFHrdAjSAijv
 4NqF9B/XbluihqcNLr2zqlK38P/m4q0O4xEECBaR1hC+cSZhC/UA5EhPeLPCZ1lg602QJAljZnGQy1bGHHvpCQ6Y/yzTMqcbxvZva2Z92PoTwCe9MAVhXTnYZF5uBfBboJeRz2jyMgFn4rQ5ZLtW4StPs3mof0qL
 tkad7njt1HoAIyktwnOTvzdAdpDEXglGtg2s9y5+ZORE+P6WxEJvyGPQ742hNvFYnaHmWCH7vmf6JbAZSIHkC5yXHkSEyW+VpKOO7QK+UuVhArj+hIN5CspD1lGb5pjl9gDHpQ9LxBt0dy80uVPWQQDbxvW/G5kN
