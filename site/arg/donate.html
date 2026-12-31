@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><script>window.W13_LANG="ja";window.W13_LANG_DIR=""</script><script src="scripts/lang.js?v=07fc028c"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta charset="utf-8"><script>window.W13_LANG="ja";window.W13_LANG_DIR=""</script><script src="scripts/lang.js?v=c43ed36a"></script><link rel="icon" type="image/png" href="assets/img/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>募金のお願い｜台場臨海記念病院</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#1d2829;font-family:"Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo,sans-serif;font-size:1.05rem;line-height:1.85}a{color:#1f6f63}
@@ -38,14 +38,14 @@ header{background:#1f6f63;color:#fff;padding:14px 20px}header a{color:#fff;text-
 <section class="adm" id="bed"><div><h2>病床とカルテの申請</h2><p>銘板を掲げる。選んだベッドに入院する。ハンドルネーム入りのカルテを受け取る。棟をまるごと、というのも承ります。</p><p>院内図を見るのも、名札を試すのも、見本のカルテを読むのも無料です。</p><ul class="look"><li><a href="beds.html">病床一覧</a></li><li><a href="campus.html">構内マップ</a></li><li><a href="donors.html">寄付者銘板</a></li><li><a href="director.html">院長室</a></li></ul></div><a href="terms.html">入院の手続きへ</a></section>
 <section class="plain"><h2>ここだけは物語ではありません</h2><p><strong>作者の創作への支援であり、公益のための寄付ではありません。</strong>領収書は出ず、税の控除も受けられません。この病院は実在しません。</p><p>お金は『WARD_13』の作者本人に直接届き、生活と、制作を続けるために使われます。</p><p id="soon">支援は itch.io で受け付ける予定です。今はまだお支払いできません。上のコインはアニメーションなので、料金はかかりません。</p><p>お金を払わなくても、ゲームはすべて遊べます。減るものはありません。お財布と相談して、本当に応援したいときだけで大丈夫です。みんなが穏やかに、元気でいられますように。</p></section>
 </main>
-<script src="data/support.js?v=07fc028c"></script>
-<script src="scripts/sound.js?v=07fc028c"></script>
+<script src="data/support.js?v=c43ed36a"></script>
+<script src="scripts/sound.js?v=c43ed36a"></script>
 <script>
 const PAY = window.W13_SUPPORT || []; document.getElementById('pay').replaceWith(...PAY.map(p => { const a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = PAY.length > 1 ? `保険料、ありがとう。ちゃんと病院に行くね（${p.name}）` : '保険料、ありがとう。ちゃんと病院に行くね'; return a; })); document.getElementById('soon').hidden = PAY.length > 0; document.getElementById('where').hidden = PAY.length < 2;
 const SAY = ['ガシャン。箱が空っぽだから、よく響く。', 'ガシャン。隣のベッドの人が少し目を覚ました。', 'ガシャン。上の階で彼女がそれを聞いて、体を起こした。', '今のは何の音ですか、と看護師に聞いた。', '誰かがお見舞いに来たんですよ、と看護師は言った。', '（この硬貨は絵です。でも、彼女にはちゃんと聞こえました。）']; let n = 0;
 document.querySelector('.cover').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); };
 document.getElementById('box').onclick = () => { const g = document.getElementById('coins'), x = 70 + Math.random() * 160, y = 296 - Math.floor(n / 9) * 9, c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('rx', 14); c.setAttribute('ry', 6); c.setAttribute('fill', '#d8b45a'); c.setAttribute('stroke', '#8a6a22'); g.appendChild(c); c.animate([{ transform: `translate(${150 - x}px,${56 - y}px)` }, { transform: 'translate(0,0)', offset: .75 }, { transform: 'translate(0,-16px)', offset: .87 }, { transform: 'none' }], { duration: 620, easing: 'ease-in' }); setTimeout(() => { [2093, 3136, 4435].forEach((f, i) => window.W13Sound?.note(f * (1 + Math.random() * .03), .5 - i * .1, .07)); }, 450); document.getElementById('say').textContent = SAY[Math.min(n, SAY.length - 1)]; n += 1; };
 </script>
-<script src="scripts/murmur.js?v=07fc028c"></script>
+<script src="scripts/murmur.js?v=c43ed36a"></script>
 </body>
 </html>
