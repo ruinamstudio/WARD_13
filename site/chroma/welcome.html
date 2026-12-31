@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WARD_13 · Contest Edition</title>
+<meta name="description" content="A psychological horror visual novel in your browser. Contest edition.">
+<meta property="og:title" content="WARD_13 · Contest Edition"><meta property="og:description" content="A psychological horror visual novel in your browser."><meta property="og:image" content="https://ward-13.ruinamstudio.workers.dev/chroma/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d0a0c">
+<link rel="icon" type="image/png" href="arg/assets/img/favicon.png">
+<script src="iso.js" data-root="./"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#0d0a0c url(assets/key.webp) 72% 20%/cover fixed no-repeat;color:#efe6da;font:400 1.06rem/1.65 Georgia,"Noto Serif","Times New Roman",serif}
+main{min-height:100dvh;width:min(46rem,100%);padding:clamp(20px,4vh,64px) clamp(20px,5vw,64px);background:linear-gradient(90deg,#0d0a0cf5 72%,#0d0a0c00);display:flex;flex-direction:column;justify-content:center}
+h1{margin:0;font-size:clamp(2.6rem,7vw,4.2rem);font-weight:400;letter-spacing:.06em;line-height:1.1}.sub{margin:.1em 0 1em;color:#c9b8a6}h2{margin:0 0 .4em;font-size:1.1rem;font-weight:600}
+ul{max-width:32em;margin:0 0 .8em;padding-left:1.2em}p{margin:0 0 1.1em;max-width:32em}.go{display:grid;gap:12px;margin:.6em 0 1.4em;max-width:30rem}
+button{font:inherit;text-align:left;color:inherit;background:#0d0a0c99;border:1px solid #8d7f73;padding:14px 18px;cursor:pointer}button strong{display:block;font-size:1.15rem;font-weight:600}button:first-child{background:#efe6da;color:#1a1214;border-color:#efe6da}button:hover{border-color:#ff6b58}button:focus-visible{outline:3px solid #ff6b58;outline-offset:3px}
+small{color:#c9b8a6;font-size:.95rem;max-width:32em}a{color:inherit}
+@media(max-width:760px){main{background:linear-gradient(#0d0a0ccc,#0d0a0cf5 30%)}body{background:#0d0a0c url(assets/key-tall.webp) 50% 0/cover fixed no-repeat}}
+</style>
+</head>
+<body>
+<main>
+<h1>WARD_13</h1>
+<p class="sub">Contest Edition</p>
+<h2>Content warning · 18+</h2>
+<ul>
+<li>Psychosis, mania, depression and suicidal thoughts</li>
+<li>References to sexual violence and abuse (never shown; explicit lines are blacked out)</li>
+<li>Body horror, insects, medical abuse</li>
+<li>Sudden sounds and jump scares</li>
+</ul>
+<p>Images of gore are pixelated and flashing is reduced. You can change both in Settings. All characters are adults. Headphones recommended.</p>
+<div class="go">
+<button type="button" data-r="short"><strong>I'm 18 or older. Play the short route</strong>One complete story, about 20 minutes</button>
+<button type="button" data-r="full"><strong>I'm 18 or older. Play the full game</strong>About 50 minutes per route, multiple endings</button>
+</div>
+<small>If you feel unwell while playing, close this page and reach out to someone you trust or a local helpline.</small>
+</main>
+<script>document.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){W13Contest.pick(b.dataset.r);location.href='arg/index.html'}})</script>
+</body>
+</html>
