@@ -420,3 +420,4 @@ html[data-gap="tight"] { --lead: 1.65; --gap: .5em; } html[data-gap="loose"] { -
 .tell { display: none; } .tells .choice-btn.told { position: relative; padding-right: 66px; } .tells .tell { display: grid; place-items: center; position: absolute; right: 13px; top: 50%; width: 38px; height: 38px; margin-top: -19px; border-radius: 50%; background: #1d1315; } .tell svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 #btn-tell:disabled { opacity: .5; cursor: var(--arrow, default); }
 @media (max-width: 700px) { .nameplate { padding-bottom: 14px; } }
+#gameplay-screen .control-btn.active { text-shadow: none; }

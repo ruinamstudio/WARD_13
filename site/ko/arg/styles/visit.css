@@ -106,3 +106,4 @@ body .visit .v-quit,body .visit.v-desk .v-quit{background:#1b2526;color:#dfe5e2}
 
 body .visit .v-home{position:absolute;inset:0;z-index:20;background:#070304}body .visit .v-home:after{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(120% 90% at 70% 20%,#e8742a,#8c2a12 55%,#2a0c0a)}body .visit .v-home.on:after{animation:vhome 2.6s ease-in 1.5s forwards}@keyframes vhome{to{opacity:1}}
 .kids-zone .care{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:-6px 0 18px}.kids-zone .care p{margin:0;font-size:.95rem;font-weight:400;text-wrap:balance}.kids-zone .care button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff!important;color:#c2436f!important;font:inherit;font-size:.95rem;font-weight:700}.kids-zone .care button[aria-pressed=true]{background:#3b3350!important;color:#fff!important}
+@media(hover:hover){body .visit .v-top{padding-right:24px}}
