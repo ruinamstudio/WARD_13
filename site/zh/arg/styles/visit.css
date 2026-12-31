@@ -97,7 +97,7 @@ body .visit .v-list button{column-gap:12px}body .visit .v-list s:is(:lang(ja),:l
 .sp-side table:lang(en){font-size:.76rem}.sp-side table:lang(en) :is(th,td){padding-inline:2px!important}
 
 .sp-news li{display:flex;gap:12px;overflow-wrap:anywhere}.sp-news li a{min-width:0}.sp-news time{flex:none;width:3.2em}.sp-old time{width:5.8em}.sp-news li:lang(ja){word-break:auto-phrase}@media(max-width:700px){.sp-give{margin-bottom:26px}.sp-give a{display:inline-block;margin:8px 0 4px}}
-body .visit .v-list button{display:grid;grid-template-columns:minmax(0,5.2em) minmax(0,1fr);align-items:baseline}body .visit .v-list button:lang(en){grid-template-columns:minmax(0,6.6em) minmax(0,1fr)}body .visit .v-list i{text-wrap:pretty;line-height:1.55}
+body .visit .v-list button{display:grid;grid-template-columns:minmax(0,5.2em) minmax(0,1fr);align-items:baseline}body .visit .v-list button:lang(en){grid-template-columns:minmax(0,8.8em) minmax(0,1fr)}@media(max-height:760px) and (min-width:760px){body .visit .v-paper:has(.v-list){width:min(720px,calc(100vw - 32px));margin:76px 0 20px;padding:24px 30px}body .visit .v-paper:has(.v-list) h2{margin-bottom:10px}body .visit .v-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}}body .visit .v-list i{text-wrap:pretty;line-height:1.55}
 
 body .visit .v-view i{position:absolute;inset:0;background:52% 50%/cover;opacity:0;transition:opacity .12s}
 
